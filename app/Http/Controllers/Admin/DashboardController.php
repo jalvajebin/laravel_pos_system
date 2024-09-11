@@ -1,0 +1,414 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\AdmissionRequest;
+use App\Models\Country;
+use App\Models\Course;
+use App\Models\ReferEarn;
+use App\Models\ServiceRequest;
+use App\Models\University;
+use App\Models\User;
+use Carbon\Carbon;
+use DateInterval;
+use DatePeriod;
+use DateTime;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Redirect;
+
+class DashboardController extends Controller
+{
+    public function __construct()
+    {
+        // $this->middleware('permission:dashboard-read', ['only' => ['index']]);
+        if (Auth::check()) {
+            return Redirect::to('dashboard')->send();
+        }
+    }
+
+    public function index()
+    {
+        $previous_dates = $this->previousMonthDates();
+        $country_graph = $this->countryGraphData($previous_dates);
+        $country_last_value = end($country_graph); // Get the last element of the array
+        $country_second_last_value = prev($country_graph); // Get the element before the last element
+
+        $university_graph =  $this->totalUniversity($previous_dates);
+        $university_last_value = end($university_graph);
+        $university_second_last_value = prev($university_graph);
+
+        $course_graph = $this->courseGraphData($previous_dates);
+        $course_last_value = end($course_graph);
+        $course_second_last_value = prev($course_graph);
+
+        $service_request_graph = $this->serviceRequestGraph($previous_dates);
+        $service_last_value = end($service_request_graph);
+        $service_second_last_value = prev($service_request_graph);
+
+        $app_user_graph = $this->appUserGraph($previous_dates);
+        $app_last_value = end($app_user_graph);
+        $app_second_last_value = prev($app_user_graph);
+
+        $course_application_graph = $this->courseApplicationGraph($previous_dates);
+        $course_application_last_value = end($course_application_graph);
+        $course_application_second_last_value = prev($course_application_graph);
+
+        $users_graph = $this->usersGraph($previous_dates);
+        $users_last_value = end($users_graph);
+        $users_second_last_value = prev($users_graph);
+
+        $refer = $this->referGraph($previous_dates);
+        $refer_last_value = end($refer);
+        $refer_second_last_value = prev($refer);
+
+        $year_array = $this->yearArray();
+        $course_application_yearly = $this->courseApplicationYearly($year_array);
+        $start_date = date("Y-m-d", strtotime("sunday -1 week"));
+        $end_date = date("Y-m-d", strtotime('-6 days', strtotime($start_date)));
+        $weekDays = $this->getDatesFromRange($end_date, $start_date);
+        $week_data_course = $this->weekDataCourse($weekDays);
+        $monthly_date = $this->upcomingMonthDates();
+        $month_data_course = $this->monthDataCourse($monthly_date);
+        $course_application_data = $this->courseApplicationData();
+        $course_app_graph_data = $this->courseAppGraphData();
+        $mostCommon = $this->mostCommon();
+        return view('admin.dashboard.index', [
+            'countries' => $this->country()->count(),
+            'countryGraph' => $country_graph,
+            'countryLine' => ($country_last_value < $country_second_last_value) ? '["--bs-danger","--bs-transparent"]' : '["--bs-success","--bs-transparent"]',
+            'university' => $this->university()->count(),
+            'universityGraph' => $university_graph,
+            'universityLine' => ($university_last_value < $university_second_last_value) ? '["--bs-danger","--bs-transparent"]' : '["--bs-success","--bs-transparent"]',
+            'courses' => $this->courses()->count(),
+            'courseGraph' => $course_graph,
+            'courseLine' => ($course_last_value < $course_second_last_value) ? '["--bs-danger","--bs-transparent"]' : '["--bs-success","--bs-transparent"]',
+            'serviceRequest' => $this->serviceRequest()->count(),
+            'serviceRequestGraph' => $service_request_graph,
+            'serviceRequestLine' => ($service_last_value < $service_second_last_value) ? '["--bs-danger","--bs-transparent"]' : '["--bs-success","--bs-transparent"]',
+            'appUser' => $this->appUser()->count(),
+            'appUserGraph' => $app_user_graph,
+            'appUserLine' => ($app_last_value < $app_second_last_value) ? '["--bs-danger","--bs-transparent"]' : '["--bs-success","--bs-transparent"]',
+            'courseApplications' => $this->courseApplication()->count(),
+            'courseApplicationGraph' => $course_application_graph,
+            'courseAppplicationLine' => ($course_application_last_value < $course_application_second_last_value) ? '["--bs-danger","--bs-transparent"]' : '["--bs-success","--bs-transparent"]',
+            'users' => $this->users()->count(),
+            'usersGraph' => $users_graph,
+            'usersLine' => ($users_last_value < $users_second_last_value) ? '["--bs-danger","--bs-transparent"]' : '["--bs-success","--bs-transparent"]',
+            'refer' => $this->refer()->count(),
+            'referGraph' => $refer,
+            'referLine' => ($refer_last_value < $refer_second_last_value) ? '["--bs-danger","--bs-transparent"]' : '["--bs-success","--bs-transparent"]',
+            'year_label' => $year_array,
+            'course_application_yearly' => $course_application_yearly,
+            'week_data_course' => $week_data_course,
+            'month_data_course' => $month_data_course,
+            'course_application_data' => $course_application_data,
+            'course_app_graph_data' => $course_app_graph_data,
+            'mostCommon' => $mostCommon
+        ]);
+    }
+
+    public function mostCommon()
+    {
+        $mostCommonCourse = AdmissionRequest::groupBy('course_id')
+            ->leftJoin('courses', 'courses.id', 'admission_requests.course_id')
+            ->leftJoin('universities', 'universities.id', 'courses.university_id')
+            ->select([
+                'course_id',
+                DB::raw('count(*) as total'),
+                'courses.name',
+                'courses.country_id',
+                'universities.location',
+            ])
+            ->orderBy('total', 'desc')
+            ->paginate(3);
+
+        $mostCommonCourse->map(function ($data) {
+            $country = Country::where('id', $data->country_id)->withTrashed()->first();
+            $data->country = [
+                'name' => $country->country_name,
+                'flag' => $country->flag_images->url ?? $country->image_url
+            ];
+        });
+
+        $mostAppliedService =  ServiceRequest::groupBy('service_id')
+            ->leftJoin('services', 'services.id', 'service_requests.service_id')
+            ->select([
+                'service_id',
+                DB::raw('count(*) as total'),
+                'services.service_name as name',
+                'services.location',
+                'services.country_id'
+            ])->orderBy('total', 'desc')
+            ->paginate(3);
+        $mostAppliedService->map(function ($data) {
+            $country = Country::where('id', $data->country_id)->withTrashed()->first();
+            if(isset($country))
+            {
+                $data->country = [
+                    'name' => $country->country_name,
+                    'flag' => $country->flag_images->url ?? $country->image_url
+                ];
+            }
+        });
+
+        return $mostCommonCourse->concat($mostAppliedService);
+    }
+
+    public function countryGraphData($dates)
+    {
+        return  array_reverse([
+            $this->country()->whereBetween('created_at', [$dates[0]['start_date'], $dates[0]['end_date']])->count(),
+            $this->country()->whereBetween('created_at', [$dates[0]['start_date'], $dates[1]['end_date']])->count(),
+            $this->country()->whereBetween('created_at', [$dates[0]['start_date'], $dates[2]['end_date']])->count(),
+            $this->country()->whereBetween('created_at', [$dates[0]['start_date'], $dates[3]['end_date']])->count(),
+            $this->country()->whereBetween('created_at', [$dates[0]['start_date'], $dates[4]['end_date']])->count(),
+        ]);
+    }
+
+
+    public function totalUniversity($dates)
+    {
+        return  array_reverse([
+            $this->university()->whereBetween('created_at', [$dates[0]['start_date'], $dates[0]['end_date']])->count(),
+            $this->university()->whereBetween('created_at', [$dates[0]['start_date'], $dates[1]['end_date']])->count(),
+            $this->university()->whereBetween('created_at', [$dates[0]['start_date'], $dates[2]['end_date']])->count(),
+            $this->university()->whereBetween('created_at', [$dates[0]['start_date'], $dates[3]['end_date']])->count(),
+            $this->university()->whereBetween('created_at', [$dates[0]['start_date'], $dates[4]['end_date']])->count(),
+        ]);
+    }
+
+    public function courseGraphData($dates)
+    {
+        return  array_reverse([
+            $this->courses()->whereBetween('created_at', [$dates[0]['start_date'], $dates[0]['end_date']])->count(),
+            $this->courses()->whereBetween('created_at', [$dates[0]['start_date'], $dates[1]['end_date']])->count(),
+            $this->courses()->whereBetween('created_at', [$dates[0]['start_date'], $dates[2]['end_date']])->count(),
+            $this->courses()->whereBetween('created_at', [$dates[0]['start_date'], $dates[3]['end_date']])->count(),
+            $this->courses()->whereBetween('created_at', [$dates[0]['start_date'], $dates[4]['end_date']])->count(),
+        ]);
+    }
+
+    public function serviceRequestGraph($dates)
+    {
+        return  array_reverse([
+            $this->serviceRequest()->whereBetween('created_at', [$dates[0]['start_date'], $dates[0]['end_date']])->count(),
+            $this->serviceRequest()->whereBetween('created_at', [$dates[0]['start_date'], $dates[1]['end_date']])->count(),
+            $this->serviceRequest()->whereBetween('created_at', [$dates[0]['start_date'], $dates[2]['end_date']])->count(),
+            $this->serviceRequest()->whereBetween('created_at', [$dates[0]['start_date'], $dates[3]['end_date']])->count(),
+            $this->serviceRequest()->whereBetween('created_at', [$dates[0]['start_date'], $dates[4]['end_date']])->count(),
+        ]);
+    }
+
+    public function appUserGraph($dates)
+    {
+        return  array_reverse([
+            $this->appUser()->whereBetween('created_at', [$dates[0]['start_date'], $dates[0]['end_date']])->count(),
+            $this->appUser()->whereBetween('created_at', [$dates[0]['start_date'], $dates[1]['end_date']])->count(),
+            $this->appUser()->whereBetween('created_at', [$dates[0]['start_date'], $dates[2]['end_date']])->count(),
+            $this->appUser()->whereBetween('created_at', [$dates[0]['start_date'], $dates[3]['end_date']])->count(),
+            $this->appUser()->whereBetween('created_at', [$dates[0]['start_date'], $dates[4]['end_date']])->count(),
+        ]);
+    }
+
+    public function courseApplicationGraph($dates)
+    {
+        return  array_reverse([
+            $this->courseApplication()->whereBetween('created_at', [$dates[0]['start_date'], $dates[0]['end_date']])->count(),
+            $this->courseApplication()->whereBetween('created_at', [$dates[0]['start_date'], $dates[1]['end_date']])->count(),
+            $this->courseApplication()->whereBetween('created_at', [$dates[0]['start_date'], $dates[2]['end_date']])->count(),
+            $this->courseApplication()->whereBetween('created_at', [$dates[0]['start_date'], $dates[3]['end_date']])->count(),
+            $this->courseApplication()->whereBetween('created_at', [$dates[0]['start_date'], $dates[4]['end_date']])->count(),
+        ]);
+    }
+
+    public function usersGraph($dates)
+    {
+        return  array_reverse([
+            $this->users()->whereBetween('created_at', [$dates[0]['start_date'], $dates[0]['end_date']])->count(),
+            $this->users()->whereBetween('created_at', [$dates[0]['start_date'], $dates[1]['end_date']])->count(),
+            $this->users()->whereBetween('created_at', [$dates[0]['start_date'], $dates[2]['end_date']])->count(),
+            $this->users()->whereBetween('created_at', [$dates[0]['start_date'], $dates[3]['end_date']])->count(),
+            $this->users()->whereBetween('created_at', [$dates[0]['start_date'], $dates[4]['end_date']])->count(),
+        ]);
+    }
+
+    public function referGraph($dates)
+    {
+        return  array_reverse([
+            $this->refer()->whereBetween('created_at', [$dates[0]['start_date'], $dates[0]['end_date']])->count(),
+            $this->refer()->whereBetween('created_at', [$dates[0]['start_date'], $dates[1]['end_date']])->count(),
+            $this->refer()->whereBetween('created_at', [$dates[0]['start_date'], $dates[2]['end_date']])->count(),
+            $this->refer()->whereBetween('created_at', [$dates[0]['start_date'], $dates[3]['end_date']])->count(),
+            $this->refer()->whereBetween('created_at', [$dates[0]['start_date'], $dates[4]['end_date']])->count(),
+        ]);
+    }
+
+    public function courseApplicationData()
+    {
+        return [
+            'application' => $this->courseApplication()->where('status', 1)->count(),
+            'offer_letter' => $this->courseApplication()->where('status', 2)->count(),
+            'interview' => $this->courseApplication()->where('status', 3)->count(),
+            'university' => $this->courseApplication()->where('status', 4)->count(),
+            'visa' => $this->courseApplication()->where('status', 5)->count(),
+            'successful' => $this->courseApplication()->where('status', 6)->count(),
+        ];
+    }
+
+    public function courseAppGraphData()
+    {
+        return [
+            $this->courseApplication()->where('status', 1)->count(),
+            $this->courseApplication()->where('status', 2)->count(),
+            $this->courseApplication()->where('status', 3)->count(),
+            $this->courseApplication()->where('status', 4)->count(),
+            $this->courseApplication()->where('status', 5)->count(),
+            $this->courseApplication()->where('status', 6)->count(),
+        ];
+    }
+
+    public function user()
+    {
+        return User::query();
+    }
+
+    public function users()
+    {
+        return $this->user()->where('is_admin', 1)->where('name', '<>', 'admin');
+    }
+
+    public function appUser()
+    {
+        return $this->user()->where('is_admin', 0)->where('status', 1);
+    }
+
+    public function country()
+    {
+        return Country::where('created_by', auth()->user()->id);
+    }
+
+    public function university()
+    {
+        return University::where('created_by', auth()->user()->id);
+    }
+
+    public function courses()
+    {
+        return Course::where("created_by", auth()->user()->id);
+    }
+
+    public function serviceRequest()
+    {
+        return ServiceRequest::query();
+    }
+
+    public function courseApplication()
+    {
+        return AdmissionRequest::query();
+    }
+
+    public function refer()
+    {
+        return ReferEarn::query();
+    }
+
+    public function courseApplicationYearly($year)
+    {
+        $year_data = [];
+        for ($i = 0; $i < count($year); $i++) {
+            $course_app = $this->courseApplication()->whereYear('created_at', $year[$i])->count();
+            array_push($year_data, $course_app);
+        }
+
+        return $year_data;
+    }
+
+    public function weekDataCourse($days)
+    {
+        $daysArray = array();
+        for ($i = 0; $i < count($days); $i++) {
+            $course_app = $this->courseApplication()->whereDate('created_at', $days[$i])->count();
+            array_push($daysArray, $course_app);
+        }
+
+        return $daysArray;
+    }
+
+    public function monthDataCourse($dates)
+    {
+        $month_data = array();
+        for ($i = 0; $i < count($dates); $i++) {
+            $course_app = $this->courseApplication()->whereBetween('created_at', [$dates[$i]['start_date'], $dates[$i]['end_date']])->count();
+
+            array_push($month_data, $course_app);
+        }
+
+        return $month_data;
+    }
+
+
+    public function previousMonthDates()
+    {
+        $currentDate = Carbon::now();
+        $dates = [];
+        for ($i = 0; $i < 5; $i++) {
+            $date = $currentDate->copy()->subMonthsNoOverflow($i);
+            $startDate = $date->startOfMonth()->format('Y-m-d');
+            $endDate = $date->endOfMonth()->format('Y-m-d ');
+            $dates[] = [
+                'start_date' => $startDate . ' ' . "00:00:00",
+                'end_date' => $endDate . ' ' . "23:59:59",
+            ];
+        }
+
+        return $dates;
+    }
+
+    public function upcomingMonthDates()
+    {
+
+        $year = Carbon::now()->year; // The year for which you want to get the dates
+        $monthStartEndDates = [];
+
+        for ($month = 1; $month <= 12; $month++) {
+            $startDate = Carbon::create($year, $month, 1)->startOfMonth();
+            $endDate = Carbon::create($year, $month, 1)->endOfMonth();
+
+            $monthStartEndDates[] = [
+                'start_date' => $startDate->toDateString() . ' ' . "00:00:00",
+                'end_date' => $endDate->toDateString() . ' ' . "23:59:59",
+            ];
+        }
+
+        return $monthStartEndDates;
+    }
+
+    public function yearArray()
+    {
+        $currentYear = Carbon::now()->year;
+        $upcomingYears = [];
+        $upcomingYears[] = (string) $currentYear;
+        for ($i = 1; $i <= 6; $i++) {
+            $year = $currentYear + $i;
+            $upcomingYears[] = (string) $year;
+        }
+        return $upcomingYears;
+    }
+
+    function getDatesFromRange($start, $end, $format = 'Y-m-d')
+    {
+
+        $array = array();
+        $interval = new DateInterval('P1D');
+        $realEnd = new DateTime($end);
+        $realEnd->add($interval);
+        $period = new DatePeriod(new DateTime($start), $interval, $realEnd);
+        foreach ($period as $date) {
+            $array[] = $date->format($format);
+        }
+
+        return $array;
+    }
+}
