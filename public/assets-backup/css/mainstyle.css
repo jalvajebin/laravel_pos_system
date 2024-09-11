@@ -1,0 +1,257 @@
+.bg_blue {
+  background-color: #184089;
+  color: aliceblue;
+}
+
+.red {
+  background-color: #ff0000;
+  color: #ff0000;
+}
+.white_clor {
+  color: white !important;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+.rounded-circle {
+  border-radius: 50% !important;
+}
+
+.green {
+  background-color: #ff5f60;
+  width: 20px;
+  height: 20px;
+  padding-top: 5px;
+}
+
+.pic {
+  width: 60px;
+  text-align: center;
+}
+.center {
+  text-align: center;
+}
+.Gallery_img {
+  width: auto;
+}
+
+.bx-edit {
+  color: #4787ff !important;
+}
+.bx-trash {
+  color: #ff0000 !important;
+}
+
+.left_side {
+  float: inline-end;
+}
+
+.file-upload-main-btn {
+  background-color: #556ee6 !important;
+  border: none !important;
+  padding: 0px 20px;
+  height: 40px;
+  border-radius: 10px;
+  color: #fff;
+}
+.tog_but {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+.popular_but {
+  color: #ffffff;
+  background-color: rgb(228 125 193 / 76%);
+}
+
+.flg_img {
+  width: 50px;
+  height: 50px;
+  border-radius: 55px;
+}
+
+.center_flx {
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+}
+
+.Gallery_imgs {
+  width: 100%;
+  height: auto;
+  background-position: center;
+  background-size: cover;
+}
+
+.flxbut{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between; 
+    width: 100%;
+
+}
+
+
+.avatar-upload {
+  position: relative;
+  max-width: 205px;
+  margin: 30px auto;
+}
+.avatar-upload .avatar-edit {
+position: absolute;
+    right: 26px;
+    z-index: 1;
+    bottom: 10px;
+}
+.avatar-upload .avatar-edit input {
+  display: none;
+}
+.avatar-upload .avatar-edit input + label {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  margin-bottom: 0;
+  border-radius: 100%;
+  background: #fff;
+  border: 1px solid transparent;
+  box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  font-weight: normal;
+  transition: all 0.2s ease-in-out;
+}
+.avatar-upload .avatar-edit input + label:hover {
+  background: #f1f1f1;
+  border-color: #d6d6d6;
+}
+.avatar-upload .avatar-edit input + label:after {
+  content: "<i class="mdi mdi-pencil"></i>";
+  font-family: 'FontAwesome';
+  color: #757575;
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  margin: auto;
+}
+.avatar-upload .avatar-preview {
+  width: 192px;
+  height: 192px;
+  position: relative;
+  border-radius: 100%;
+  border: 6px solid #F8F8F8;
+  box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.1);
+}
+.avatar-upload .avatar-preview > div {
+  width: 100%;
+  height: 100%;
+  border-radius: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.refer-div-for .card-header{
+  padding: 30px 25px 50px;
+  background-color: #d5dbfa;
+  border-bottom: 1px solid #ebebeb;
+}
+
+.refer-img{
+  margin-top: 20px;
+}
+
+.refer-div-for .prsnl-hd{
+  display: flex;
+  gap: 15px;
+}
+
+.refer-div-for .prsnl-hd h5{
+  margin-top: 10px;
+  margin-bottom: 0px;
+  font-size: 18px;
+}
+
+.refer-hd{
+  font-size: 15px;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.refer-div table th{
+  padding-left: 0px !important;
+}
+
+.refer-div .prsnl-hd h5 {
+  font-size: 18px;
+}
+
+.refer-points p{
+  color: #222;
+  font-size: 14px;
+  margin-bottom: 0px;
+}
+
+.refer-points h5{
+  color: #222;
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.refer-points h5 a{
+  color: #35c38f;
+  font-size: 20px;
+}
+
+.refer-points{
+  border: 1px solid #35c38f;
+  border-radius: 6px;
+  padding: 8px 15px;
+  display: flex;
+  background-color: #dff5ea;
+  width: auto;
+  gap: 8px;
+  align-items: flex-start;
+  flex-direction: column-reverse;
+}
+
+.point-mdl .modal-head{
+  position: relative;
+  top: -8px;
+}
+
+.point-mdl .modal-head h5{
+  color: #111;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.point-mdl .form-grp{
+  text-align: left;
+}
+
+.point-mdl .form-grp label{
+  font-weight: 500;
+  color: #222;
+}
+
+.app-custm table th{
+  padding-left: 0px;
+}
+
+.refer-pnt-div{
+  display: flex;
+  gap: 8px;
+}
