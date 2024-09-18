@@ -22,10 +22,12 @@ use App\Http\Controllers\Admin\StreamController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\BannerController;
 use App\Http\Controllers\CourseTypeController;
+use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\ReferController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TermController;
+use App\Http\Controllers\WarehouseController;
 
 /*
 |--------------------------------------------------------------------------
@@ -63,6 +65,8 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
     Route::get('/privacy-policy', [PrivacyPolicyController::class, 'privacyPolicy']);
     Route::post('/privacy-policy-update/{id}', [PrivacyPolicyController::class, 'privacyPolicyUpdate']);
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
+    Route::get('/currency', [CurrencyController::class, 'index'])->name('currency.index');
+    Route::get('/warehouse', [WarehouseController::class, 'index'])->name('warehouse.index');
 
     Route::group(['prefix' => 'accommodation'], function () {
         Route::get("/", [AccommodationController::class, 'index'])->name('accommodations');

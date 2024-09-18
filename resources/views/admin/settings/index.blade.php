@@ -56,6 +56,21 @@
     .file-input {
         display: none;
     }
+
+    ul {
+        list-style: none;
+    }
+
+    .tab-list.active {
+        border-bottom: 2px solid #7255ea;
+        height: 36px;
+    }
+
+    .tab-list a {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 26px !important;
+    }
 </style>
 @endsection
 @section('content')
@@ -66,188 +81,413 @@
         <div class="row">
             <div class="col-xl-12">
                 <div class="card">
-                    <div class="card-body border-bottom">
-                        <div class="d-flex align-items-center">
-                            <a href="#" class="btn btn-primary m-2">Add Course</a>
-                            <a href="#" class="btn btn-primary m-2">Add Course</a>
-                            <a href="#" class="btn btn-primary m-2">Add Course</a>
-                        </div>
+                    <div class="card-body">
+                        <ul class="d-flex align-items-center m-0 p-0" id="tabs-nav">
+                            <li class="tab-list">
+                                <a href="#tab1" class="m-2">App Settings</a>
+                            </li>
+                            <li class="tab-list">
+                                <a href="#tab2" class="m-2">Prefixes Settings</a>
+                            </li>
+                            <li class="tab-list">
+                                <a href="#tab3" class="m-2">Email Settings</a>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </div>
         <!-- end page list -->
 
-        <!-- start page title -->
-        <div class="row">
-            <div class="col-12">
-                <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4 class="mb-sm-0 font-size-18">Application Settings</h4>
+        <div id="tabs-content">
+            <div id="tab1" class="tab-content">
 
-                    <div class="page-title-right">
-                        <ol class="breadcrumb m-0">
-                            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a>
-                            </li>
-                            <li class="breadcrumb-item active">App Settings</li>
-                        </ol>
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0 font-size-18">Application Settings</h4>
+
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a>
+                                    </li>
+                                    <li class="breadcrumb-item active">App Settings</li>
+                                </ol>
+                            </div>
+
+                        </div>
                     </div>
-
                 </div>
-            </div>
-        </div>
-        <!-- end page title -->
+                <!-- end page title -->
 
-        <div class="row">
-            <div class="col-12">
-                <div class="card">
-                    <div class="card-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
 
-                        <form class="formSubmit" data-content=" " id="formSubmit">
-                            @csrf
-                            <div class="row">
-                                <div class="col-sm-6">
-
+                                <form class="formSubmit" data-content=" " id="formSubmit">
+                                    @csrf
                                     <div class="row">
-                                        <div class="col-sm-6 col-3">
-                                            <label for="formFile" class="form-label">Change Logo<span style="color:#ff0000">*</span></label>
-                                            <br>
-                                            <div class="logo-wrapper mb-3">
-                                                <img src="/assets/images/flags/emty.png" alt="Logo" class="logo-image avatar-md rounded-circle img-thumbnail image_class" id="logoPreview">
-                                                <div class="edit-icon" onclick="triggerLogoFileInput()">
-                                                    <img src="https://img.icons8.com/material-outlined/24/000000/edit.png" alt="Edit">
+                                        <div class="col-sm-6">
+
+                                            <div class="row">
+                                                <div class="col-sm-6 col-3">
+                                                    <label for="formFile" class="form-label">Change Logo<span style="color:#ff0000">*</span></label>
+                                                    <br>
+                                                    <div class="logo-wrapper mb-3">
+                                                        <img src="/assets/images/flags/emty.png" alt="Logo" class="logo-image avatar-md rounded-circle img-thumbnail image_class" id="logoPreview">
+                                                        <div class="edit-icon" onclick="triggerLogoFileInput()">
+                                                            <img src="https://img.icons8.com/material-outlined/24/000000/edit.png" alt="Edit">
+                                                        </div>
+                                                    </div>
+                                                    <input type="file" id="logo-input" name="image" class="file-input" accept="image/*" onchange="previewLogo(event)">
+                                                </div>
+                                                <div class="col-sm-6 col-3">
+                                                    <label for="formFile" class="form-label">Change Fav Icon<span style="color:#ff0000">*</span></label>
+                                                    <br>
+                                                    <div class="logo-wrapper mb-3">
+                                                        <img src="/assets/images/flags/emty.png" alt="Logo" class="logo-image avatar-md rounded-circle img-thumbnail image_class" id="favPreview">
+                                                        <div class="edit-icon" onclick="triggerFavIconFileInput()">
+                                                            <img src="https://img.icons8.com/material-outlined/24/000000/edit.png" alt="Edit">
+                                                        </div>
+                                                    </div>
+                                                    <input type="file" id="fav-input" name="image" class="file-input" accept="image/*" onchange="previewFav(event)">
                                                 </div>
                                             </div>
-                                            <input type="file" id="logo-input" name="image" class="file-input" accept="image/*" onchange="previewLogo(event)">
-                                        </div>
-                                        <div class="col-sm-6 col-3">
-                                            <label for="formFile" class="form-label">Change Fav Icon<span style="color:#ff0000">*</span></label>
-                                            <br>
-                                            <div class="logo-wrapper mb-3">
-                                                <img src="/assets/images/flags/emty.png" alt="Logo" class="logo-image avatar-md rounded-circle img-thumbnail image_class" id="favPreview">
-                                                <div class="edit-icon" onclick="triggerFavIconFileInput()">
-                                                    <img src="https://img.icons8.com/material-outlined/24/000000/edit.png" alt="Edit">
-                                                </div>
+
+                                            <div class="mb-3">
+                                                <label for="duration">Company Phone No<span style="color:#ff0000">*</span></label>
+                                                <input id="duration" name="duration" type="text" class="form-control duration" placeholder="Company Phone No">
+                                                <span class="duration-validation error-validation" style="color:red;"></span>
                                             </div>
-                                            <input type="file" id="fav-input" name="image" class="file-input" accept="image/*" onchange="previewFav(event)">
+
+                                            <div class="mb-3">
+                                                <label for="duration">Footer<span style="color:#ff0000">*</span></label>
+                                                <input id="duration" name="duration" type="text" class="form-control duration" placeholder="Footer">
+                                                <span class="duration-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="university">Default Warehouse<span style="color:#ff0000">*</span></label>
+                                                <select class="form-select select2 university" name="university" id="university">
+                                                    <option value="" selected disabled>Select Default Warehouse</option>
+                                                </select>
+                                                <span class="university-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="university">State<span style="color:#ff0000">*</span></label>
+                                                <select class="form-select select2 university" name="university" id="university">
+                                                    <option value="" selected disabled>Select State</option>
+                                                </select>
+                                                <span class="university-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="duration">Postal Code<span style="color:#ff0000">*</span></label>
+                                                <input id="duration" name="duration" type="text" class="form-control duration" placeholder="Postal Code">
+                                                <span class="duration-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <div class="mb-3">
+                                                <label for="course_name">Company Name<span style="color:#ff0000">*</span></label>
+                                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Company Name">
+                                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="university">Default Currency<span style="color:#ff0000">*</span></label>
+                                                <select class="form-select select2 university" name="university" id="university">
+                                                    <option value="" selected disabled>Select Default Currency</option>
+                                                </select>
+                                                <span class="university-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="course_name">Default Email<span style="color:#ff0000">*</span></label>
+                                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Default Email">
+                                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="university">Default Customer<span style="color:#ff0000">*</span></label>
+                                                <select class="form-select select2 university" name="university" id="university">
+                                                    <option value="" selected disabled>Select Default Customer</option>
+                                                </select>
+                                                <span class="university-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="country">Country<span style="color:#ff0000">*</span></label>
+                                                <select class="form-select select2 country" name="country" id="country">
+                                                    <option value="" selected disabled>Select Country</option>
+                                                    @if($country)
+                                                    @foreach($country as $key=> $value)
+                                                    <option value="{{$value->id}}">{{$value->country_name}} ({{$value->country_code}})</option>
+                                                    @endforeach
+                                                    @endif
+                                                </select>
+                                                <span class="country-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="course_name">City<span style="color:#ff0000">*</span></label>
+                                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="City">
+                                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="university">Date Formate<span style="color:#ff0000">*</span></label>
+                                                <select class="form-select select2 university" name="university" id="university">
+                                                    <option value="" selected disabled>Select Date Formate</option>
+                                                </select>
+                                                <span class="university-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-12">
+
+                                            <div class="mb-3">
+                                                <label for="application_process">Location Address</label>
+                                                <textarea class="form-control services" name="services" id="services" rows="5" placeholder="Location Address"></textarea>
+                                                <span class="services-validation error-validation" style="color:red;"></span>
+                                            </div>
+
                                         </div>
                                     </div>
 
-                                    <div class="mb-3">
-                                        <label for="country">Country<span style="color:#ff0000">*</span></label>
-                                        <select class="form-select select2 country" name="country" id="country">
-                                            <option value="" selected disabled>Select Country</option>
-                                            @if($country)
-                                            @foreach($country as $key=> $value)
-                                            <option value="{{$value->id}}">{{$value->country_name}} ({{$value->country_code}})</option>
-                                            @endforeach
-                                            @endif
-                                        </select>
-                                        <span class="country-validation error-validation" style="color:red;"></span>
+                                    <div class="d-flex flex-wrap left_side gap-2">
+                                        <button type="submit" class="btn btn-primary waves-effect waves-light">Save </button>
                                     </div>
+                                </form>
 
-                                    <div class="mb-3">
-                                        <label for="duration">Course Duration<span style="color:#ff0000">*</span></label>
-                                        <input id="duration" name="duration" type="text" class="form-control duration" placeholder="Course Duration">
-                                        <span class="duration-validation error-validation" style="color:red;"></span>
-                                    </div>
+                            </div>
+                        </div>
 
-                                    <div class="mb-3">
-                                        <label for="eligibility">Eligibility Criteria<span style="color:#ff0000">*</span></label>
-                                        <textarea class="form-control eligibility" name="eligibility" id="eligibility" rows="5" placeholder="Eligibility Criteria"></textarea>
-                                        <span class="eligibility-validation error-validation" style="color:red;"></span>
-                                    </div>
+                    </div>
+                </div>
 
-                                    <div class="mb-3">
-                                        <label for="application_process">Application Process</label>
-                                        <textarea class="form-control application_process" name="application_process" id="application_process" rows="5" placeholder="Application Process"></textarea>
-                                        <span class="application_process-validation error-validation" style="color:red;"></span>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label for="visa_process">Visa Process</label>
-                                        <textarea class="form-control visa_process" name="visa_process" id="visa_process" rows="5" placeholder="Visa Process"></textarea>
-                                        <span class="visa_process-validation error-validation" style="color:red;"></span>
-                                    </div>
-
-                                </div>
-
-                                <div class="col-sm-6">
-                                    <div class="mb-3">
-                                        <label for="course_name">Company Name<span style="color:#ff0000">*</span></label>
-                                        <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Company Name">
-                                        <span class="course_name-validation error-validation" style="color:red;"></span>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label for="university">Default Currency<span style="color:#ff0000">*</span></label>
-                                        <select class="form-select select2 university" name="university" id="university">
-                                            <option value="" selected disabled>Select Default Currency</option>
-                                        </select>
-                                        <span class="university-validation error-validation" style="color:red;"></span>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label for="course_name">Default Email<span style="color:#ff0000">*</span></label>
-                                        <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Default Email">
-                                        <span class="course_name-validation error-validation" style="color:red;"></span>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label for="time">Course Time<span style="color:#ff0000">*</span></label>
-                                        <select class="form-select select2 time" name="time" id="time">
-                                            <option value="" selected disabled>Select Time</option>
-                                            <option value="Part Time">Part Time</option>
-                                            <option value="Full Time">Full Time</option>
-                                        </select>
-                                        <span class="time-validation error-validation" style="color:red;"></span>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label for="populer">Is Popular</label>
-                                        <br>
-                                        <input type="checkbox" id="populer" class="populer" data-toggle="switchbutton" data-onlabel="Yes" data-offlabel="No">
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label for="requierd_docs">Course Description<span style="color:#ff0000">*</span></label>
-                                        <textarea class="form-control description" name="description" id="description" rows="5" placeholder="Course Description"></textarea>
-                                        <span class="description-validation error-validation" style="color:red;"></span>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label for="requierd_docs">Required Documents<span style="color:#ff0000">*</span></label>
-                                        <textarea class="form-control requierd_docs" name="requierd_docs" id="requierd_docs" rows="5" placeholder="Requierd Documents"></textarea>
-                                        <span class="requierd_docs-validation error-validation" style="color:red;"></span>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label for="application_process">Flyoverind Services</label>
-                                        <textarea class="form-control services" name="services" id="services" rows="5" placeholder="Flyoverind Services"></textarea>
-                                        <span class="services-validation error-validation" style="color:red;"></span>
-                                    </div>
-
+                <!-- start page list -->
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0 font-size-18">Clear Cache</h4>
+                        </div>
+                        <div class="card">
+                            <div class="card-body border-bottom">
+                                <div class="d-flex align-items-center">
+                                    <a href="#" class="btn btn-primary">Clear Cache</a>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end page list -->
 
-                            <div class="d-flex flex-wrap left_side gap-2">
-                                <button type="submit" class="btn btn-primary waves-effect waves-light">Add </button>
-                                <a href="/course">
-                                    <button type="button" class="btn btn-secondary waves-effect waves-light">Cancel</button>
-                                </a>
+            </div>
+
+            <div id="tab2" class="tab-content">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0 font-size-18">Prefixes Settings</h4>
+
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a>
+                                    </li>
+                                    <li class="breadcrumb-item active">Prefixes Settings</li>
+                                </ol>
                             </div>
-                        </form>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- end page title -->
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+
+                                <form class="formSubmit" data-content=" " id="formSubmit">
+                                    @csrf
+                                    <div class="row">
+                                        <div class="col-sm-6">
+
+                                            <div class="mb-3">
+                                                <label for="duration">Purchases<span style="color:#ff0000">*</span></label>
+                                                <input id="duration" name="duration" type="text" class="form-control duration" placeholder="Purchases">
+                                                <span class="duration-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="duration">Sales<span style="color:#ff0000">*</span></label>
+                                                <input id="duration" name="duration" type="text" class="form-control duration" placeholder="Sales">
+                                                <span class="duration-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="duration">Expense<span style="color:#ff0000">*</span></label>
+                                                <input id="duration" name="duration" type="text" class="form-control duration" placeholder="Expense">
+                                                <span class="duration-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <div class="mb-3">
+                                                <label for="course_name">Purchases Returns<span style="color:#ff0000">*</span></label>
+                                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Purchases Returns">
+                                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="course_name">Sales Returns<span style="color:#ff0000">*</span></label>
+                                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Sales Returns">
+                                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex flex-wrap left_side gap-2">
+                                        <button type="submit" class="btn btn-primary waves-effect waves-light">Save </button>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="tab3" class="tab-content">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0 font-size-18">Email Settings</h4>
+
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a>
+                                    </li>
+                                    <li class="breadcrumb-item active">Email Settings</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- end page title -->
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+
+                                <form class="formSubmit" data-content=" " id="formSubmit">
+                                    @csrf
+                                    <div class="row">
+                                        <div class="col-sm-6">
+
+                                            <div class="mb-3">
+                                                <label for="duration">MAIL_MAILER<span style="color:#ff0000">*</span></label>
+                                                <input id="duration" name="duration" type="text" class="form-control duration" placeholder="MAIL_MAILER">
+                                                <span class="duration-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="duration">MAIL_PORT<span style="color:#ff0000">*</span></label>
+                                                <input id="duration" name="duration" type="text" class="form-control duration" placeholder="MAIL_PORT">
+                                                <span class="duration-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="duration">MAIL_USERNAME<span style="color:#ff0000">*</span></label>
+                                                <input id="duration" name="duration" type="text" class="form-control duration" placeholder="MAIL_USERNAME">
+                                                <span class="duration-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="course_name">Sender Name<span style="color:#ff0000">*</span></label>
+                                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Sender Name">
+                                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <div class="mb-3">
+                                                <label for="course_name">MAIL_HOST<span style="color:#ff0000">*</span></label>
+                                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="MAIL_HOST">
+                                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="duration">MAIL_ENCRYPTION<span style="color:#ff0000">*</span></label>
+                                                <input id="duration" name="duration" type="text" class="form-control duration" placeholder="MAIL_ENCRYPTION">
+                                                <span class="duration-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="course_name">MAIL_PASSWORD<span style="color:#ff0000">*</span></label>
+                                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="MAIL_PASSWORD">
+                                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex flex-wrap left_side gap-2">
+                                        <button type="submit" class="btn btn-primary waves-effect waves-light">Save </button>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
 
                     </div>
                 </div>
 
             </div>
         </div>
+
     </div> <!-- container-fluid -->
 </div>
 @endsection
 
 @section('js')
 <script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap-switch-button@1.1.0/dist/bootstrap-switch-button.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#tabs-nav li:first-child').addClass('active');
+        $('.tab-content').hide();
+        $('.tab-content:first').show();
+
+        // Click function
+        $('#tabs-nav li').click(function() {
+            $('#tabs-nav li').removeClass('active');
+            $(this).addClass('active');
+            $('.tab-content').hide();
+
+            var activeTab = $(this).find('a').attr('href');
+            $(activeTab).fadeIn();
+            return false;
+        });
+    });
+</script>
 <script>
     function triggerLogoFileInput() {
         document.getElementById('logo-input').click();
