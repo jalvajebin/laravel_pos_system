@@ -120,17 +120,17 @@
                 <li class="menu-title" key="t-pages">Setting</li>
                 @can('settings-read')
                 <li>
-                    <a href="#"
+                    <a href="{{ route('warehouse.index') }}"
                         class="waves-effect">
                         <i class="bx bx-home"></i>
                         <span key="t-home">Warehouse</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#"
+                    <a href="{{ route('currency.index') }}"
                         class="waves-effect">
                         <i class="bx bx-dollar"></i>
-                        <span key="t-dollar">Currency</span>
+                        <span key="t-dollar">Currencies</span>
                     </a>
                 </li>
                 <li>
