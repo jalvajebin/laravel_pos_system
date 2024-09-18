@@ -16,23 +16,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
         $this->call([
+            LoginSeeder::class,
             RoleSeeder::class,
             Permissions::class,
             ModelHasRoleSeeder::class,
             RoleHasPermissionSeeder::class,
             CountrySeeder::class,
-            CourseTypeSeeder::class,
-            IntakeSeeder::class,
-            UniversitySeeder::class,
-            LoginSeeder::class,
-            PrivacyPolicySeeder::class,
         ]);
     }
 }

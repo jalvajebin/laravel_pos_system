@@ -18,13 +18,12 @@ class LoginSeeder extends Seeder
     {
         DB::table('users')->insert([
             'name' => 'admin',
-            'email' => 'flyoverindvisa@gmail.com',
-            'password' => Hash::make('FlyoveR@1239189'),
-            'phone' => '+91 8921993367',
+            'email' => 'admin@gmail.com',
+            'password' => Hash::make('admin123'),
+            'phone' => '+91 1234567890',
             'role_id' => 1,
             'status' => 1,
-            'is_admin' => 1,
-            'image' => 'adminprofile.jpg',
+            'is_admin' => 1
         ]);
     }
 }
