@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\AffiliationController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ForgotPasswordController;
 use App\Http\Controllers\Admin\PrivacyPolicyController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\StreamController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\BannerController;
@@ -137,5 +138,9 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::get('/{id}', [CategoryController::class, 'getCatById'])->name('admin.category.getbyid');
         Route::post('/change-status', [CategoryController::class, 'changeStatus'])->name('category.status');
         Route::delete('/{id}',[CategoryController::class,'deleteCat'])->name('category.delete');
+    });
+
+    Route::group(['prefix'=>'products'],function(){
+        Route::get('/',[ProductController::class,'index'])->name('admin.product.index');
     });
 });
