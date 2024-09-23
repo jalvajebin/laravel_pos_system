@@ -18,8 +18,6 @@
 
 
                 <li class="menu-title" key="t-apps">Apps</li>
-
-                @can('country-management-read')
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('country*') ? 'mm-active' : '' }}">
@@ -34,29 +32,30 @@
 
                     </ul>
                 </li>
-                @endcan
-                @can('university-management-read')
-                <li>
+                {{-- <li>
                     <a href="javascript: void(0);"
-                        class="has-arrow waves-effect {{ Request::is('university-management*') ? 'mm-active' : '' }}">
+                    class="has-arrow waves-effect {{ Request::is('university-management*') ? 'mm-active' : '' }}">
                         <i class="bx bx-buildings"></i>
                         <span key="t-wrench">University Management</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
-                        <li class="{{ Request::is('affiliations*') ? 'mm-active' : '' }}"><a
-                                href="{{ url('/affiliations') }}" key="t-tui-calendar">Affiliations</a></li>
-                        <li class="{{ Request::is('university-management*') ? 'mm-active' : '' }}"><a
-                                href="{{ route('university.index') }}" key="t-tui-calendar">University</a></li>
-                        <li class="{{ Request::is('gallery*') ? 'mm-active' : '' }}"> <a href="{{ url('/gallery') }}"
-                                key="t-full-calendar">Gallery</a></li>
-                        <li class="{{ Request::is('university-enquiry*') ? 'mm-active' : '' }}"><a
-                                href="{{ url('/university-enquiry') }}" key="t-tui-calendar">Enquiries</a></li>
-                        <li class="{{ Request::is('university-management/accommodation*') ? 'mm-active' : '' }}"><a
-                                href="{{ route('accommodations') }}" key="t-tui-calendar">Accommodations</a></li>
+                        <li class=" ">
+                            <a href=" " key="t-tui-calendar">Affiliations</a>
+                        </li>
+                        <li class=" ">
+                            <a href=" " key="t-tui-calendar">University</a>
+                        </li>
+                        <li class=" ">
+                            <a href=" " key="t-full-calendar">Gallery</a>
+                        </li>
+                        <li class=" ">
+                            <a href=" ">Enquiries</a>
+                        </li>
+                        <li class=" ">
+                            <a href=" " key="t-tui-calendar">Accommodations</a>
+                        </li>
                     </ul>
-                </li>
-                @endcan
-                @can('course-management-read')
+                </li> --}}
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('course*') ? 'mm-active' : '' }}">
@@ -75,8 +74,6 @@
                                 key="t-tui-calendar">Enquiries</a></li>
                     </ul>
                 </li>
-                @endcan
-                @can('course-application-read')
                 <li>
                     <a href="{{ url('/admission') }}"
                         class="waves-effect {{ Request::is('admission*') ? 'mm-active' : '' }}">
@@ -85,8 +82,6 @@
                         <span key="t-book-open">Course Application</span>
                     </a>
                 </li>
-                @endcan
-                @can('service-management-read')
                 <li>
                     <a href="{{ url('/service') }}"
                         class="waves-effect {{ Request::is('service*') ? 'mm-active' : '' }}">
@@ -94,10 +89,6 @@
                         <span key="t-file-manager">Service Management</span>
                     </a>
                 </li>
-                @endcan
-
-
-                @can('service-application-read')
                 <li>
                     <a href="{{ url('/application-service') }}"
                         class="waves-effect {{ Request::is('application-service') ? 'mm-active' : '' }}">
@@ -105,8 +96,6 @@
                         <span key="t-file">Services Application</span>
                     </a>
                 </li>
-                @endcan
-                @can('App-Customer-read')
                 <li>
                     <a href="{{ route('customer.index') }}"
                         class="waves-effect  {{ Request::is('customers*') ? 'mm-active' : '' }}">
@@ -114,7 +103,7 @@
                         <span key="t-file-manager">App Customer</span>
                     </a>
                 </li>
-                @endcan
+              
 
                  
                 <li>
@@ -139,7 +128,6 @@
 
 
                 <li class="menu-title" key="t-pages">Setting</li>
-                @can('settings-read')
                 <li>
                     <a href="{{ route('warehouse.index') }}"
                         class="waves-effect">
@@ -181,7 +169,6 @@
                         <li><a href="{{ route('app.banner') }}" key="t-full-calendar">App Banner</a></li>
                     </ul>
                 </li> -->
-                @endcan
                 <li>
                     <a href="/logout" class="waves-effect">
                         <i class="bx bx-log-out"></i>
