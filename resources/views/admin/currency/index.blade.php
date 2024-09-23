@@ -25,7 +25,6 @@
         </div>
 
         <div class="row">
-
             <div class="col-lg-12">
                 <div class="card top-hd-box-border">
                     <div class="card-body">
@@ -40,7 +39,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
 
     </div>
@@ -51,41 +49,32 @@
                 <div class="col-md-12">
                     <div class="card">
                         <div class="card-body">
-                            <table id="myTable-service" class="table table-bordered mb-3 dt-responsive  nowrap w-100">
+                            <table id="myTable-currency" class="table table-bordered mb-3 dt-responsive  nowrap w-100">
                                 <thead style="background-color:#d3dae4;">
                                     <tr>
-                                        <th scope="col" width="10px"
-                                            style="text-align: left; background-color:#d3dae4;">No</th>
-                                        <th scope="col" style="background-color:#d3dae4;">State</th>
-                                        <th scope="col" style="background-color:#d3dae4;">Country</th>
-                                        <th scope="col" width="10px" style="background-color:#d3dae4;">Status
-                                        </th>
-                                        <th scope="col" width="20px" style="background-color:#d3dae4;">Created
-                                            By</th>
-                                        <th scope="col" width="20px" style="background-color:#d3dae4;">Updated
-                                            By</th>
-                                        <th scope="col" width="20px" style="background-color:#d3dae4;">
-                                            Action</th>
+                                        <th scope="col" width="10px" style="text-align: left; background-color:#d3dae4;">Si.No</th>
+                                        <th scope="col" width="30px" style="background-color:#d3dae4;">Currency Name</th>
+                                        <th scope="col" width="10px" style="background-color:#d3dae4;">Currency Code</th>
+                                        <th scope="col" width="10px" style="background-color:#d3dae4;">Currency Symbol</th>
+                                        <th scope="col" width="10px" style="background-color:#d3dae4;">Status</th>
+                                        <th scope="col" width="20px" style="background-color:#d3dae4;">Created Date</th>
+                                        <th scope="col" width="20px" style="background-color:#d3dae4;">Updated Date</th>
+                                        <th scope="col" width="20px" style="background-color:#d3dae4;">Action</th>
                                     </tr>
                                 </thead>
-                                <tbody class="state-result">
+                                <tbody class="currency-result">
+                                    @include('admin.currency.currency-result')
                                 </tbody>
                             </table>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
-
     </div>
-
-
-
-</div>
 </div>
 
-<div class="modal fade bs-example-modal-xl" id="stateModal" tabindex="-1" role="dialog"
+<div class="modal fade bs-example-modal-xl" id="currencyModal" tabindex="-1" role="dialog"
     aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-md">
         <div class="modal-content">
@@ -97,33 +86,33 @@
             </div>
             <form class="formSubmit" data-content=" " id="formSubmit">
                 @csrf
-                <input type="hidden" class="state_id" name="state_id" id="state_id">
+                <input type="hidden" class="currency_id" name="currency_id" id="currency_id">
                 <div class="modal-body p-4">
                     <div class="row">
                         <div class="col-sm-12">
                             <div class="mb-4">
-                                <label for="course_name">Name<span style="color:#ff0000">*</span></label>
-                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Enter Currency Name">
-                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                <label for="currency_name">Name<span style="color:#ff0000">*</span></label>
+                                <input id="currency_name" name="currency_name" type="text" class="form-control currency_name" placeholder="Enter Currency Name">
+                                <span class="currency_name-validation error-validation" style="color:red;"></span>
                             </div>
 
                             <div class="mb-4">
-                                <label for="duration">Code<span style="color:#ff0000">*</span></label>
-                                <input id="duration" name="duration" type="text" class="form-control duration" placeholder="Enter Currency Code">
-                                <span class="duration-validation error-validation" style="color:red;"></span>
+                                <label for="currency_code">Code<span style="color:#ff0000">*</span></label>
+                                <input id="currency_code" name="currency_code" type="text" class="form-control currency_code" placeholder="Enter Currency Code">
+                                <span class="currency_code-validation error-validation" style="color:red;"></span>
                             </div>
 
                             <div class="mb-4">
-                                <label for="course_name">Symbol<span style="color:#ff0000">*</span></label>
-                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Enter Currency Symbol">
-                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                <label for="currency_symbol">Symbol<span style="color:#ff0000">*</span></label>
+                                <input id="currency_symbol" name="currency_symbol" type="text" class="form-control currency_symbol" placeholder="Enter Currency Symbol">
+                                <span class="currency_symbol-validation error-validation" style="color:red;"></span>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer p-4">
-                    <button type="button" class="btn btn-secondary waves-effect"  data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary waves-effect waves-light" id="state-btn">Save </button>
+                    <button type="button" class="btn btn-secondary waves-effect" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary waves-effect waves-light" id="currency-btn">Save </button>
                 </div>
             </form>
         </div>
@@ -133,12 +122,11 @@
 @section('js')
 <script>
     $(document).ready(function() {
-
-        $('#myTable-service').DataTable();
-
+        $('#myTable-currency').DataTable();
     });
 </script>
 <script type="text/javascript">
+    // create ajax request
     $(document).ready(function(e) {
         $.ajaxSetup({
             headers: {
@@ -148,11 +136,11 @@
         var noImage = 'admin/images/no-image.png';
 
         $('.create-modal').on('click', function() {
-            $('#stateModal').modal('show');
+            $('#currencyModal').modal('show');
             $('.modal-title').text('Create Currency');
-            $('#state-btn').text('Save');
+            $('#currency-btn').text('Save');
             $('#formSubmit').trigger("reset");
-            $('#formSubmit').data('content', 'state/state-create');
+            $('#formSubmit').data('content', 'currency/create');
             $('.error-validation').html('');
 
         })
@@ -173,83 +161,121 @@
 
                 success: function(data) {
                     $("#formSubmit")[0].reset();
-                    $("#stateModal").modal('hide');
-                    stateResult();
+                    $("#currencyModal").modal('hide');
+                    currencyResult();
                     $("#loader").hide();
-
                     console.log(data.message);
                     var message = data.message;
-
-
-                    if (data.status == true)
-
-                    {
-
+                    if (data.status == true) {
                         Swal.fire(
-
                             '',
-
                             message,
-
                             'success'
-
                         ).then((result) => {
                             if (result.isConfirmed) {
                                 location.reload();
                             }
                         });
-
                     } else if (data.status == false) {
-
                         Swal.fire(
-
                             '',
-
                             message,
-
                             'error'
-
                         );
-
                     }
-
-
-
                 },
                 error: function(data) {
                     $("#loader").hide();
-                    console.log(data.responseJSON.errors);
-                    var country_id = data.responseJSON.errors.country_id;
-                    var state_name = data.responseJSON.errors.state_name;
-                    $('.country_id-validation').html(country_id);
-                    $('.state_name-validation').html(state_name);
+                    var currency_name = data.responseJSON.errors.currency_name;
+                    var currency_code = data.responseJSON.errors.currency_code;
+                    var currency_symbol = data.responseJSON.errors.currency_symbol;
+                    $('.currency_name-validation').html(currency_name);
+                    $('.currency_code-validation').html(currency_code);
+                    $('.currency_symbol-validation').html(currency_symbol);
 
                 }
             });
         });
     });
+    //end create
 
-
-    function stateResult() {
+    // data fetch ajax request
+    function currencyResult() {
         $.ajax({
-
             type: 'get',
-            url: base_url + 'state',
+            url: base_url + 'currency',
             data: {},
             success: function(result) {
-                $('.state-result').html(result.html);
-
+                $('.currency-result').html(result.html);
             },
             error: function() {
 
             }
         });
     }
-</script>
-<script>
+    //end data fetch
+
+    // edit ajax request
+    $(document).on('click', '.editIcon', function() {
+        $('.error-validation').html('');
+        $('.modal-title').text('Edit Currency');
+        $('#currency-btn').text('Save Changes');
+        $("#loader").show();
+        var id = $(this).data('id');
+        $('#formSubmit').data('content', 'currency/update/' + id);
+
+        $.ajax({
+            type: "get",
+            url: base_url + 'currency/edit/' + id,
+            data: {},
+            success: function(res) {
+                $('#currencyModal').modal('show');
+                $("#loader").hide();
+                console.log(res.data);
+                var result = res.data;
+                var currency_id = result.id;
+                var currency_name = result.currency_name;
+                var currency_code = result.currency_code;
+                var currency_symbol = result.currency_symbol;
+                $('.currency_id').val(currency_id);
+                $('.currency_name').val(currency_name);
+                $('.currency_code').val(currency_code);
+                $('.currency_symbol').val(currency_symbol);
+            },
+            error: function(result) {
+                $("#loader").hide();
+            }
+        })
+    });
+    //end edit
+
+    // status change ajax request
+    $(document).on('click', '.status', function() {
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        var id = $(this).val();
+        $.ajax({
+            type: "post",
+            data: {
+                id: id
+            },
+            url: base_url + "currency/status-change",
+            success: function(response) {
+                alertify.set('notifier', 'position', 'top-right');
+                alertify.success(response.status, 1);
+            },
+            error: function() {
+                console.log('error');
+            }
+        })
+    });
+    //end status change
+
     // delete employee ajax request
     $(document).on('click', '.deleteIcon', function(e) {
-
         var form = $(this).closest("form");
         var name = $(this).data("name");
         var id = $(this).data('id');
@@ -267,12 +293,12 @@
             if (result.isConfirmed) {
                 $.ajax({
                     type: "get",
-                    url: base_url + 'state/state-delete/' + id,
+                    url: base_url + 'currency/delete/' + id,
 
                     data: {},
                     success: function(response) {
                         console.log(response);
-                        stateResult();
+                        currencyResult();
                         Swal.fire(
                             'Deleted!',
                             'Your file has been deleted.',
@@ -288,69 +314,5 @@
         })
     });
     //end delete
-</script>
-<script>
-    $(document).on('click', '.editIcon', function() {
-        $('.error-validation').html('');
-        $('.modal-title').text('Edit State');
-        $('#state-btn').text('Save Changes');
-        $("#loader").show();
-        var id = $(this).data('id');
-        $('#formSubmit').data('content', 'state/state-update/' + id);
-
-        $.ajax({
-            type: "get",
-            url: base_url + 'state/state-edit/' + id,
-            data: {},
-            success: function(res) {
-                $('#stateModal').modal('show');
-                $("#loader").hide();
-                console.log(res.data);
-                var result = res.data;
-                var country_id = result.country_id;
-                var state_name = result.state_name;
-                var state_id = result.id;
-                $('.country_id').val(country_id);
-                $('.state_name').val(state_name);
-                $('.state_id').val(state_id);
-
-            },
-            error: function(result) {
-                $("#loader").hide();
-            }
-
-        })
-
-    });
-</script>
-<script>
-    $(document).on('click', '.status', function() {
-        // alert("hiiiii");
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-        var id = $(this).val();
-
-        $.ajax({
-            type: "post",
-            data: {
-                id: id
-            },
-            url: base_url + "state/status-change",
-
-
-            success: function(response) {
-
-                alertify.set('notifier', 'position', 'top-right');
-                alertify.success(response.status, 1);
-
-            },
-            error: function() {
-                console.log('error');
-            }
-        })
-    })
 </script>
 @endsection
