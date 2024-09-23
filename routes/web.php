@@ -22,11 +22,16 @@ use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\BannerController;
 use App\Http\Controllers\CourseTypeController;
 use App\Http\Controllers\CurrencyController;
-use App\Http\Controllers\CustomerController;
+
 use App\Http\Controllers\ReferController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TermController;
 use App\Http\Controllers\WarehouseController;
+
+
+use App\Http\Controllers\Admin\SupplierController;
+use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\UniversityManagementController;
 
 /*
 |--------------------------------------------------------------------------
@@ -63,9 +68,74 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
     Route::post('/change-password', [LoginController::class, 'changePassword']);
     Route::get('/privacy-policy', [PrivacyPolicyController::class, 'privacyPolicy']);
     Route::post('/privacy-policy-update/{id}', [PrivacyPolicyController::class, 'privacyPolicyUpdate']);
-    Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
     Route::get('/currency', [CurrencyController::class, 'index'])->name('currency.index');
     Route::get('/warehouse', [WarehouseController::class, 'index'])->name('warehouse.index');
+
+
+    Route::group(['prefix' => 'suppliers'], function () {
+        Route::get('/', [SupplierController::class, 'index']);
+        Route::post('supplier-create', [SupplierController::class, 'store']);
+        Route::get('/getData', [SupplierController::class, 'getData'])->name('supplier.getData');
+        Route::get('supplier-delete/{id}', [SupplierController::class, 'destroy']);
+        Route::get('supplier-edit/{id}', [SupplierController::class, 'edit']);
+        Route::post('supplier-update/{id}', [SupplierController::class, 'update']);
+        Route::post('status-change', [SupplierController::class, 'changeStatus']);
+ 
+    });
+
+    Route::group(['prefix' => 'customers'], function () {
+        Route::get('/', [CustomerController::class, 'index']);
+        Route::post('customer-create', [CustomerController::class, 'store']);
+        Route::get('/getData', [CustomerController::class, 'getData'])->name('customer.getData');
+        Route::get('customer-delete/{id}', [CustomerController::class, 'destroy']);
+        Route::get('customer-edit/{id}', [CustomerController::class, 'edit']);
+        Route::post('customer-update/{id}', [CustomerController::class, 'update']);
+        Route::post('status-change', [CustomerController::class, 'changeStatus']);
+ 
+    });
+    Route::prefix("user")->group(function () {
+        Route::get('/', [UserController::class, 'index']);
+        Route::post('user-create', [UserController::class, 'store']);
+        Route::get('user-delete/{id}', [UserController::class, 'delete']);
+        Route::get('user-edit/{id}', [UserController::class, 'edit']);
+        Route::post('user-update/{id}', [UserController::class, 'update']);
+        Route::post('status-change', [UserController::class, 'changeStatus']);
+    });
+
+    
+    Route::group(['prefix' => 'settings'], function () {
+        Route::get("/", [SettingsController::class, 'index'])->name('settings.index');
+        Route::post("/application/update", [SettingsController::class, 'updateSettings']);
+        Route::post("/prefix/update", [SettingsController::class, 'updatePrefix']);
+        Route::post("/email/update", [SettingsController::class, 'updateEmail']);
+    });
+
+    Route::prefix("currency")->group(function () {
+        Route::get('/', [CurrencyController::class, 'index'])->name('currency.index');
+        Route::post('create', [CurrencyController::class, 'store']);
+        Route::get('edit/{id}', [CurrencyController::class, 'edit']);
+        Route::post('update/{id}', [CurrencyController::class, 'update']);
+        Route::post('status-change', [CurrencyController::class, 'changeStatus']);
+        Route::get('delete/{id}', [CurrencyController::class, 'destroy']);
+    });
+
+    Route::prefix("warehouse")->group(function () {
+        Route::get('/', [WarehouseController::class, 'index'])->name('warehouse.index');
+        Route::post('create', [WarehouseController::class, 'store']);
+        Route::get('edit/{id}', [WarehouseController::class, 'edit']);
+        Route::post('update/{id}', [WarehouseController::class, 'update']);
+        Route::post('status-change', [WarehouseController::class, 'changeStatus']);
+        Route::get('delete/{id}', [WarehouseController::class, 'destroy']);
+    });
+
+    Route::group(['prefix' => 'university-management'], function () {
+        Route::get('/', [UniversityManagementController::class, 'index'])->name('university.index');
+        Route::get('/getData', [UniversityManagementController::class, 'getData'])->name('university.getData');
+        Route::get('/{id}', [UniversityManagementController::class, 'getUniversityById'])->name('university.get');
+        Route::post('/', [UniversityManagementController::class, 'addUniversity'])->name('university.add');
+        Route::post('/change-status', [UniversityManagementController::class, 'changeStatus'])->name('university.status');
+        Route::delete('/{id}', [UniversityManagementController::class, 'deleteUniversity'])->name('university.delete');
+    });
 
     Route::prefix("gallery")->group(function () {
         Route::get('/', [GalleryController::class, 'index']);
@@ -105,6 +175,7 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post('user-update/{id}', [UserController::class, 'update']);
         Route::post('status-change', [UserController::class, 'changeStatus']);
     });
+    
 
     Route::prefix("enquiry")->group(function () {
         Route::get('/', [EnquiryController::class, 'courseEnquiry']);

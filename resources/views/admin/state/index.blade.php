@@ -193,13 +193,13 @@
     </div>
 @endsection
 @section('js')
-    <script>
+    {{-- <script>
         $(document).ready(function() {
 
             $('#myTable-service').DataTable();
 
         });
-    </script>
+    </script> --}}
     <script type="text/javascript">
         $(document).ready(function(e) {
             $.ajaxSetup({
