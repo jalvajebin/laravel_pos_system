@@ -1,11 +1,8 @@
 <?php
 
-use App\Http\Controllers\Admin\AccommodationController;
-use App\Http\Controllers\Admin\AdmissionRequestController;
 use App\Http\Controllers\Admin\LoginController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\UniversityManagementController;
 use App\Http\Controllers\Admin\CountryController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\EnquiryController;
@@ -13,7 +10,6 @@ use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\Admin\ServiceApplicationController;
 use App\Http\Controllers\Admin\StateController;
 use App\Http\Controllers\Admin\AffiliationController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -21,6 +17,7 @@ use App\Http\Controllers\Admin\ForgotPasswordController;
 use App\Http\Controllers\Admin\PrivacyPolicyController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\StreamController;
+use App\Http\Controllers\Admin\UnitController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\BannerController;
 use App\Http\Controllers\CourseTypeController;
@@ -137,10 +134,27 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post('/', [CategoryController::class, 'addCategory'])->name('category.add');
         Route::get('/{id}', [CategoryController::class, 'getCatById'])->name('admin.category.getbyid');
         Route::post('/change-status', [CategoryController::class, 'changeStatus'])->name('category.status');
-        Route::delete('/{id}',[CategoryController::class,'deleteCat'])->name('category.delete');
+        Route::delete('/{id}', [CategoryController::class, 'deleteCat'])->name('category.delete');
     });
 
-    Route::group(['prefix'=>'products'],function(){
-        Route::get('/',[ProductController::class,'index'])->name('admin.product.index');
+    Route::group(['prefix' => 'products'], function () {
+        Route::get('/', [ProductController::class, 'index'])->name('admin.product.index');
+        Route::get('/getData',[ProductController::class,'getData'])->name('admin.product.getData');
+        Route::post('/',[ProductController::class,'addProduct'])->name('admin.product.add');
+        Route::get('/{id}',[ProductController::class,'getProductById'])->name('admin.product.getbyid');
+        Route::post('/change-status',[ProductController::class,'changeStatus'])->name('admin.product.status');
+        Route::delete('/{id}',[ProductController::class,'deleteProduct'])->name('admin.product.delete');
     });
+
+    Route::group(['prefix' => 'units'], function () {
+        Route::get('/', [UnitController::class, 'index'])->name("admin.units.index");
+        Route::get('/getData',[UnitController::class,'getData'])->name('admin.units.getData');
+        Route::post('/',[UnitController::class,'createUnit'])->name('admin.units.add');
+        Route::get('/{id}',[UnitController::class,'getUnitById'])->name('admin.units.getbyid');
+        Route::post('/change-status',[UnitController::class,'changeStatus'])->name('admin.units.status');
+        Route::delete("/{id}",[UnitController::class,'deleteUnit'])->name('admin.units.delete');
+    });
+
+
+
 });

@@ -24,7 +24,7 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
+            <div class="row heading_row">
                 <div class="col-lg-12">
                     <div class="card top-hd-box-border">
                         <div class="card-body">
@@ -53,7 +53,9 @@
                                                 <th scope="col" width="10px;">No</th>
                                                 <th scope="col" width="40px;">Name</th>
                                                 <th scope="col" width="50px;">Price</th>
+                                                <th scope="col" width="50px;">Offer Price</th>
                                                 <th scope="col" width="10px">In stock</th>
+                                                <th scope="col" width="50px;">Description</th>
                                                 <th scope="col" width="20px;">Updated By</th>
                                                 <th scope="col" width="30px;">Created At</th>
                                                 <th scope="col" width="10px;">Status</th>

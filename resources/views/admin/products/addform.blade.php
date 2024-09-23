@@ -1,10 +1,10 @@
 <div class="col-12">
     <div class="card">
         <div class="card-body">
-            <h4 class="card-title mb-3 university_heading">Add University</h4>
-            <form id="universityForm">
+            <h4 class="card-title mb-3 university_heading"></h4>
+            <form id="productForm">
                 @csrf
-                <input type="hidden" name="university_id" id="university_id">
+                <input type="hidden" name="id" id="id">
                 <div class="row">
                     <div class="col-sm-4">
                         <div class="d-flex align-items-start">
@@ -17,14 +17,11 @@
                                     <label for="formFile" class="form-label">Product Image<span
                                             style="color:#ff0000">*</span> </label>
                                     <input class="form-control" type="file" id="uploadFile1" name="product_image">
-
                                 </div>
-                                <span class="logo_validation error-validation" style="color: red;"></span>
+                                <span class="image_validation error-validation" style="color: red;"></span>
                             </div>
-
                         </div>
                     </div>
-
                     <div class="col-sm-4">
                         <div class="mb-3">
                             <label for="name">Product Name <span style="color:#ff0000">*</span></label>
@@ -33,60 +30,66 @@
                             <span class="name_validation error-validation" style="color: red;"></span>
                         </div>
                     </div>
+
                     <div class="col-sm-4">
                         <div class="mb-3">
-                            <label for="location">Location <span style="color:#ff0000">*</span></label>
-                            <input id="location" name="location" type="text" class="form-control"
-                                placeholder="Location">
-                            <input type="hidden" name="latitude" id="latitude">
-                            <input type="hidden" name="longitude" id="longitude">
-                            <span class="location_validation error-validation" style="color: red;"></span>
+                            <label for="category">Category <span style="color:#ff0000">*</span></label>
+                            <select name="category" id="category" class="form-control select2"
+                                aria-placeholder="Select Category">
+                                <option value="" disabled selected>Select Category</option>
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                @endforeach
+                            </select>
+                            <span class="category_validation error-validation" style="color: red;"></span>
                         </div>
                     </div>
                     <div class="col-sm-4">
                         <div class="mb-3">
-                            <label for="est_year">Established Year <span style="color:#ff0000">*</span></label>
-                            <input id="est_year" name="est_year" class="form-control numberValidation" type="text"
-                                placeholder="Enter established year" maxlength="4">
-                            <span class="estd_validation error-validation" style="color: red;"></span>
+                            <label for="category">Units <span style="color:#ff0000">*</span></label>
+                            <select name="unit" id="unit" class="form-control select2"
+                                aria-placeholder="Select unit">
+                                <option value="" disabled selected>Select unit</option>
+                                @foreach ($units as $unit)
+                                    <option value="{{ $unit->id }}">{{ $unit->name }}</option>
+                                @endforeach
+                            </select>
+                            <span class="unit_validation error-validation" style="color: red;"></span>
                         </div>
                     </div>
                     <div class="col-sm-4">
                         <div class="mb-3">
-                            <label for="email">Email Address <span style="color:#ff0000">*</span></label>
-                            <input id="email" name="email" type="text" class="form-control"
-                                placeholder="Enter Email">
-                            <span class="email_validation error-validation" style="color: red;"></span>
+                            <label for="price">Price <span style="color:#ff0000">*</span></label>
+                            <input id="price" name="price" type="text" class="form-control numberValidation"
+                                placeholder="Enter Product Price">
+                            <span class="price_validation error-validation" style="color: red;"></span>
                         </div>
                     </div>
                     <div class="col-sm-4">
                         <div class="mb-3">
-                            <label for="phone">Phone Number <span style="color:#ff0000">*</span></label>
-                            <input id="phone" name="phone" type="text" class="form-control"
-                                placeholder="Enter Phone Number">
-                            <span class="phone_validation error-validation" style="color: red;"></span>
+                            <label for="price">Offer price <span style="color:#ff0000">*</span></label>
+                            <input id="offer_price" name="offer_price" type="text"
+                                class="form-control numberValidation" placeholder="Enter Product Price">
+                            <span class="offer_validation error-validation" style="color: red;"></span>
                         </div>
                     </div>
                     <div class="col-sm-4">
                         <div class="mb-3">
-                            <label for="website">Website <span style="color:#ff0000">*</span></label>
-                            <input id="website" name="website" type="text" class="form-control"
-                                placeholder="Enter Website">
-                            <span class="website_validation error-validation" style="color: red;"></span>
+                            <label for="stock">Stock <span style="color:#ff0000">*</span></label>
+                            <input id="stock" name="stock" type="text" class="form-control numberValidation"
+                                placeholder="Enter Product Stock">
+                            <span class="stock_validation error-validation " style="color: red;"></span>
                         </div>
                     </div>
                     <div class="col-md-12">
                         <div class="mb-3">
-                            <label for="description">University Description <span
-                                    style="color:#ff0000">*</span></label>
-                            <textarea class="form-control" id="description" name="description" rows="2"
-                                placeholder="University Description"></textarea>
-                            <span class="description_validation error-validation" style="color: red;"></span>
+                            <label for="description">Description <span style="color:#ff0000">*</span></label>
+                            <textarea class="form-control" id="description" name="description" rows="2" placeholder="Enter Description"></textarea>
                         </div>
                     </div>
                 </div>
                 <div class="d-flex flex-wrap left_side gap-2">
-                    <button type="submit" id="universitySubmitButton" onclick="addProduct(event)"
+                    <button type="submit" id="proButton" onclick="addProduct(event)"
                         class="btn btn-x btn-primary waves-effect waves-light">Add
                     </button>
                     <button type="button" onclick="productAddForm(3)"
@@ -97,27 +100,3 @@
         </div>
     </div>
 </div>
-<!-- ............................Multiple image ........................................... -->
-
-
-<!-- image should not be blank or not greater than 5 -->
-<!-- <script>
-    $('document').ready(function(e) {
-        $(document).on('click', '.upload-image', function(e) {
-            // $('.upload-image').click(function(e) {
-            var imageDiv = $(".boxDiv").length;
-            if (imageDiv == '') {
-                alert('Please upload image'); // Check here image selected or not
-                return false;
-            } else
-            if (imageDiv > 5) {
-                alert(
-                    'You can upload only 5 images'); //You can select only 5 images at a time to upload
-                return false;
-            } else if (imageDiv != '' && imageDiv <
-                6) { // image should not be blank or not greater than 5
-                $("#upload_image").submit();
-            }
-        });
-    });
-</script> -->

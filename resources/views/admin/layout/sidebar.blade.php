@@ -45,12 +45,14 @@
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('product*') ? 'mm-active' : '' }}">
-                        <i class="bx bx-flag"></i>
+                        <i class="bx bxs-box"></i>
                         <span key="t-wrench">Product Management</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
                         <li class="{{ Request::is('product*') ? 'mm-active' : '' }}"><a
                                 href="{{ route('admin.product.index') }}" key="t-tui-calendar">Products</a></li>
+                                <li class="{{ Request::is('unit*') ? 'mm-active' : '' }}"><a
+                                    href="{{ route('admin.units.index') }}" key="t-tui-calendar">Units</a></li>
 
                     </ul>
                 </li>

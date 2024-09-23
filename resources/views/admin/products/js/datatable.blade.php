@@ -4,7 +4,7 @@
 
     function dataTable() {
         $(function() {
-            datatable = $('#categoryTable').DataTable({
+            datatable = $('#productTable').DataTable({
                 pageLength: 10,
                 processing: true,
                 serverSide: true,
@@ -12,7 +12,7 @@
                 destroy: true,
                 searching: true,
                 ajax: {
-                    url: '{{ route('admin.category.getData') }}',
+                    url: '{{ route('admin.product.getData') }}',
                     type: "get",
                     data: function(d) {
 
@@ -23,13 +23,25 @@
                 ],
                 "paging": true,
                 columns: [{
-                        data: 'id',
+                        data: 'DT_RowIndex',
                         name: "id",
                         orderable: false
                     },
                     {
                         data: 'name',
                         name: "name"
+                    },
+                    {
+                        data: 'price',
+                        name: "price"
+                    },
+                    {
+                        data: 'offer_price',
+                        name: "offer_price"
+                    },
+                    {
+                        data: 'stock',
+                        name: "stock"
                     },
                     {
                         data: 'description',
@@ -79,11 +91,11 @@
                             var editForm = '';
 
                             var deleteForm = `<li class="delete_course" data-bs-toggle="tooltip" data-bs-placement="top" data-id="" aria-label="Delete">
-                                            <button type="button" onclick="deleteCategory(${data})" class="btn btn-sm btn-soft-danger"><i class="mdi mdi-delete-outline"></i></button>
+                                            <button type="button" onclick="deleteProduct(${data})" class="btn btn-sm btn-soft-danger"><i class="mdi mdi-delete-outline"></i></button>
                                         </li>`;
 
                             var editForm = `<li data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Edit">
-                                            <button type="button" onclick="editCategory(${data})" class="btn btn-sm btn-soft-info"><i class="mdi mdi-pencil-outline"></i></button>
+                                            <button type="button" onclick="editProduct(${data})" class="btn btn-sm btn-soft-info"><i class="mdi mdi-pencil-outline"></i></button>
                                         </li>`
 
 

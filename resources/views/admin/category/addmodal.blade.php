@@ -31,7 +31,7 @@
                         <button type="button" class="btn btn-secondary waves-effect" data-bs-dismiss="modal"
                             onclick="cancel()">Close</button>
                         <button type="submit" id="accoButton" class="btn btn-primary waves-effect waves-light"
-                            onclick="addCategory(event)">Add Accommodation</button>
+                            onclick="addCategory(event)">Add Category</button>
                     </div>
                 </form>
             </div>
