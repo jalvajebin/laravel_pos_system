@@ -38,7 +38,7 @@ class UserRequest extends FormRequest
                 Rule::unique('users', 'email')->whereNull('deleted_at'),
             ],
             'password' => 'required|min:8|max:16',
-            'role_id' => 'required',
+            // 'role_id' => 'required',
             'user_image' => 'image|max:2048',
             'confirm_password' => 'required|same:password'
 

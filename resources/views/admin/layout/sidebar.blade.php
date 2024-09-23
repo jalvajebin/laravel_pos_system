@@ -116,6 +116,27 @@
                 </li>
                 @endcan
 
+                 
+                <li>
+                    <a href="javascript: void(0);"
+                        class="has-arrow waves-effect">
+                        <i class="bx bx-flag"></i>
+                        <span key="t-wrench">Peoples</span>
+                    </a>
+                    <ul class="sub-menu" aria-expanded="false">
+                        <li class="{{ Request::is('suppliers*') ? 'mm-active' : '' }}"><a href="{{ url('/suppliers') }}"
+                                key="t-tui-calendar">Suppliers</a></li>
+                        <li class="{{ Request::is('customers*') ? 'mm-active' : '' }}"> <a href="{{ url('/customers') }}"
+                                key="t-full-calendar">Customers</a></li>
+                        <li class="{{ Request::is('user*') ? 'mm-active' : '' }}"> <a href="{{ url('/user') }}"
+                                    key="t-full-calendar">Users</a></li>
+
+                    </ul>
+                </li>
+               
+
+
+
 
                 <li class="menu-title" key="t-pages">Setting</li>
                 @can('settings-read')
