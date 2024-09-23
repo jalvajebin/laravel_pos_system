@@ -35,7 +35,6 @@ class StateController extends Controller
     }
     public function store(Request $request)
     {
-        //  dd($request->all());
         $message = "You Have Successfully Created";
         $status = true;
         $request->validate(

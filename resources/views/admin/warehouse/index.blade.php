@@ -4,6 +4,11 @@
 @endsection
 @section('css')
 <meta name="csrf-token" content="{{ csrf_token() }}">
+<style>
+    td a {
+        color: #495057;
+    }
+</style>
 @endsection
 
 @section('content')
@@ -25,7 +30,6 @@
         </div>
 
         <div class="row">
-
             <div class="col-lg-12">
                 <div class="card top-hd-box-border">
                     <div class="card-body">
@@ -40,7 +44,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
 
     </div>
@@ -51,41 +54,33 @@
                 <div class="col-md-12">
                     <div class="card">
                         <div class="card-body">
-                            <table id="myTable-service" class="table table-bordered mb-3 dt-responsive  nowrap w-100">
+                            <table id="myTable-warehouse" class="table table-bordered mb-3 dt-responsive  nowrap w-100">
                                 <thead style="background-color:#d3dae4;">
                                     <tr>
-                                        <th scope="col" width="10px"
-                                            style="text-align: left; background-color:#d3dae4;">No</th>
-                                        <th scope="col" style="background-color:#d3dae4;">State</th>
-                                        <th scope="col" style="background-color:#d3dae4;">Country</th>
-                                        <th scope="col" width="10px" style="background-color:#d3dae4;">Status
-                                        </th>
-                                        <th scope="col" width="20px" style="background-color:#d3dae4;">Created
-                                            By</th>
-                                        <th scope="col" width="20px" style="background-color:#d3dae4;">Updated
-                                            By</th>
-                                        <th scope="col" width="20px" style="background-color:#d3dae4;">
-                                            Action</th>
+                                        <th scope="col" width="10px" style="text-align: left; background-color:#d3dae4;">No</th>
+                                        <th scope="col" width="20px" style="background-color:#d3dae4;">State</th>
+                                        <th scope="col" width="20px" style="background-color:#d3dae4;">Country</th>
+                                        <th scope="col" width="40px" style="background-color:#d3dae4;">E-Mail</th>
+                                        <th scope="col" width="10px" style="background-color:#d3dae4;">Status</th>
+                                        <th scope="col" width="20px" style="background-color:#d3dae4;">Created By</th>
+                                        <th scope="col" width="20px" style="background-color:#d3dae4;">Updated By</th>
+                                        <th scope="col" width="20px" style="background-color:#d3dae4;">Action</th>
                                     </tr>
                                 </thead>
-                                <tbody class="state-result">
+                                <tbody class="warehouse-result">
+                                    @include('admin.warehouse.warehouse-result')
                                 </tbody>
                             </table>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
-
     </div>
 
-
-
-</div>
 </div>
 
-<div class="modal fade bs-example-modal-xl" id="stateModal" tabindex="-1" role="dialog"
+<div class="modal fade bs-example-modal-xl" id="warehouseModal" tabindex="-1" role="dialog"
     aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -97,39 +92,39 @@
             </div>
             <form class="formSubmit" data-content=" " id="formSubmit">
                 @csrf
-                <input type="hidden" class="state_id" name="state_id" id="state_id">
+                <input type="hidden" class="warehouse_id" name="warehouse_id" id="warehouse_id">
                 <div class="modal-body p-4">
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="mb-4">
-                                <label for="course_name">Name<span style="color:#ff0000">*</span></label>
-                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Enter Warehouse Name">
-                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                <label for="warehouse_name">Name<span style="color:#ff0000">*</span></label>
+                                <input id="warehouse_name" name="warehouse_name" type="text" class="form-control warehouse_name" placeholder="Enter Warehouse Name">
+                                <span class="warehouse_name-validation error-validation" style="color:red;"></span>
                             </div>
 
                             <div class="mb-4">
-                                <label for="duration">Phone Number<span style="color:#ff0000">*</span></label>
-                                <input id="duration" name="duration" type="text" class="form-control duration" placeholder="Enter Phone Number">
-                                <span class="duration-validation error-validation" style="color:red;"></span>
+                                <label for="phone_number">Phone Number<span style="color:#ff0000">*</span></label>
+                                <input id="phone_number" name="phone_number" type="text" class="form-control phone_number" placeholder="Enter Phone Number">
+                                <span class="phone_number-validation error-validation" style="color:red;"></span>
                             </div>
 
                             <div class="mb-4">
-                                <label for="course_name">City<span style="color:#ff0000">*</span></label>
-                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Enter City">
-                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                <label for="city">City<span style="color:#ff0000">*</span></label>
+                                <input id="city" name="city" type="text" class="form-control city" placeholder="Enter City">
+                                <span class="city-validation error-validation" style="color:red;"></span>
                             </div>
                         </div>
 
                         <div class="col-sm-6">
                             <div class="mb-4">
-                                <label for="course_name">Email<span style="color:#ff0000">*</span></label>
-                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Enter Email Name">
-                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                <label for="email">Email<span style="color:#ff0000">*</span></label>
+                                <input id="email" name="email" type="text" class="form-control email" placeholder="Enter Email Name">
+                                <span class="email-validation error-validation" style="color:red;"></span>
                             </div>
 
                             <div class="mb-4">
                                 <label for="country">Country<span style="color:#ff0000">*</span></label>
-                                <select class="form-select select2 country" name="country" id="country">
+                                <select class="form-select country" name="country" id="country">
                                     <option value="" selected disabled>Select Country</option>
                                     @if($country)
                                     @foreach($country as $key=> $value)
@@ -141,16 +136,16 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="course_name">Zip Code<span style="color:#ff0000">*</span></label>
-                                <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Enter Zip Code">
-                                <span class="course_name-validation error-validation" style="color:red;"></span>
+                                <label for="zip_code">Zip Code<span style="color:#ff0000">*</span></label>
+                                <input id="zip_code" name="zip_code" type="text" class="form-control zip_code" placeholder="Enter Zip Code">
+                                <span class="zip_code-validation error-validation" style="color:red;"></span>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer p-4">
                     <button type="button" class="btn btn-secondary waves-effect" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary waves-effect waves-light" id="state-btn">Save </button>
+                    <button type="submit" class="btn btn-primary waves-effect waves-light" id="warehouse-btn">Save </button>
                 </div>
             </form>
         </div>
@@ -160,9 +155,7 @@
 @section('js')
 <script>
     $(document).ready(function() {
-
-        $('#myTable-service').DataTable();
-
+        $('#myTable-warehouse').DataTable();
     });
 </script>
 <script type="text/javascript">
@@ -175,11 +168,11 @@
         var noImage = 'admin/images/no-image.png';
 
         $('.create-modal').on('click', function() {
-            $('#stateModal').modal('show');
+            $('#warehouseModal').modal('show');
             $('.modal-title').text('Create Currency');
-            $('#state-btn').text('Save');
+            $('#warehouse-btn').text('Save');
             $('#formSubmit').trigger("reset");
-            $('#formSubmit').data('content', 'state/state-create');
+            $('#formSubmit').data('content', 'warehouse/create');
             $('.error-validation').html('');
 
         })
@@ -200,26 +193,16 @@
 
                 success: function(data) {
                     $("#formSubmit")[0].reset();
-                    $("#stateModal").modal('hide');
-                    stateResult();
+                    $("#warehouseModal").modal('hide');
+                    warehouseResult();
                     $("#loader").hide();
-
-                    console.log(data.message);
                     var message = data.message;
-
-
                     if (data.status == true)
-
                     {
-
                         Swal.fire(
-
                             '',
-
                             message,
-
                             'success'
-
                         ).then((result) => {
                             if (result.isConfirmed) {
                                 location.reload();
@@ -227,53 +210,48 @@
                         });
 
                     } else if (data.status == false) {
-
                         Swal.fire(
-
                             '',
-
                             message,
-
                             'error'
-
                         );
-
                     }
-
-
-
                 },
                 error: function(data) {
                     $("#loader").hide();
-                    console.log(data.responseJSON.errors);
-                    var country_id = data.responseJSON.errors.country_id;
-                    var state_name = data.responseJSON.errors.state_name;
-                    $('.country_id-validation').html(country_id);
-                    $('.state_name-validation').html(state_name);
-
+                    var warehouse_name = data.responseJSON.errors.warehouse_name;
+                    var phone_number = data.responseJSON.errors.phone_number;
+                    var city = data.responseJSON.errors.city;
+                    var email = data.responseJSON.errors.email;
+                    var country = data.responseJSON.errors.country;
+                    var zip_code = data.responseJSON.errors.zip_code;
+                    $('.warehouse_name-validation').html(warehouse_name);
+                    $('.phone_number-validation').html(phone_number);
+                    $('.city-validation').html(city);
+                    $('.email-validation').html(email);
+                    $('.country-validation').html(country);
+                    $('.zip_code-validation').html(zip_code);
                 }
             });
         });
     });
 
 
-    function stateResult() {
+    function warehouseResult() {
         $.ajax({
 
             type: 'get',
-            url: base_url + 'state',
+            url: base_url + 'warehouse',
             data: {},
             success: function(result) {
-                $('.state-result').html(result.html);
-
+                $('.warehouse-result').html(result.html);
             },
             error: function() {
 
             }
         });
     }
-</script>
-<script>
+    
     // delete employee ajax request
     $(document).on('click', '.deleteIcon', function(e) {
 
@@ -294,15 +272,14 @@
             if (result.isConfirmed) {
                 $.ajax({
                     type: "get",
-                    url: base_url + 'state/state-delete/' + id,
+                    url: base_url + 'warehouse/delete/' + id,
 
                     data: {},
                     success: function(response) {
-                        console.log(response);
-                        stateResult();
+                        warehouseResult();
                         Swal.fire(
                             'Deleted!',
-                            'Your file has been deleted.',
+                            response.message,
                             'success'
                         ).then((result) => {
                             if (result.isConfirmed) {
@@ -319,28 +296,34 @@
 <script>
     $(document).on('click', '.editIcon', function() {
         $('.error-validation').html('');
-        $('.modal-title').text('Edit State');
-        $('#state-btn').text('Save Changes');
+        $('.modal-title').text('Edit Warehouse');
+        $('#warehouse-btn').text('Save');
         $("#loader").show();
         var id = $(this).data('id');
-        $('#formSubmit').data('content', 'state/state-update/' + id);
+        $('#formSubmit').data('content', 'warehouse/update/' + id);
 
         $.ajax({
             type: "get",
-            url: base_url + 'state/state-edit/' + id,
+            url: base_url + 'warehouse/edit/' + id,
             data: {},
             success: function(res) {
-                $('#stateModal').modal('show');
+                $('#warehouseModal').modal('show');
                 $("#loader").hide();
-                console.log(res.data);
                 var result = res.data;
-                var country_id = result.country_id;
-                var state_name = result.state_name;
-                var state_id = result.id;
-                $('.country_id').val(country_id);
-                $('.state_name').val(state_name);
-                $('.state_id').val(state_id);
-
+                var warehouse_id = result.id;
+                var warehouse_name = result.warehouse_name;
+                var phone_number = result.phone_number;
+                var city = result.city;
+                var email = result.email;
+                var country = result.country;
+                var zip_code = result.zip_code;
+                $('.warehouse_id').val(warehouse_id);
+                $('.warehouse_name').val(warehouse_name);
+                $('.phone_number').val(phone_number);
+                $('.city').val(city);
+                $('.email').val(email);
+                $('.country').val(country);
+                $('.zip_code').val(zip_code);
             },
             error: function(result) {
                 $("#loader").hide();
@@ -365,7 +348,7 @@
             data: {
                 id: id
             },
-            url: base_url + "state/status-change",
+            url: base_url + "warehouse/status-change",
 
 
             success: function(response) {
