@@ -1,6 +1,6 @@
 @extends('admin.layout.app')
 @section('title')
-{{ 'Currencies | POS' }}
+{{ 'Expense Categories | POS' }}
 @endsection
 @section('css')
 <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -13,11 +13,12 @@
         <div class="row">
             <div class="col-12">
                 <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4>Currencies</h4>
+                    <h4>Expense Categories</h4>
                     <div class="page-title-right">
                         <ol class="breadcrumb m-0">
                             <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
-                            <li class="breadcrumb-item active">Currencies</li>
+                            <li class="breadcrumb-item">Expense</li>
+                            <li class="breadcrumb-item active">Expense Categories</li>
                         </ol>
                     </div>
                 </div>
@@ -29,11 +30,9 @@
                 <div class="card top-hd-box-border">
                     <div class="card-body">
                         <div class="top-hd-box">
-                            <h5 class="card-title">Currencies List</h5>
+                            <h5 class="card-title">Expense Categories List</h5>
                             <div class="top-hd-box-right">
-                                @can('country-management-add')
-                                <a href="#" class="btn btn-primary add-cntry create-modal">Create Currency</a>
-                                @endcan
+                                <a href="#" class="btn btn-primary add-cntry create-modal">Create Expense Category</a>
                             </div>
                         </div>
                     </div>
@@ -49,20 +48,19 @@
                 <div class="col-md-12">
                     <div class="card">
                         <div class="card-body">
-                            <table id="myTable-currency" class="table table-bordered mb-3 dt-responsive  nowrap w-100">
+                            <table id="myTable-espense-category" class="table table-bordered mb-3 dt-responsive  nowrap w-100">
                                 <thead style="background-color:#d3dae4;">
                                     <tr>
                                         <th scope="col" width="10px" style="text-align: left; background-color:#d3dae4;">Si.No</th>
-                                        <th scope="col" width="30px" style="background-color:#d3dae4;">Currency Name</th>
-                                        <th scope="col" width="10px" style="background-color:#d3dae4;">Currency Code</th>
-                                        <th scope="col" width="10px" style="background-color:#d3dae4;">Currency Symbol</th>
+                                        <th scope="col" width="50px" style="background-color:#d3dae4;">Category Name</th>
                                         <th scope="col" width="10px" style="background-color:#d3dae4;">Status</th>
                                         <th scope="col" width="20px" style="background-color:#d3dae4;">Created Date</th>
                                         <th scope="col" width="20px" style="background-color:#d3dae4;">Updated Date</th>
                                         <th scope="col" width="20px" style="background-color:#d3dae4;">Action</th>
                                     </tr>
                                 </thead>
-                                <tbody class="currency-result">
+                                <tbody class="espense-category-result">
+                                    @include('admin.expense-category.expense-category-result')
                                 </tbody>
                             </table>
                         </div>
@@ -73,45 +71,33 @@
     </div>
 </div>
 
-<div class="modal fade bs-example-modal-xl" id="currencyModal" tabindex="-1" role="dialog"
+<div class="modal fade bs-example-modal-xl" id="espenseCategoryModal" tabindex="-1" role="dialog"
     aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-md">
         <div class="modal-content">
             <div class="modal-header p-4">
                 <h5 class="modal-title" id="myExtraLargeModalLabel">
-                    Create Currency
+                    Create Espense Category
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form class="formSubmit" data-content=" " id="formSubmit">
                 @csrf
-                <input type="hidden" class="currency_id" name="currency_id" id="currency_id">
+                <input type="hidden" class="espense_category_id" name="espense_category_id" id="espense_category_id">
                 <div class="modal-body p-4">
                     <div class="row">
                         <div class="col-sm-12">
                             <div class="mb-4">
-                                <label for="currency_name">Name<span style="color:#ff0000">*</span></label>
-                                <input id="currency_name" name="currency_name" type="text" class="form-control currency_name" placeholder="Enter Currency Name">
-                                <span class="currency_name-validation error-validation" style="color:red;"></span>
-                            </div>
-
-                            <div class="mb-4">
-                                <label for="currency_code">Code<span style="color:#ff0000">*</span></label>
-                                <input id="currency_code" name="currency_code" type="text" class="form-control currency_code" placeholder="Enter Currency Code">
-                                <span class="currency_code-validation error-validation" style="color:red;"></span>
-                            </div>
-
-                            <div class="mb-4">
-                                <label for="currency_symbol">Symbol<span style="color:#ff0000">*</span></label>
-                                <input id="currency_symbol" name="currency_symbol" type="text" class="form-control currency_symbol" placeholder="Enter Currency Symbol">
-                                <span class="currency_symbol-validation error-validation" style="color:red;"></span>
+                                <label for="espense_category_name">Name<span style="color:#ff0000">*</span></label>
+                                <input id="espense_category_name" name="espense_category_name" type="text" class="form-control espense_category_name" placeholder="Enter Espense Category Name">
+                                <span class="espense_category_name-validation error-validation" style="color:red;"></span>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer p-4">
                     <button type="button" class="btn btn-secondary waves-effect" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary waves-effect waves-light" id="currency-btn">Save </button>
+                    <button type="submit" class="btn btn-primary waves-effect waves-light" id="espense-category-btn">Save </button>
                 </div>
             </form>
         </div>
@@ -121,7 +107,7 @@
 @section('js')
 <script>
     $(document).ready(function() {
-        $('#myTable-currency').DataTable();
+        $('#myTable-espense-category').DataTable();
     });
 </script>
 <script type="text/javascript">
@@ -135,11 +121,11 @@
         var noImage = 'admin/images/no-image.png';
 
         $('.create-modal').on('click', function() {
-            $('#currencyModal').modal('show');
-            $('.modal-title').text('Create Currency');
-            $('#currency-btn').text('Save');
+            $('#espenseCategoryModal').modal('show');
+            $('.modal-title').text('Create Espense Category');
+            $('#espense-category-btn').text('Save');
             $('#formSubmit').trigger("reset");
-            $('#formSubmit').data('content', 'currency/create');
+            $('#formSubmit').data('content', 'expense-category/create');
             $('.error-validation').html('');
 
         })
@@ -160,8 +146,8 @@
 
                 success: function(data) {
                     $("#formSubmit")[0].reset();
-                    $("#currencyModal").modal('hide');
-                    currencyResult();
+                    $("#espenseCategoryModal").modal('hide');
+                    espenseCategoryResult();
                     $("#loader").hide();
                     console.log(data.message);
                     var message = data.message;
@@ -185,12 +171,8 @@
                 },
                 error: function(data) {
                     $("#loader").hide();
-                    var currency_name = data.responseJSON.errors.currency_name;
-                    var currency_code = data.responseJSON.errors.currency_code;
-                    var currency_symbol = data.responseJSON.errors.currency_symbol;
-                    $('.currency_name-validation').html(currency_name);
-                    $('.currency_code-validation').html(currency_code);
-                    $('.currency_symbol-validation').html(currency_symbol);
+                    var espense_category_name = data.responseJSON.errors.espense_category_name;
+                    $('.espense_category_name-validation').html(espense_category_name);
 
                 }
             });
@@ -199,13 +181,13 @@
     //end create
 
     // data fetch ajax request
-    function currencyResult() {
+    function espenseCategoryResult() {
         $.ajax({
             type: 'get',
-            url: base_url + 'currency',
+            url: base_url + 'expense-category',
             data: {},
             success: function(result) {
-                $('.currency-result').html(result.html);
+                $('.espense-category-result').html(result.html);
             },
             error: function() {
 
@@ -217,29 +199,25 @@
     // edit ajax request
     $(document).on('click', '.editIcon', function() {
         $('.error-validation').html('');
-        $('.modal-title').text('Edit Currency');
-        $('#currency-btn').text('Save Changes');
+        $('.modal-title').text('Edit espense-category');
+        $('#espense-category-btn').text('Save Changes');
         $("#loader").show();
         var id = $(this).data('id');
-        $('#formSubmit').data('content', 'currency/update/' + id);
+        $('#formSubmit').data('content', 'expense-category/update/' + id);
 
         $.ajax({
             type: "get",
-            url: base_url + 'currency/edit/' + id,
+            url: base_url + 'expense-category/edit/' + id,
             data: {},
             success: function(res) {
-                $('#currencyModal').modal('show');
+                $('#espenseCategoryModal').modal('show');
                 $("#loader").hide();
                 console.log(res.data);
                 var result = res.data;
-                var currency_id = result.id;
-                var currency_name = result.currency_name;
-                var currency_code = result.currency_code;
-                var currency_symbol = result.currency_symbol;
-                $('.currency_id').val(currency_id);
-                $('.currency_name').val(currency_name);
-                $('.currency_code').val(currency_code);
-                $('.currency_symbol').val(currency_symbol);
+                var espense_category_id = result.id;
+                var espense_category_name = result.espense_category_name;
+                $('.espense_category_id').val(espense_category_id);
+                $('.espense_category_name').val(espense_category_name);
             },
             error: function(result) {
                 $("#loader").hide();
@@ -261,7 +239,7 @@
             data: {
                 id: id
             },
-            url: base_url + "currency/status-change",
+            url: base_url + "expense-category/status-change",
             success: function(response) {
                 alertify.set('notifier', 'position', 'top-right');
                 alertify.success(response.status, 1);
@@ -292,12 +270,12 @@
             if (result.isConfirmed) {
                 $.ajax({
                     type: "get",
-                    url: base_url + 'currency/delete/' + id,
+                    url: base_url + 'expense-category/delete/' + id,
 
                     data: {},
                     success: function(response) {
                         console.log(response);
-                        currencyResult();
+                        espenseCategoryResult();
                         Swal.fire(
                             'Deleted!',
                             'Your file has been deleted.',

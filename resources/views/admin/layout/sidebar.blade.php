@@ -32,7 +32,7 @@
 
                     </ul>
                 </li>
-                <li>
+                {{-- <li>
                     <a href="javascript: void(0);"
                     class="has-arrow waves-effect {{ Request::is('university-management*') ? 'mm-active' : '' }}">
                         <i class="bx bx-buildings"></i>
@@ -55,7 +55,7 @@
                             <a href=" " key="t-tui-calendar">Accommodations</a>
                         </li>
                     </ul>
-                </li>
+                </li> --}}
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('course*') ? 'mm-active' : '' }}">
@@ -111,12 +111,26 @@
                     </ul>
                 </li>
                 <li>
-                    <a href="{{ route('customer.index') }}"
-                        class="waves-effect  {{ Request::is('customers*') ? 'mm-active' : '' }}">
-                        <i class="bx bx-user"></i>
-                        <span key="t-file-manager">App Customer</span>
+                    <a href="javascript: void(0);"
+                        class="has-arrow waves-effect">
+                        <i class="bx bx-flag"></i>
+                        <span key="t-wrench">Peoples</span>
                     </a>
+                    <ul class="sub-menu" aria-expanded="false">
+                        <li class="{{ Request::is('suppliers*') ? 'mm-active' : '' }}"><a href="{{ url('/suppliers') }}"
+                                key="t-tui-calendar">Suppliers</a></li>
+                        <li class="{{ Request::is('customers*') ? 'mm-active' : '' }}"> <a href="{{ url('/customers') }}"
+                                key="t-full-calendar">Customers</a></li>
+                        <li class="{{ Request::is('user*') ? 'mm-active' : '' }}"> <a href="{{ url('/user') }}"
+                                    key="t-full-calendar">Users</a></li>
+
+                    </ul>
                 </li>
+               
+
+
+
+
                 <li class="menu-title" key="t-pages">Setting</li>
                 <li>
                     <a href="{{ route('warehouse.index') }}"

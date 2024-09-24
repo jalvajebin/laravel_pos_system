@@ -80,4 +80,9 @@ class ApplicationSettings extends Model implements HasMedia
         }
         return $file;
     }
+
+    public function Currency()
+    {
+        return $this->belongsTo(Currency::class, 'default_currency', 'id')->where('status', 1);
+    }
 }
