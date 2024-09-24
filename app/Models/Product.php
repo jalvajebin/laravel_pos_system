@@ -36,5 +36,6 @@ class Product extends Model implements HasMedia
             $file->url       = $file->getUrl();
             $file->preview   = $file->getUrl('preview');
         }
+        return $file;
     }
 }

@@ -55,12 +55,12 @@
                         <div class="col-md-12">
                             <div class="card">
                                 <div class="card-body">
-                                    <table id="unitTable" class="table table-bordered dt-responsive  nowrap w-100">
+                                    <table id="brandTable" class="table table-bordered dt-responsive  nowrap w-100">
                                         <thead style="background-color:#d3dae4;">
                                             <tr>
                                                 <th scope="col" width="10px;">No</th>
                                                 <th scope="col" width="40px;">Name</th>
-                                                <th scope="col" width="50px;">Short Name</th>
+                                                <th scope="col" width="50px;">Icon</th>
                                                 <th scope="col" width="20px;">Updated By</th>
                                                 <th scope="col" width="30px;">Created At</th>
                                                 <th scope="col" width="10px;">Status</th>

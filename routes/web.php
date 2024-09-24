@@ -4,26 +4,19 @@ use App\Http\Controllers\Admin\LoginController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CountryController;
-use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\Admin\StateController;
-use App\Http\Controllers\Admin\AffiliationController;
+use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ForgotPasswordController;
 use App\Http\Controllers\Admin\PrivacyPolicyController;
 use App\Http\Controllers\Admin\ProductController;
-use App\Http\Controllers\Admin\StreamController;
 use App\Http\Controllers\Admin\UnitController;
-use App\Http\Controllers\AnnouncementController;
-use App\Http\Controllers\BannerController;
-use App\Http\Controllers\CourseTypeController;
 use App\Http\Controllers\CurrencyController;
 
-use App\Http\Controllers\ReferController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TermController;
 use App\Http\Controllers\WarehouseController;
@@ -80,7 +73,6 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::get('supplier-edit/{id}', [SupplierController::class, 'edit']);
         Route::post('supplier-update/{id}', [SupplierController::class, 'update']);
         Route::post('status-change', [SupplierController::class, 'changeStatus']);
- 
     });
 
     Route::group(['prefix' => 'customers'], function () {
@@ -91,7 +83,6 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::get('customer-edit/{id}', [CustomerController::class, 'edit']);
         Route::post('customer-update/{id}', [CustomerController::class, 'update']);
         Route::post('status-change', [CustomerController::class, 'changeStatus']);
- 
     });
     Route::prefix("user")->group(function () {
         Route::get('/', [UserController::class, 'index']);
@@ -102,7 +93,7 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post('status-change', [UserController::class, 'changeStatus']);
     });
 
-    
+
     Route::group(['prefix' => 'settings'], function () {
         Route::get("/", [SettingsController::class, 'index'])->name('settings.index');
         Route::post("/application/update", [SettingsController::class, 'updateSettings']);
@@ -175,7 +166,7 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post('user-update/{id}', [UserController::class, 'update']);
         Route::post('status-change', [UserController::class, 'changeStatus']);
     });
-    
+
 
     Route::prefix("enquiry")->group(function () {
         Route::get('/', [EnquiryController::class, 'courseEnquiry']);
@@ -210,22 +201,28 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
 
     Route::group(['prefix' => 'products'], function () {
         Route::get('/', [ProductController::class, 'index'])->name('admin.product.index');
-        Route::get('/getData',[ProductController::class,'getData'])->name('admin.product.getData');
-        Route::post('/',[ProductController::class,'addProduct'])->name('admin.product.add');
-        Route::get('/{id}',[ProductController::class,'getProductById'])->name('admin.product.getbyid');
-        Route::post('/change-status',[ProductController::class,'changeStatus'])->name('admin.product.status');
-        Route::delete('/{id}',[ProductController::class,'deleteProduct'])->name('admin.product.delete');
+        Route::get('/getData', [ProductController::class, 'getData'])->name('admin.product.getData');
+        Route::post('/', [ProductController::class, 'addProduct'])->name('admin.product.add');
+        Route::get('/{id}', [ProductController::class, 'getProductById'])->name('admin.product.getbyid');
+        Route::post('/change-status', [ProductController::class, 'changeStatus'])->name('admin.product.status');
+        Route::delete('/{id}', [ProductController::class, 'deleteProduct'])->name('admin.product.delete');
     });
 
     Route::group(['prefix' => 'units'], function () {
         Route::get('/', [UnitController::class, 'index'])->name("admin.units.index");
-        Route::get('/getData',[UnitController::class,'getData'])->name('admin.units.getData');
-        Route::post('/',[UnitController::class,'createUnit'])->name('admin.units.add');
-        Route::get('/{id}',[UnitController::class,'getUnitById'])->name('admin.units.getbyid');
-        Route::post('/change-status',[UnitController::class,'changeStatus'])->name('admin.units.status');
-        Route::delete("/{id}",[UnitController::class,'deleteUnit'])->name('admin.units.delete');
+        Route::get('/getData', [UnitController::class, 'getData'])->name('admin.units.getData');
+        Route::post('/', [UnitController::class, 'createUnit'])->name('admin.units.add');
+        Route::get('/{id}', [UnitController::class, 'getUnitById'])->name('admin.units.getbyid');
+        Route::post('/change-status', [UnitController::class, 'changeStatus'])->name('admin.units.status');
+        Route::delete("/{id}", [UnitController::class, 'deleteUnit'])->name('admin.units.delete');
     });
 
-
-
+    Route::group(['prefix' => 'brands'], function () {
+        Route::get('/', [BrandController::class, 'index'])->name('admin.brand.index');
+        Route::get('/getData', [BrandController::class, 'getData'])->name('admin.brand.getData');
+        Route::get("/{id}", [BrandController::class, 'getBrandById'])->name('admin.brand.getbyid');
+        Route::post("/", [BrandController::class, 'addBrand'])->name('admin.brand.add');
+        Route::post('/change-status', [BrandController::class, 'changeStatus'])->name('admin.brand.status');
+        Route::delete('/{id}', [BrandController::class, 'deleteBrand'])->name('admin.brand.delete');
+    });
 });

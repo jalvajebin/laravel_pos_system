@@ -49,10 +49,13 @@
                         <span key="t-wrench">Product Management</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
+                        <li class="{{ Request::is('unit*') ? 'mm-active' : '' }}"><a
+                            href="{{ route('admin.units.index') }}" key="t-tui-calendar">Units</a></li>
+                            <li class="{{ Request::is('brand*') ? 'mm-active' : '' }}"><a
+                                href="{{ route('admin.brand.index') }}" key="t-tui-calendar">Brands</a></li>
                         <li class="{{ Request::is('product*') ? 'mm-active' : '' }}"><a
                                 href="{{ route('admin.product.index') }}" key="t-tui-calendar">Products</a></li>
-                                <li class="{{ Request::is('unit*') ? 'mm-active' : '' }}"><a
-                                    href="{{ route('admin.units.index') }}" key="t-tui-calendar">Units</a></li>
+                        
 
                     </ul>
                 </li>
@@ -89,6 +92,22 @@
                     </li>
                 @endcan
 
+                <li>
+                    <a href="javascript: void(0);" class="has-arrow waves-effect">
+                        <i class="bx bx-flag"></i>
+                        <span key="t-wrench">Peoples</span>
+                    </a>
+                    <ul class="sub-menu" aria-expanded="false">
+                        <li class="{{ Request::is('suppliers*') ? 'mm-active' : '' }}"><a
+                                href="{{ url('/suppliers') }}" key="t-tui-calendar">Suppliers</a></li>
+                        <li class="{{ Request::is('customers*') ? 'mm-active' : '' }}"> <a
+                                href="{{ url('/customers') }}" key="t-full-calendar">Customers</a></li>
+                        <li class="{{ Request::is('user*') ? 'mm-active' : '' }}"> <a href="{{ url('/user') }}"
+                                key="t-full-calendar">Users</a></li>
+
+                    </ul>
+                </li>
+
 
                 <li class="menu-title" key="t-pages">Setting</li>
                 @can('settings-read')
@@ -118,17 +137,17 @@
                         </a>
                     </li>
                     <!-- <li>
-                                    <a href="javascript: void(0);" class="has-arrow waves-effect">
-                                        <i class="bx bx-wrench"></i>
-                                        <span key="t-wrench">Setting</span>
-                                    </a>
-                                    <ul class="sub-menu" aria-expanded="false">
-                                        <li><a href="{{ url('/role-permission') }}" key="t-tui-calendar">Role</a></li>
-                                        <li><a href="{{ url('/user') }}" key="t-full-calendar">User</a></li>
-                                        <li><a href="{{ route('customer.index') }}" key="t-full-calendar">App Customer</a></li>
-                                        {{-- <li><a href="{{ route('app.banner') }}" key="t-full-calendar">App Banner</a></li> --}}
-                                    </ul>
-                                </li> -->
+                                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                            <i class="bx bx-wrench"></i>
+                                            <span key="t-wrench">Setting</span>
+                                        </a>
+                                        <ul class="sub-menu" aria-expanded="false">
+                                            <li><a href="{{ url('/role-permission') }}" key="t-tui-calendar">Role</a></li>
+                                            <li><a href="{{ url('/user') }}" key="t-full-calendar">User</a></li>
+                                            <li><a href="{{ route('customer.index') }}" key="t-full-calendar">App Customer</a></li>
+                                            {{-- <li><a href="{{ route('app.banner') }}" key="t-full-calendar">App Banner</a></li> --}}
+                                        </ul>
+                                    </li> -->
                 @endcan
                 <li>
                     <a href="/logout" class="waves-effect">
