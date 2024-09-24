@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->unsignedBigInteger('country_id')->nullable()->after('referred_by');
+            $table->unsignedBigInteger('country_id')->nullable();
             $table->integer('marital_status')->nullable()->after('country_id');
             $table->string('state_id')->nullable()->after('marital_status');
             $table->string('dob')->nullable()->after('state_id');

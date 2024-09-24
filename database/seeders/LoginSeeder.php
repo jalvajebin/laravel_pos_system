@@ -20,11 +20,10 @@ class LoginSeeder extends Seeder
             'name' => 'admin',
             'email' => 'admin@gmail.com',
             'password' => Hash::make('admin123'),
-            'phone' => '+91 8921993367',
+            'phone' => '+91 1234567890',
             'role_id' => 1,
             'status' => 1,
-            'is_admin' => 1,
-            'image' => 'adminprofile.jpg',
+            'is_admin' => 1
         ]);
     }
 }

@@ -15,63 +15,48 @@
                         <span key="t-dashboards">Dashboards</span>
                     </a>
                 </li>
-
-
                 <li class="menu-title" key="t-apps">Apps</li>
+                @can('country-management-read')
+                    <li>
+                        <a href="javascript: void(0);"
+                            class="has-arrow waves-effect {{ Request::is('country*') ? 'mm-active' : '' }}">
+                            <i class="bx bx-flag"></i>
+                            <span key="t-wrench">Country Management</span>
+                        </a>
+                        <ul class="sub-menu" aria-expanded="false">
+                            <li class="{{ Request::is('country*') ? 'mm-active' : '' }}"><a href="{{ url('/country') }}"
+                                    key="t-tui-calendar">Country</a></li>
+                        </ul>
+                    </li>
+                @endcan
+
                 <li>
                     <a href="javascript: void(0);"
-                        class="has-arrow waves-effect {{ Request::is('country*') ? 'mm-active' : '' }}">
+                        class="has-arrow waves-effect {{ Request::is('category*') ? 'mm-active' : '' }}">
                         <i class="bx bx-flag"></i>
-                        <span key="t-wrench">Country Management</span>
+                        <span key="t-wrench">Category Management</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
-                        <li class="{{ Request::is('country*') ? 'mm-active' : '' }}"><a href="{{ url('/country') }}"
-                                key="t-tui-calendar">Country</a></li>
-                        <li class="{{ Request::is('state*') ? 'mm-active' : '' }}"> <a href="{{ url('/state') }}"
-                                key="t-full-calendar">State</a></li>
+                        <li class="{{ Request::is('category*') ? 'mm-active' : '' }}"><a
+                                href="{{ route('admin.category.index') }}" key="t-tui-calendar">Category</a></li>
 
                     </ul>
                 </li>
-                {{-- <li>
-                    <a href="javascript: void(0);"
-                    class="has-arrow waves-effect {{ Request::is('university-management*') ? 'mm-active' : '' }}">
-                        <i class="bx bx-buildings"></i>
-                        <span key="t-wrench">University Management</span>
-                    </a>
-                    <ul class="sub-menu" aria-expanded="false">
-                        <li class=" ">
-                            <a href=" " key="t-tui-calendar">Affiliations</a>
-                        </li>
-                        <li class=" ">
-                            <a href=" " key="t-tui-calendar">University</a>
-                        </li>
-                        <li class=" ">
-                            <a href=" " key="t-full-calendar">Gallery</a>
-                        </li>
-                        <li class=" ">
-                            <a href=" ">Enquiries</a>
-                        </li>
-                        <li class=" ">
-                            <a href=" " key="t-tui-calendar">Accommodations</a>
-                        </li>
-                    </ul>
-                </li> --}}
                 <li>
                     <a href="javascript: void(0);"
-                        class="has-arrow waves-effect {{ Request::is('course*') ? 'mm-active' : '' }}">
-                        <i class="bx bx-book"></i>
-                        <span key="t-wrench">Course Management</span>
+                        class="has-arrow waves-effect {{ Request::is('product*') ? 'mm-active' : '' }}">
+                        <i class="bx bxs-box"></i>
+                        <span key="t-wrench">Product Management</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
-                        <li class="{{ Request::is('stream*') ? 'mm-active' : '' }}"><a href="{{ url('/stream') }}"
-                                key="t-full-calendar">Specialisation</a></li>
-                        <li class="{{ request()->path() == 'courses-type' ? 'mm-active' : '' }}"><a
-                                href="{{ route('course_type') }}" key="t-full-calendar">Course Type</a></li>
-                        <li class="{{ request()->path() == 'course' ? 'mm-active' : '' }}"><a
-                                href="{{ url('/course') }}" key="t-tui-calendar">Courses</a></li>
+                        <li class="{{ Request::is('unit*') ? 'mm-active' : '' }}"><a
+                            href="{{ route('admin.units.index') }}" key="t-tui-calendar">Units</a></li>
+                            <li class="{{ Request::is('brand*') ? 'mm-active' : '' }}"><a
+                                href="{{ route('admin.brand.index') }}" key="t-tui-calendar">Brands</a></li>
+                        <li class="{{ Request::is('product*') ? 'mm-active' : '' }}"><a
+                                href="{{ route('admin.product.index') }}" key="t-tui-calendar">Products</a></li>
+                        
 
-                        <li class="{{ Request::is('enquiry*') ? 'mm-active' : '' }}"><a href="{{ url('/enquiry') }}"
-                                key="t-tui-calendar">Enquiries</a></li>
                     </ul>
                 </li>
                 <li>
@@ -111,68 +96,62 @@
                     </ul>
                 </li>
                 <li>
-                    <a href="javascript: void(0);"
-                        class="has-arrow waves-effect">
+                    <a href="javascript: void(0);" class="has-arrow waves-effect">
                         <i class="bx bx-flag"></i>
                         <span key="t-wrench">Peoples</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
-                        <li class="{{ Request::is('suppliers*') ? 'mm-active' : '' }}"><a href="{{ url('/suppliers') }}"
-                                key="t-tui-calendar">Suppliers</a></li>
-                        <li class="{{ Request::is('customers*') ? 'mm-active' : '' }}"> <a href="{{ url('/customers') }}"
-                                key="t-full-calendar">Customers</a></li>
+                        <li class="{{ Request::is('suppliers*') ? 'mm-active' : '' }}"><a
+                                href="{{ url('/suppliers') }}" key="t-tui-calendar">Suppliers</a></li>
+                        <li class="{{ Request::is('customers*') ? 'mm-active' : '' }}"> <a
+                                href="{{ url('/customers') }}" key="t-full-calendar">Customers</a></li>
                         <li class="{{ Request::is('user*') ? 'mm-active' : '' }}"> <a href="{{ url('/user') }}"
-                                    key="t-full-calendar">Users</a></li>
+                                key="t-full-calendar">Users</a></li>
 
                     </ul>
                 </li>
-               
-
-
 
 
                 <li class="menu-title" key="t-pages">Setting</li>
-                <li>
-                    <a href="{{ route('warehouse.index') }}"
-                        class="waves-effect">
-                        <i class="bx bx-home"></i>
-                        <span key="t-home">Warehouse</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('currency.index') }}"
-                        class="waves-effect">
-                        <i class="bx bx-dollar"></i>
-                        <span key="t-dollar">Currencies</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ url('/role-permission') }}"
-                        class="waves-effect">
-                        <i class="bx bx-shield-quarter"></i>
-                        <span key="t-shield-quarter">Role & Permission</span>
-                    </a>
-                </li>
+                @can('settings-read')
+                    <li>
+                        <a href="{{ route('warehouse.index') }}" class="waves-effect">
+                            <i class="bx bx-home"></i>
+                            <span key="t-home">Warehouse</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('currency.index') }}" class="waves-effect">
+                            <i class="bx bx-dollar"></i>
+                            <span key="t-dollar">Currencies</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url('/role-permission') }}" class="waves-effect">
+                            <i class="bx bx-shield-quarter"></i>
+                            <span key="t-shield-quarter">Role & Permission</span>
+                        </a>
+                    </li>
 
-                <li>
-                    <a href="{{ route('settings.index') }}"
-                        class="waves-effect">
-                        <i class="bx bx-cog"></i>
-                        <span key="t-cog">App Settings</span>
-                    </a>
-                </li>
-                <!-- <li>
-                    <a href="javascript: void(0);" class="has-arrow waves-effect">
-                        <i class="bx bx-wrench"></i>
-                        <span key="t-wrench">Setting</span>
-                    </a>
-                    <ul class="sub-menu" aria-expanded="false">
-                        <li><a href="{{ url('/role-permission') }}" key="t-tui-calendar">Role</a></li>
-                        <li><a href="{{ url('/user') }}" key="t-full-calendar">User</a></li>
-                        <li><a href="{{ route('customer.index') }}" key="t-full-calendar">App Customer</a></li>
-                        <li><a href="{{ route('app.banner') }}" key="t-full-calendar">App Banner</a></li>
-                    </ul>
-                </li> -->
+                    <li>
+                        <a href="{{ route('settings.index') }}" class="waves-effect">
+                            <i class="bx bx-cog"></i>
+                            <span key="t-cog">App Settings</span>
+                        </a>
+                    </li>
+                    <!-- <li>
+                                        <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                            <i class="bx bx-wrench"></i>
+                                            <span key="t-wrench">Setting</span>
+                                        </a>
+                                        <ul class="sub-menu" aria-expanded="false">
+                                            <li><a href="{{ url('/role-permission') }}" key="t-tui-calendar">Role</a></li>
+                                            <li><a href="{{ url('/user') }}" key="t-full-calendar">User</a></li>
+                                            <li><a href="{{ route('customer.index') }}" key="t-full-calendar">App Customer</a></li>
+                                            {{-- <li><a href="{{ route('app.banner') }}" key="t-full-calendar">App Banner</a></li> --}}
+                                        </ul>
+                                    </li> -->
+                @endcan
                 <li>
                     <a href="/logout" class="waves-effect">
                         <i class="bx bx-log-out"></i>
