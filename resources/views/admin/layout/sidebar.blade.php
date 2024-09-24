@@ -59,39 +59,42 @@
 
                     </ul>
                 </li>
+                <li>
+                    <a href="{{ url('/admission') }}"
+                        class="waves-effect {{ Request::is('admission*') ? 'mm-active' : '' }}">
+                        <i class="bx bx-book-open"></i>
+                        <!-- <span class="badge rounded-pill green float-end" key="t-new">3</span> -->
+                        <span key="t-book-open">Course Application</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/service') }}"
+                        class="waves-effect {{ Request::is('service*') ? 'mm-active' : '' }}">
+                        <i class="bx bx-brightness"></i>
+                        <span key="t-file-manager">Service Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/application-service') }}"
+                        class="waves-effect {{ Request::is('application-service') ? 'mm-active' : '' }}">
+                        <i class="bx bx-file"></i>
+                        <span key="t-file">Services Application</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript: void(0);"
+                        class="has-arrow waves-effect {{ Request::is('expense*') ? 'mm-active' : '' }}">
+                        <i class="bx bx-wallet"></i>
+                        <span key="t-wrench">Expenses</span>
+                    </a>
+                    <ul class="sub-menu" aria-expanded="false">
+                        <li class="{{ Request::is('expenses*') ? 'mm-active' : '' }}"><a href="{{ url('/expenses') }}"
+                                key="t-tui-calendar">Expenses</a></li>
+                        <li class="{{ Request::is('expense-category*') ? 'mm-active' : '' }}"> <a href="{{ url('/expense-category') }}"
+                                key="t-full-calendar">Expenses Categories</a></li>
 
-
-
-                @can('service-management-read')
-                    <li>
-                        <a href="{{ url('/service') }}"
-                            class="waves-effect {{ Request::is('service*') ? 'mm-active' : '' }}">
-                            <i class="bx bx-brightness"></i>
-                            <span key="t-file-manager">Service Management</span>
-                        </a>
-                    </li>
-                @endcan
-
-
-                @can('service-application-read')
-                    <li>
-                        <a href="{{ url('/application-service') }}"
-                            class="waves-effect {{ Request::is('application-service') ? 'mm-active' : '' }}">
-                            <i class="bx bx-file"></i>
-                            <span key="t-file">Services Application</span>
-                        </a>
-                    </li>
-                @endcan
-                @can('App-Customer-read')
-                    <li>
-                        <a href="{{ route('customer.index') }}"
-                            class="waves-effect  {{ Request::is('customers*') ? 'mm-active' : '' }}">
-                            <i class="bx bx-user"></i>
-                            <span key="t-file-manager">App Customer</span>
-                        </a>
-                    </li>
-                @endcan
-
+                    </ul>
+                </li>
                 <li>
                     <a href="javascript: void(0);" class="has-arrow waves-effect">
                         <i class="bx bx-flag"></i>

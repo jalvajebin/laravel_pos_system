@@ -16,15 +16,15 @@ use App\Http\Controllers\Admin\PrivacyPolicyController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\UnitController;
 use App\Http\Controllers\CurrencyController;
-
+use App\Http\Controllers\ExpenseCategoryController;
+use App\Http\Controllers\ReferController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TermController;
 use App\Http\Controllers\WarehouseController;
-
-
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\CustomerController;
-use App\Http\Controllers\Admin\UniversityManagementController;
+use App\Http\Controllers\ExpenseController;
+use App\Models\ExpansesCategory;
 
 /*
 |--------------------------------------------------------------------------
@@ -61,8 +61,8 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
     Route::post('/change-password', [LoginController::class, 'changePassword']);
     Route::get('/privacy-policy', [PrivacyPolicyController::class, 'privacyPolicy']);
     Route::post('/privacy-policy-update/{id}', [PrivacyPolicyController::class, 'privacyPolicyUpdate']);
-    Route::get('/currency', [CurrencyController::class, 'index'])->name('currency.index');
-    Route::get('/warehouse', [WarehouseController::class, 'index'])->name('warehouse.index');
+    // Route::get('/expense-category', [ExpenseCategoryController::class, 'index'])->name('expenseCategory.index');
+    // Route::get('/expenses', [ExpenseController::class, 'index'])->name('expenses.index');
 
 
     Route::group(['prefix' => 'suppliers'], function () {
@@ -93,7 +93,6 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post('status-change', [UserController::class, 'changeStatus']);
     });
 
-
     Route::group(['prefix' => 'settings'], function () {
         Route::get("/", [SettingsController::class, 'index'])->name('settings.index');
         Route::post("/application/update", [SettingsController::class, 'updateSettings']);
@@ -119,13 +118,23 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::get('delete/{id}', [WarehouseController::class, 'destroy']);
     });
 
-    Route::group(['prefix' => 'university-management'], function () {
-        Route::get('/', [UniversityManagementController::class, 'index'])->name('university.index');
-        Route::get('/getData', [UniversityManagementController::class, 'getData'])->name('university.getData');
-        Route::get('/{id}', [UniversityManagementController::class, 'getUniversityById'])->name('university.get');
-        Route::post('/', [UniversityManagementController::class, 'addUniversity'])->name('university.add');
-        Route::post('/change-status', [UniversityManagementController::class, 'changeStatus'])->name('university.status');
-        Route::delete('/{id}', [UniversityManagementController::class, 'deleteUniversity'])->name('university.delete');
+    Route::prefix("expense-category")->group(function () {
+        Route::get('/', [ExpenseCategoryController::class, 'index']);
+        Route::post('create', [ExpenseCategoryController::class, 'store']);
+        Route::get('edit/{id}', [ExpenseCategoryController::class, 'edit']);
+        Route::post('update/{id}', [ExpenseCategoryController::class, 'update']);
+        Route::post('status-change', [ExpenseCategoryController::class, 'changeStatus']);
+        Route::get('delete/{id}', [ExpenseCategoryController::class, 'destroy']);
+    });
+
+    Route::prefix("expenses")->group(function () {
+        Route::get('/', [ExpenseController::class, 'index']);
+        Route::get('/{id}', [ExpenseController::class, 'view']);
+        Route::post('create', [ExpenseController::class, 'store']);
+        Route::get('edit/{id}', [ExpenseController::class, 'edit']);
+        Route::post('update/{id}', [ExpenseController::class, 'update']);
+        Route::post('status-change', [ExpenseController::class, 'changeStatus']);
+        Route::get('delete/{id}', [ExpenseController::class, 'destroy']);
     });
 
     Route::prefix("gallery")->group(function () {
