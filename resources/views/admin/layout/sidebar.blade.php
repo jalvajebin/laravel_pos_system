@@ -97,6 +97,20 @@
                     </a>
                 </li>
                 <li>
+                    <a href="javascript: void(0);"
+                        class="has-arrow waves-effect {{ Request::is('expense*') ? 'mm-active' : '' }}">
+                        <i class="bx bx-wallet"></i>
+                        <span key="t-wrench">Expenses</span>
+                    </a>
+                    <ul class="sub-menu" aria-expanded="false">
+                        <li class="{{ Request::is('expenses*') ? 'mm-active' : '' }}"><a href="{{ url('/expenses') }}"
+                                key="t-tui-calendar">Expenses</a></li>
+                        <li class="{{ Request::is('expense-category*') ? 'mm-active' : '' }}"> <a href="{{ url('/expense-category') }}"
+                                key="t-full-calendar">Expenses Categories</a></li>
+
+                    </ul>
+                </li>
+                <li>
                     <a href="{{ route('customer.index') }}"
                         class="waves-effect  {{ Request::is('customers*') ? 'mm-active' : '' }}">
                         <i class="bx bx-user"></i>

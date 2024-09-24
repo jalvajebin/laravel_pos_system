@@ -24,6 +24,7 @@ use App\Http\Controllers\BannerController;
 use App\Http\Controllers\CourseTypeController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\ExpenseCategoryController;
 use App\Http\Controllers\ReferController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TermController;
@@ -64,8 +65,8 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
     Route::post('/change-password', [LoginController::class, 'changePassword']);
     Route::get('/privacy-policy', [PrivacyPolicyController::class, 'privacyPolicy']);
     Route::post('/privacy-policy-update/{id}', [PrivacyPolicyController::class, 'privacyPolicyUpdate']);
-    Route::get('/currency', [CurrencyController::class, 'index'])->name('currency.index');
-    Route::get('/warehouse', [WarehouseController::class, 'index'])->name('warehouse.index');
+    Route::get('/expense-category', [ExpenseCategoryController::class, 'index'])->name('expenseCategory.index');
+    Route::get('/expenses', [WarehouseController::class, 'index'])->name('expenses.index');
 
     Route::group(['prefix' => 'settings'], function () {
         Route::get("/", [SettingsController::class, 'index'])->name('settings.index');
