@@ -1,6 +1,6 @@
 @extends('admin.layout.app')
 @section('title')
-{{ 'Country Management | Flyoverind' }}
+{{ 'Country | Flyoverind' }}
 @endsection
 @section('css')
 <meta name="csrf-token" content="{{ csrf_token() }}">

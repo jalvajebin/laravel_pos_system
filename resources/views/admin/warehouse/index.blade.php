@@ -37,7 +37,7 @@
                             <h5 class="card-title">Warehouse List</h5>
                             <div class="top-hd-box-right">
                                 @can('country-management-add')
-                                <a href="#" class="btn btn-primary add-cntry create-modal">Create Warehouse</a>
+                                <a href="#" class="btn btn-success add-cntry create-modal">Create Warehouse</a>
                                 @endcan
                             </div>
                         </div>
