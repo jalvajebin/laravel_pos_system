@@ -94,9 +94,9 @@
                             <div class="mb-4">
                                 <label for="date">Date<span style="color:#ff0000">*</span></label>
                                 <div class="input-group">
-                                <input id="date" name="date" autocomplete="off" type="text" class="form-control date" placeholder="DD-MM-YYYY">
+                                    <input id="date" name="date" autocomplete="off" type="text" class="form-control date" placeholder="DD-MM-YYYY">
                                     <div class="input-group-append">
-                                        <span class="input-group-text" style="font-size: 20px;" ><i class='bx bxs-calendar'></i></span>
+                                        <span class="input-group-text" style="font-size: 20px;"><i class='bx bxs-calendar'></i></span>
                                     </div>
                                 </div>
                                 <span class="date-validation error-validation" style="color:red;"></span>
@@ -193,7 +193,6 @@
     });
 </script>
 <script type="text/javascript">
-    // create ajax request
     $(document).ready(function(e) {
 
         $("#warehouse").select2({
@@ -215,6 +214,7 @@
         });
         var noImage = 'admin/images/no-image.png';
 
+        // create ajax request
         $('.create-modal').on('click', function() {
             $('#espenseModal').modal('show');
             $('.modal-title').text('Create Expense');
@@ -281,159 +281,159 @@
                 }
             });
         });
-    });
-    //end create
+        //end create
 
-    $(document).on('click', '.viewDetail', function(e) {
-        e.preventDefault();
-        $("#loader").show();
-        var id = $(this).data('id');
-        $.ajax({
-            type: "get",
-            url: base_url + 'expenses/' + id,
-            data: {},
-            success: function(res) {
-                console.log(res);
-                $('.espense-view').html(res.data);
-                $('#detailModal').modal('show');
-                $("#loader").hide();
-            },
-            error: function(result) {
-                $("#loader").hide();
-            }
-        })
-    });
-
-    // data fetch ajax request
-    function espenseResult() {
-        $.ajax({
-            type: 'get',
-            url: base_url + 'expenses',
-            data: {},
-            success: function(result) {
-                $('.espense-result').html(result.html);
-            },
-            error: function() {
-
-            }
-        });
-    }
-    //end data fetch
-
-    // edit ajax request
-    $(document).on('click', '.editIcon', function() {
-        $('.error-validation').html('');
-        $('.modal-title').text('Edit Expense');
-        $('#espense-btn').text('Save');
-        $("#loader").show();
-        var id = $(this).data('id');
-        $('#formSubmit').data('content', 'expenses/update/' + id);
-
-        $.ajax({
-            type: "get",
-            url: base_url + 'expenses/edit/' + id,
-            data: {},
-            success: function(res) {
-                $('#espenseModal').modal('show');
-                $("#loader").hide();
-                console.log(res.data);
-                var result = res.data;
-                var expense_id = result.id;
-                var date = result.date;
-                var title = result.title;
-                var warehouse = result.warehouse;
-                var expense_category = result.expense_category;
-                var amount = result.amount;
-                var details = result.details;
-                $('.expense_id').val(expense_id);
-                var formattedDate = formatDate(date);
-                $('.date').val(formattedDate);
-                $('.title').val(title);
-                $('.warehouse').val(warehouse).trigger('change');
-                $('.expense_category').val(expense_category).trigger('change');
-                $('.amount').val(amount);
-                $('.details').val(details);
-            },
-            error: function(result) {
-                $("#loader").hide();
-            }
+        $(document).on('click', '.viewDetail', function(e) {
+            e.preventDefault();
+            $("#loader").show();
+            var id = $(this).data('id');
+            $.ajax({
+                type: "get",
+                url: base_url + 'expenses/' + id,
+                data: {},
+                success: function(res) {
+                    console.log(res);
+                    $('.espense-view').html(res.data);
+                    $('#detailModal').modal('show');
+                    $("#loader").hide();
+                },
+                error: function(result) {
+                    $("#loader").hide();
+                }
+            })
         });
 
-        function formatDate(dateString) {
-            const options = {
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit'
-            };
-            const date = new Date(dateString);
-            const forDate = date.toLocaleDateString('en-GB', options);
-            return forDate.split('/').join('-');
+        // data fetch ajax request
+        function espenseResult() {
+            $.ajax({
+                type: 'get',
+                url: base_url + 'expenses',
+                data: {},
+                success: function(result) {
+                    $('.espense-result').html(result.html);
+                },
+                error: function() {
+
+                }
+            });
         }
-    });
-    //end edit
+        //end data fetch
 
-    // status change ajax request
-    $(document).on('click', '.status', function() {
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        // edit ajax request
+        $(document).on('click', '.editIcon', function() {
+            $('.error-validation').html('');
+            $('.modal-title').text('Edit Expense');
+            $('#espense-btn').text('Save');
+            $("#loader").show();
+            var id = $(this).data('id');
+            $('#formSubmit').data('content', 'expenses/update/' + id);
+
+            $.ajax({
+                type: "get",
+                url: base_url + 'expenses/edit/' + id,
+                data: {},
+                success: function(res) {
+                    $('#espenseModal').modal('show');
+                    $("#loader").hide();
+                    console.log(res.data);
+                    var result = res.data;
+                    var expense_id = result.id;
+                    var date = result.date;
+                    var title = result.title;
+                    var warehouse = result.warehouse;
+                    var expense_category = result.expense_category;
+                    var amount = result.amount;
+                    var details = result.details;
+                    $('.expense_id').val(expense_id);
+                    var formattedDate = formatDate(date);
+                    $('.date').val(formattedDate);
+                    $('.title').val(title);
+                    $('.warehouse').val(warehouse).trigger('change');
+                    $('.expense_category').val(expense_category).trigger('change');
+                    $('.amount').val(amount);
+                    $('.details').val(details);
+                },
+                error: function(result) {
+                    $("#loader").hide();
+                }
+            });
+
+            function formatDate(dateString) {
+                const options = {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit'
+                };
+                const date = new Date(dateString);
+                const forDate = date.toLocaleDateString('en-GB', options);
+                return forDate.split('/').join('-');
             }
         });
-        var id = $(this).val();
-        $.ajax({
-            type: "post",
-            data: {
-                id: id
-            },
-            url: base_url + "expenses/status-change",
-            success: function(response) {
-                alertify.set('notifier', 'position', 'top-right');
-                alertify.success(response.status, 1);
-            },
-            error: function() {
-                console.log('error');
-            }
-        })
-    });
-    //end status change
+        //end edit
 
-    // delete employee ajax request
-    $(document).on('click', '.deleteIcon', function(e) {
-        var form = $(this).closest("form");
-        var name = $(this).data("name");
-        var id = $(this).data('id');
-        e.preventDefault();
+        // status change ajax request
+        $(document).on('click', '.status', function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+            var id = $(this).val();
+            $.ajax({
+                type: "post",
+                data: {
+                    id: id
+                },
+                url: base_url + "expenses/status-change",
+                success: function(response) {
+                    alertify.set('notifier', 'position', 'top-right');
+                    alertify.success(response.status, 1);
+                },
+                error: function() {
+                    console.log('error');
+                }
+            })
+        });
+        //end status change
 
-        Swal.fire({
-            title: 'Are you sure?',
-            text: "You won't be able to revert this!",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes, delete it!'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    type: "get",
-                    url: base_url + 'expenses/delete/' + id,
-                    data: {},
-                    success: function(response) {
-                        espenseResult();
-                        Swal.fire(
-                            'Deleted!',
-                            'Your file has been deleted.',
-                            'success'
-                        ).then((result) => {
-                            if (result.isConfirmed) {
-                                location.reload();
-                            }
-                        });
-                    }
-                });
-            }
-        })
+        // delete employee ajax request
+        $(document).on('click', '.deleteIcon', function(e) {
+            var form = $(this).closest("form");
+            var name = $(this).data("name");
+            var id = $(this).data('id');
+            e.preventDefault();
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        type: "get",
+                        url: base_url + 'expenses/delete/' + id,
+                        data: {},
+                        success: function(response) {
+                            espenseResult();
+                            Swal.fire(
+                                'Deleted!',
+                                'Your file has been deleted.',
+                                'success'
+                            ).then((result) => {
+                                if (result.isConfirmed) {
+                                    location.reload();
+                                }
+                            });
+                        }
+                    });
+                }
+            })
+        });
+        //end delete
     });
-    //end delete
 </script>
 @endsection
