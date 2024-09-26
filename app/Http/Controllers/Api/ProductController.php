@@ -26,9 +26,9 @@ class ProductController extends Controller
         $this->user_id = $user->id;
     }
 
-    public function getProducts()
+    public function getProducts($category_id = null)
     {
-        $categoryId = request()->query('category_id');
+        $categoryId = request()->query('category_id') ?? $category_id;
         $perPage = request()->query('per_page', 20);
         $products = Product::with(['unit' => function ($q) {
             $q->select(['id', 'name', 'short_name']);

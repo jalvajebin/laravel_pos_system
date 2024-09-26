@@ -50,12 +50,12 @@
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
                         <li class="{{ Request::is('unit*') ? 'mm-active' : '' }}"><a
-                            href="{{ route('admin.units.index') }}" key="t-tui-calendar">Units</a></li>
-                            <li class="{{ Request::is('brand*') ? 'mm-active' : '' }}"><a
+                                href="{{ route('admin.units.index') }}" key="t-tui-calendar">Units</a></li>
+                        <li class="{{ Request::is('brand*') ? 'mm-active' : '' }}"><a
                                 href="{{ route('admin.brand.index') }}" key="t-tui-calendar">Brands</a></li>
                         <li class="{{ Request::is('product*') ? 'mm-active' : '' }}"><a
                                 href="{{ route('admin.product.index') }}" key="t-tui-calendar">Products</a></li>
-                        
+
 
                     </ul>
                 </li>
@@ -110,33 +110,33 @@
 
 
                 <li class="menu-title" key="t-pages">Setting</li>
-                @can('settings-read')
-                    <li>
-                        <a href="{{ route('warehouse.index') }}" class="waves-effect">
-                            <i class="bx bx-home"></i>
-                            <span key="t-home">Warehouse</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('currency.index') }}" class="waves-effect">
-                            <i class="bx bx-dollar"></i>
-                            <span key="t-dollar">Currencies</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url('/role-permission') }}" class="waves-effect">
-                            <i class="bx bx-shield-quarter"></i>
-                            <span key="t-shield-quarter">Role & Permission</span>
-                        </a>
-                    </li>
 
-                    <li>
-                        <a href="{{ route('settings.index') }}" class="waves-effect">
-                            <i class="bx bx-cog"></i>
-                            <span key="t-cog">App Settings</span>
-                        </a>
-                    </li>
-                    <!-- <li>
+                <li>
+                    <a href="{{ route('warehouse.index') }}" class="waves-effect">
+                        <i class="bx bx-home"></i>
+                        <span key="t-home">Warehouse</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('currency.index') }}" class="waves-effect">
+                        <i class="bx bx-dollar"></i>
+                        <span key="t-dollar">Currencies</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/role-permission') }}" class="waves-effect">
+                        <i class="bx bx-shield-quarter"></i>
+                        <span key="t-shield-quarter">Role & Permission</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('settings.index') }}" class="waves-effect">
+                        <i class="bx bx-cog"></i>
+                        <span key="t-cog">App Settings</span>
+                    </a>
+                </li>
+                <!-- <li>
                                         <a href="javascript: void(0);" class="has-arrow waves-effect">
                                             <i class="bx bx-wrench"></i>
                                             <span key="t-wrench">Setting</span>
@@ -148,7 +148,7 @@
                                             {{-- <li><a href="{{ route('app.banner') }}" key="t-full-calendar">App Banner</a></li> --}}
                                         </ul>
                                     </li> -->
-                @endcan
+
                 <li>
                     <a href="/logout" class="waves-effect">
                         <i class="bx bx-log-out"></i>
