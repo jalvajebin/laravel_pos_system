@@ -37,7 +37,7 @@
                             <h5 class="card-title">Warehouse List</h5>
                             <div class="top-hd-box-right">
                                 @can('country-management-add')
-                                <a href="#" class="btn btn-primary add-cntry create-modal">Create Warehouse</a>
+                                <a href="#" class="btn btn-success add-cntry create-modal">Create Warehouse</a>
                                 @endcan
                             </div>
                         </div>
@@ -80,7 +80,7 @@
 
 </div>
 
-<div class="modal fade bs-example-modal-xl" id="warehouseModal" tabindex="-1" role="dialog"
+<div class="modal fade bs-example-modal-xl" id="warehouseModal" role="dialog"
     aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -124,7 +124,7 @@
 
                             <div class="mb-4">
                                 <label for="country">Country<span style="color:#ff0000">*</span></label>
-                                <select class="form-select country" name="country" id="country">
+                                <select class="form-select select2 country" name="country" id="country">
                                     <option value="" selected disabled>Select Country</option>
                                     @if($country)
                                     @foreach($country as $key=> $value)
@@ -160,6 +160,9 @@
 </script>
 <script type="text/javascript">
     $(document).ready(function(e) {
+        $("#country").select2({
+            dropdownParent: $("#warehouseModal")
+        });
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -197,8 +200,7 @@
                     warehouseResult();
                     $("#loader").hide();
                     var message = data.message;
-                    if (data.status == true)
-                    {
+                    if (data.status == true) {
                         Swal.fire(
                             '',
                             message,
@@ -251,7 +253,7 @@
             }
         });
     }
-    
+
     // delete employee ajax request
     $(document).on('click', '.deleteIcon', function(e) {
 
@@ -322,7 +324,7 @@
                 $('.phone_number').val(phone_number);
                 $('.city').val(city);
                 $('.email').val(email);
-                $('.country').val(country);
+                $('.country').val(country).trigger('change');
                 $('.zip_code').val(zip_code);
             },
             error: function(result) {
