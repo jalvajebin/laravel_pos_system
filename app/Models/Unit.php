@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Unit extends Model
 {
-    use HasFactory , SoftDeletes , HasCreatorAndUpdator;
+    use HasFactory, SoftDeletes, HasCreatorAndUpdator;
 
     protected $guarded = ['created_at', 'updated_at'];
 }

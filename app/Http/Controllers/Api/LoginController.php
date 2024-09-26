@@ -13,6 +13,7 @@ use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -83,53 +84,19 @@ class LoginController extends Controller
     public function login(Request $request)
     {
         $validate = Validator::make($request->all(), [
-            'phone' => 'required|min:12|max:13|regex:/^([0-9\s\-\+\(\)]*)$/',
-            'otp' => 'required|min:6|max:6'
+            'username' => 'required|email:rfc,dns',
+            'password' => 'required',
         ]);
 
         if ($validate->fails()) {
             return $this->respondError($validate->errors()->first(), 422);
         }
-
-        $twilio = $this->client;
-        $phone_number = $twilio->lookups->v2->phoneNumbers($request->phone)->fetch();
-        if ($phone_number->valid == false) {
-            return response()->json(['success' => false, 'message' => 'Phone number is invalid.'], 422);
-        }
-
-
-        // $cache_phone = Cache::get('login_data');
-
-        // $is_same = (isset($cache_phone) && $cache_phone['phone'] == $request->phone) ? true : false;
-
-        // if (!Cache::get('login_data') || !$is_same) {
-
-        if ($request->phone == "+919744714697") {
-            if ($request->otp != 111111) {
-                return $this->respondError("Otp Entered Incorrectly", 422);
-            }
-        } else {
-            $verify = $this->verifyOtp($request->otp, $request->phone);
-            // }
-            if (isset($verify) && $verify['success'] == false) {
-                return $this->respondError($verify['errorMsg'], 422);
-            }
-        }
-
-
-        $user = User::where('phone', $request->phone)->where('is_admin', 0)->whereIn('status', [1, 2])->first();
-        if (!isset($user)) {
-            $user = new User();
-            $user->phone = $request->phone;
-            $user->role_id = 0;
-            $user->status = 2;
-            $user->save();
+        $user = User::where('email', $request->username)->first();
+        if ($user && Hash::check($request->password, $user->password)) {
             $loginData =  $this->getToken($user);
             return $this->respondSuccess($loginData);
-        } else {
-            $loginData =  $this->getToken($user);
-            return $this->respondSuccess($loginData, "User Logged In..");
         }
+        return $this->respondError("User name or password incorrect!");
     }
 
     public function getToken($user)

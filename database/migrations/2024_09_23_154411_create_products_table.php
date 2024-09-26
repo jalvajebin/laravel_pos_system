@@ -27,6 +27,7 @@ return new class extends Migration
             $table->integer('status')->default(1);
             $table->timestamps();
             $table->softDeletes();
+            $table->index(['name','price','category_id','unit_id']);
         });
     }
 
