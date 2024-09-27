@@ -73,7 +73,10 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::get('supplier-edit/{id}', [SupplierController::class, 'edit']);
         Route::post('supplier-update/{id}', [SupplierController::class, 'update']);
         Route::post('status-change', [SupplierController::class, 'changeStatus']);
-    });
+        Route::post('import', [SupplierController::class, 'handleImport'])->name('import');
+        Route::post('excel-import', [SupplierController::class, 'importWithMapping']);
+
+     });
 
     Route::group(['prefix' => 'customers'], function () {
         Route::get('/', [CustomerController::class, 'index']);
@@ -83,6 +86,8 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::get('customer-edit/{id}', [CustomerController::class, 'edit']);
         Route::post('customer-update/{id}', [CustomerController::class, 'update']);
         Route::post('status-change', [CustomerController::class, 'changeStatus']);
+        Route::post('import-customer', [CustomerController::class, 'handleImport'])->name('customers.import');
+        Route::post('customer-excel-import', [CustomerController::class, 'importWithMapping']);
     });
     Route::prefix("user")->group(function () {
         Route::get('/', [UserController::class, 'index']);

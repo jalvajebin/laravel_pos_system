@@ -80,7 +80,7 @@
                                             </li>
                                         </ul>
                                     </div> --}}
-
+                                        <a href="#" class="btn btn-primary add-cntry import-customers">Import Customers</a>
                                         <a href="#" class="btn btn-success add-cntry create-modal">Create New
                                             Customer</a>
 
@@ -265,6 +265,31 @@
                             changes</button>
                     </div>
                 </form>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade bs-example-modal-xl" id="ImportModal" tabindex="-1" role="dialog"
+        aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="myExtraLargeModalLabel">
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ route('customers.import') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <input type="file" name="file"><br>
+                    <span class="file-validation error-validation" style="color:red"></span>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary waves-effect waves-light"
+                            id="btn">Upload</button>
+                    </div>
+                </form>
+
             </div>
         </div>
     </div>
@@ -456,5 +481,23 @@
                 }
             })
         }
+    </script>
+     <script type="text/javascript">
+        $(document).ready(function(e) {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+            $('.import-customers').on('click', function() {
+                $('#ImportModal').modal('show');
+                $('.modal-title').text('Import Excel');
+                $('#btn').text('Add New');
+                $('.error-validation').html('');
+
+            })
+          
+        });
     </script>
 @endsection
