@@ -8,7 +8,7 @@ use App\Http\Requests\customerRequest;
 use App\Models\Customer;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
-
+use Maatwebsite\Excel\Facades\Excel;
 class CustomerController extends Controller
 {
     public function index()
@@ -110,4 +110,65 @@ class CustomerController extends Controller
         'message' => 'Successfully Changed Status'
       ]);
     }
+  public function handleImport(Request $request)
+  {
+    $request->validate([
+      'file' => 'required|mimes:xlsx,xls,csv',
+    ]);
+    $filePath = $request->file('file')->store('temp');
+    $importedData = Excel::toArray([], storage_path('app/' . $filePath));
+    $sheetData = $importedData[0];
+    $headings = array_shift($sheetData);  // Removes and returns the first row (heading row)
+    $filteredRows = array_filter($sheetData, function ($row) {
+      return array_filter($row);
+    });
+
+    return view('admin.customers.map-fields', [
+      'headings' => $headings,
+      'rows' => $filteredRows,
+      'filePath' => $filePath,
+       
+    ]);
+  }
+
+  public function importWithMapping(Request $request)
+  {
+      // Validate the request
+      $request->validate([
+          'filePath' => 'required|string',
+          'field_mapping' => 'required|array',
+      ]);
+  
+       $filePath = $request->input('filePath');
+       if (!file_exists(storage_path('app/' . $filePath))) {
+          return back()->withErrors(['file' => 'File does not exist.']);
+      }
+      $mapping = $request->input('field_mapping');
+      $importedData = Excel::toArray([], storage_path('app/' . $filePath));
+      $rows = $importedData[0];
+      array_shift($rows);
+       foreach ($rows as $row) {
+          $userData = [];
+  
+          foreach ($mapping as $index => $dbField) {
+              if ($dbField && isset($row[$index])) {
+                  $userData[$dbField] = $row[$index];
+              }
+          }
+  
+          // Check if required fields are present and not null
+          if (!empty($userData['customer_name']) && !empty($userData['email'])) {
+              // Only create a new record if required fields are not null
+              Customer::create($userData);
+          } else {
+              // Log or skip the row if required fields are missing
+              \Log::warning('Missing required fields for row: ', $row);
+          }
+      }
+  
+      return response()->json([
+          'status' => "successful",
+          'message' => "Data imported successfully",
+      ]);
+  }
 }
