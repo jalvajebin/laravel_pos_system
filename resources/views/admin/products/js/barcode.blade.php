@@ -25,8 +25,8 @@
             url: route,
             data: {
                 count: quantity,
-                show_price: show_price,
-                show_product: show_product
+                show_price: show_price === true ? 1 : 0,
+                show_product: show_product === true ? 1 : 0,
             },
             success: function(data) {
                 // Create a new window

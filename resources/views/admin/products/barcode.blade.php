@@ -40,6 +40,10 @@
             padding: 50px;
             margin: 50px;
         }
+
+        p {
+            margin: 5px;
+        }
     </style>
 </head>
 
@@ -53,7 +57,7 @@
                 @if ($show_price)
                     <p><strong>Price:</strong>{{ $product->price ?? '' }}</p>
                 @endif
-                {!! $barcodeHTML !!}
+                <div style="text-align: center;">{!! $barcodeHTML !!}</div>
             </div>
         @endfor
     </div>

@@ -237,4 +237,8 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
     Route::group(['prefix' => "barcode"], function () {
         Route::get('/{product_id}', [BarcodeController::class, 'getBarcodeData'])->name("get.barcodedata");
     });
+
+    Route::group(['prefix' => 'print-barcode'], function () {
+        Route::get('/', [BarcodeController::class, 'index'])->name('print.index');
+    });
 });
