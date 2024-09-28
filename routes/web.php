@@ -98,6 +98,16 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post('status-change', [UserController::class, 'changeStatus']);
     });
 
+
+    Route::prefix("role-permission")->group(function () {
+        Route::get('/', [RoleController::class, 'index']);
+        Route::post('role-create', [RoleController::class, 'store']);
+        Route::get('role-edit/{id}', [RoleController::class, 'edit']);
+        Route::post('role-update/{id}', [RoleController::class, 'update']);
+        Route::get('role-delete/{id}', [RoleController::class, 'delete']);
+    });
+    
+
     Route::group(['prefix' => 'settings'], function () {
         Route::get("/", [SettingsController::class, 'index'])->name('settings.index');
         Route::post("/application/update", [SettingsController::class, 'updateSettings']);
@@ -164,13 +174,7 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post('status-change', [CountryController::class, 'changeStatus']);
     });
 
-    Route::prefix("role-permission")->group(function () {
-        Route::get('/', [RoleController::class, 'index']);
-        Route::post('role-create', [RoleController::class, 'store']);
-        Route::get('role-edit/{id}', [RoleController::class, 'edit']);
-        Route::post('role-update/{id}', [RoleController::class, 'update']);
-        Route::get('role-delete/{id}', [RoleController::class, 'delete']);
-    });
+
 
     Route::prefix("user")->group(function () {
         Route::get('/', [UserController::class, 'index']);
