@@ -16,6 +16,7 @@
         "laravel/sanctum": "^3.0",
         "laravel/tinker": "^2.7",
         "laravelcollective/html": "^6.4",
+        "milon/barcode": "*",
         "spatie/laravel-medialibrary": "^10.0.0",
         "spatie/laravel-permission": "^6.4",
         "twilio/sdk": "^7.16",

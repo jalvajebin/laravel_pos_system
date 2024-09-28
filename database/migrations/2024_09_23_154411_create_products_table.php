@@ -25,9 +25,10 @@ return new class extends Migration
             $table->unsignedBigInteger('updated_by');
             $table->longText('description')->nullable();
             $table->integer('status')->default(1);
+            $table->string("code")->nullable();
             $table->timestamps();
             $table->softDeletes();
-            $table->index(['name','price','category_id','unit_id']);
+            $table->index(['name', 'price', 'category_id', 'unit_id', 'code']);
         });
     }
 

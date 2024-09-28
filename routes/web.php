@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BarcodeController;
 use App\Http\Controllers\Admin\LoginController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
@@ -17,14 +18,12 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\UnitController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\ExpenseCategoryController;
-use App\Http\Controllers\ReferController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TermController;
 use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\ExpenseController;
-use App\Models\ExpansesCategory;
 
 /*
 |--------------------------------------------------------------------------
@@ -233,5 +232,9 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post("/", [BrandController::class, 'addBrand'])->name('admin.brand.add');
         Route::post('/change-status', [BrandController::class, 'changeStatus'])->name('admin.brand.status');
         Route::delete('/{id}', [BrandController::class, 'deleteBrand'])->name('admin.brand.delete');
+    });
+
+    Route::group(['prefix' => "barcode"], function () {
+        Route::get('/{product_id}', [BarcodeController::class, 'getBarcodeData'])->name("get.barcodedata");
     });
 });
