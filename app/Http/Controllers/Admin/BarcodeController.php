@@ -16,7 +16,11 @@ class BarcodeController extends Controller
         $count = $request->count ?? 10;
         $show_product = request('show_product', false);
         $show_price = request('show_price', false);
-        $view = view('admin.products.barcode', compact('barcodeHTML', 'count', 'product', 'show_product', 'show_price'))->render();
-        return $view;
+        return view('admin.products.barcode', compact('barcodeHTML', 'count', 'product', 'show_product', 'show_price'))->render();
+    }
+
+    public function index()
+    {
+        return view('admin.barcode.index');
     }
 }

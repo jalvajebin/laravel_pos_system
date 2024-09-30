@@ -29,18 +29,12 @@
                 show_product: show_product === true ? 1 : 0,
             },
             success: function(data) {
-                // Create a new window
                 let printWindow = window.open('');
-                // Write the barcode content to the new window
                 printWindow.document.write(data);
                 printWindow.document.close();
-
-                // Wait for the window to load and then print
                 printWindow.onload = function() {
                     printWindow.print();
                 };
-
-                // $("#barcodeModal").modal('show');
             },
             error: function(data) {
                 if (data.responseJSON?.permissionMessage) {
@@ -48,5 +42,65 @@
                 }
             }
         });
+    }
+
+    $("#printForm #name").on('change input', debounce(function() {
+        fetchProduct(this.value);
+    }, 300));
+
+    function fetchProduct(searchTerm = '') {
+        let route = "{{ route('admin.product.list') }}";
+        $.ajax({
+            type: 'GET',
+            url: route,
+            data: {
+                search: searchTerm
+            },
+            success: function(data) {
+                $(".product-list").show();
+                const products = data.data;
+                $(".product-list").empty();
+                if (products.length < 1) {
+                    $(".product-list").append(`<li>Not found!</li>`);
+                }
+
+                products.forEach(product => {
+                    $(".product-list").append(
+                        `<li onclick="selectProduct(${product.id})">${product.name}</li>`);
+                });
+            },
+            error: function(data) {
+                if (data.responseJSON?.permissionMessage) {
+                    alertMessage(data.responseJSON.permissionMessage, "warning");
+                }
+            }
+        });
+
+    }
+
+    function selectProduct(product_id) {
+        $(".product-list").empty();
+        let route = "{{ route('admin.product.render', ':id') }}";
+        route = route.replace(":id", product_id);
+        $.ajax({
+            type: 'GET',
+            url: route,
+            success: function(data) {
+                $("#productRender").html(data.view);
+            },
+            error: function(data) {
+                if (data.responseJSON?.permissionMessage) {
+                    alertMessage(data.responseJSON.permissionMessage, "warning");
+                }
+            }
+        });
+    }
+
+    function debounce(fn, delay) {
+        let timeoutID;
+        return function(...args) {
+            clearTimeout(timeoutID);
+            timeoutID = setTimeout(() => fn.apply(this, args), delay);
+        };
     }
 </script>

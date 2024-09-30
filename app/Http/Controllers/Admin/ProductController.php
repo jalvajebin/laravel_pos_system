@@ -115,4 +115,28 @@ class ProductController extends Controller
             'message' => 'Data deleted successfully!'
         ]);
     }
+
+    public function getAllProduct()
+    {
+        if (request('search') != '') {
+            $product =  Product::where('status', 1)->when(request('search'), function ($q) {
+                $q->where("name", 'like', "%" . request('search') . "%");
+            })->get();
+        } else {
+            $product  = collect();
+        }
+
+        return response()->json(['success' => true, 'data' => $product]);
+    }
+
+    public function productRender($product_id)
+    {
+        $product = Product::where('id', $product_id)->first();
+
+        $view = view('admin.products.prorender', [
+            'product' => $product
+        ])->render();
+
+        return response()->json(['success' => true, 'view' => $view]);
+    }
 }

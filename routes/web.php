@@ -209,6 +209,8 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
 
     Route::group(['prefix' => 'products'], function () {
         Route::get('/', [ProductController::class, 'index'])->name('admin.product.index');
+        Route::get('list-product',[ProductController::class,'getAllProduct'])->name('admin.product.list');
+        Route::get('/product-render/{id}',[ProductController::class,'productRender'])->name('admin.product.render');
         Route::get('/getData', [ProductController::class, 'getData'])->name('admin.product.getData');
         Route::post('/', [ProductController::class, 'addProduct'])->name('admin.product.add');
         Route::get('/{id}', [ProductController::class, 'getProductById'])->name('admin.product.getbyid');
@@ -239,6 +241,6 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
     });
 
     Route::group(['prefix' => 'print-barcode'], function () {
-        Route::get('/', [BarcodeController::class, 'index'])->name('print.index');
+        Route::get('/', [BarcodeController::class, 'index'])->name('admin.print.index');
     });
 });

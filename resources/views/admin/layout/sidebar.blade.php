@@ -44,6 +44,9 @@
                         <li class="{{ Request::is('product*') ? 'mm-active' : '' }}">
                             <a href="{{ route('admin.product.index') }}" key="t-tui-calendar">Products</a>
                         </li>
+                        <li class="{{ Request::is('print-barcode*') ? 'mm-active' : '' }}">
+                            <a href="{{ route('admin.print.index') }}" key="t-tui-calendar">Print Barcode</a>
+                        </li>
                     </ul>
                 </li>
                 <li>
