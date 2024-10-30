@@ -89,7 +89,7 @@
                         render: function(data, type, row) {
                             var deleteForm = '';
                             var editForm = '';
-
+                            let barcode = '';
                             var deleteForm = `<li class="delete_course" data-bs-toggle="tooltip" data-bs-placement="top" data-id="" aria-label="Delete">
                                             <button type="button" onclick="deleteProduct(${data})" class="btn btn-sm btn-soft-danger"><i class="mdi mdi-delete-outline"></i></button>
                                         </li>`;
@@ -98,10 +98,16 @@
                                             <button type="button" onclick="editProduct(${data})" class="btn btn-sm btn-soft-info"><i class="mdi mdi-pencil-outline"></i></button>
                                         </li>`
 
+                            barcode = `<li data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Edit">
+                                            <button type="button" onclick="barcodeForm(event,${data})" class="btn btn-sm btn-soft-info"><i class="mdi mdi-barcode-scan"></i></button>
+                                        </li>`;
+
+
 
                             return `<ul class="list-unstyled hstack gap-1 mb-0">
                                         ${editForm}
                                         ${deleteForm}
+                                        ${barcode}
                                     </ul>`;
                         }
                     }

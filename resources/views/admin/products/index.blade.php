@@ -75,7 +75,7 @@
             </div>
         </div>
     </div>
-    {{-- @include('admin.category.addmodal') --}}
+    @include('admin.products.barcodemodal')
     <!-- End Page-content -->
 @endsection
 
@@ -83,4 +83,5 @@
 @section('js')
     @include('admin.products.js.datatable')
     @include('admin.products.js.script')
+    @include('admin.products.js.barcode')
 @endsection
