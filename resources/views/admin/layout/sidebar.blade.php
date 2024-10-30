@@ -19,7 +19,7 @@
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('category*') ? 'mm-active' : '' }}">
-                        <i class="bx bx-flag"></i>
+                        <i class='bx bx-list-ul'></i>
                         <span key="t-wrench">Category Management</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
@@ -31,7 +31,7 @@
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('product*') ? 'mm-active' : '' }}">
-                        <i class='bx bxs-package'></i>
+                        <i class='bx bxs-package' ></i>
                         <span key="t-package">Product Management</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
@@ -47,6 +47,36 @@
                     </ul>
                 </li>
                 <li>
+                    <a href="javascript: void(0);"
+                        class="has-arrow waves-effect {{ Request::is('category*') ? 'mm-active' : '' }}">
+                        <i class='bx bx-purchase-tag'></i>
+                        <span key="t-wrench">Purchases</span>
+                    </a>
+                    <ul class="sub-menu" aria-expanded="false">
+                        <li>
+                            <a href="{{ url('/purchase') }}" key="t-tui-calendar">Purchases</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.category.index') }}" key="t-tui-calendar">Purchases Returns</a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript: void(0);"
+                        class="has-arrow waves-effect {{ Request::is('sale*') ? 'mm-active' : '' }}">
+                        <i class="bx bx-cart"></i>
+                        <span key="t-wrench">Sales</span>
+                    </a>
+                    <ul class="sub-menu" aria-expanded="false">
+                        <li>
+                            <a href="{{ url('/sales') }}" key="t-tui-calendar">Sales</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.category.index') }}" key="t-tui-calendar">Sales Returns</a>
+                        </li>
+                    </ul>
+                </li>
+                <!-- <li>
                     <a href="{{ url('/admission') }}"
                         class="waves-effect {{ Request::is('admission*') ? 'mm-active' : '' }}">
                         <i class="bx bx-book-open"></i>
@@ -66,7 +96,7 @@
                         <i class="bx bx-file"></i>
                         <span key="t-file">Services Application</span>
                     </a>
-                </li>
+                </li> -->
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('expense*') ? 'mm-active' : '' }}">
@@ -84,7 +114,7 @@
                 </li>
                 <li>
                     <a href="javascript: void(0);" class="has-arrow waves-effect">
-                        <i class="bx bx-flag"></i>
+                        <i class='bx bxs-user'></i>
                         <span key="t-wrench">Peoples</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">

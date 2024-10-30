@@ -1,6 +1,6 @@
 @extends('admin.layout.app')
 @section('title')
-    Veuz-Pos | Category-Management
+Category | POS
 @endsection
 @section('css')
     <style>
