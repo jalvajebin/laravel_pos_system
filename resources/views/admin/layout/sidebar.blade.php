@@ -31,7 +31,7 @@
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('product*') ? 'mm-active' : '' }}">
-                        <i class='bx bxs-package'></i>
+                        <i class='bx bxs-package' ></i>
                         <span key="t-package">Product Management</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
@@ -58,6 +58,21 @@
                     <ul class="sub-menu" aria-expanded="false">
                         <li>
                             <a href="{{ route('admin.category.index') }}" key="t-tui-calendar">Purchases</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.category.index') }}" key="t-tui-calendar">Purchases Returns</a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript: void(0);"
+                        class="has-arrow waves-effect {{ Request::is('category*') ? 'mm-active' : '' }}">
+                        <i class='bx bx-purchase-tag'></i>
+                        <span key="t-wrench">Purchases</span>
+                    </a>
+                    <ul class="sub-menu" aria-expanded="false">
+                        <li>
+                            <a href="{{ url('/purchase') }}" key="t-tui-calendar">Purchases</a>
                         </li>
                         <li>
                             <a href="{{ route('admin.category.index') }}" key="t-tui-calendar">Purchases Returns</a>

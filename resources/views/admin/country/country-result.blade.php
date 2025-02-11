@@ -63,18 +63,6 @@
 
                         </li>
                     </ul>
-                    
-                    <div class="mt-3 hstack gap-2">
-                        <span class="badge rounded-1 badge-soft-success">University (@if ($country->universityCount)
-                                {{ $country->universityCount->count() }}
-                            @endif)</span>
-                        <span class="badge rounded-1 badge-soft-warning">Course (@if ($country->courceCount)
-                                {{ $country->courceCount->count() }}
-                            @endif)</span>
-                        <span class="badge rounded-1 badge-soft-info">Service (@if ($country->serviceCount)
-                                {{ $country->serviceCount->count() }}
-                            @endif)</span>
-                    </div>
                     <div class="mt-4 hstack gap-2">
                         {{-- <a href="country_details.html" class="btn btn-soft-success w-100">View
                             Country</a> --}}

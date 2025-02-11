@@ -1,7 +1,7 @@
 <!-- Modal -->
 <div class="modal fade bs-example-modal-md" id="unitModal" tabindex="-1" role="dialog"
     aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-md">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title heading" id="myExtraLargeModalLabel"></h5>

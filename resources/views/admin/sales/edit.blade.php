@@ -26,13 +26,13 @@
         <div class="row">
             <div class="col-12">
                 <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4 class="mb-sm-0 font-size-18">Add Course</h4>
+                    <h4 class="mb-sm-0 font-size-18">Edit Course</h4>
 
                     <div class="page-title-right">
                         <ol class="breadcrumb m-0">
                             <li class="breadcrumb-item"><a href="{{ url('/course') }}">Course Management</a>
                             </li>
-                            <li class="breadcrumb-item active">Add Course</li>
+                            <li class="breadcrumb-item active">Edit Course</li>
                         </ol>
                     </div>
 
@@ -54,7 +54,7 @@
                                 <div class="col-sm-6">
                                     <div class="d-flex align-items-start">
                                         <div class="flex-shrink-0 me-3">
-                                            <img src="/assets/images/flags/emty.png" alt="" class="avatar-md rounded-circle img-thumbnail image_class" id="imageThumb">
+                                            <img src="@if($course->courseimages){{ $course->courseimages->getUrl('thumb') }} @else {{asset('images/flags/emty.png')}} @endif" alt="" class="avatar-md rounded-circle img-thumbnail image_class" id="imageThumb">
                                         </div>
                                         <div class="flex-grow-1 align-self-center">
                                             <div class="mb-3">
@@ -65,37 +65,27 @@
                                         </div>
                                     </div>
 
+                                    <input id="course_id" name="course_id" type="hidden" class="form-control stream" value="{{$course->id}}">
+
                                     <div class="mb-3">
                                         <label for="country">Country<span style="color:#ff0000">*</span></label>
                                         <select class="form-select select2 country" name="country" id="country">
                                             <option value="" selected disabled>Select Country</option>
                                             @if($country)
                                             @foreach($country as $key=> $value)
-                                            <option value="{{$value->id}}">{{$value->country_name}} ({{$value->country_code}})</option>
+                                            <option @if($value->id == $course->country_id) selected @endif value="{{$value->id}}">{{$value->country_name}} ({{$value->country_code}})</option>
                                             @endforeach
                                             @endif
                                         </select>
                                         <span class="country-validation error-validation" style="color:red;"></span>
                                     </div>
 
-                                    <!-- <div class="mb-3">
-                                        <label for="intake">Intake<span style="color:#ff0000">*</span></label>
-                                        <select class="form-select select2 intake" name="intake[]" id="intake" multiple>
-                                            @if($intake)
-                                            @foreach($intake as $key=> $value)
-                                            <option value="{{$value->id}}">{{$value->month}}</option>
-                                            @endforeach
-                                            @endif
-                                        </select>
-                                        <span class="intake-validation error-validation" style="color:red;"></span>
-                                    </div> -->
-
                                     <div class="mb-3">
                                         <label for="intake">Intake<span style="color:#ff0000">*</span></label>
-                                        <select class="select2 form-control intake" multiple="multiple" id="intake" name="intake[]" data-placeholder="Select Intake">
+                                        <select class="select2 form-control intake" multiple="multiple" id="intake" name="intake[]">
                                             @if($intake)
                                             @foreach($intake as $key=> $value)
-                                            <option value="{{$value->id}}">{{$value->month}}</option>
+                                            <option @if($course->multipleIntake($course->id,$value->id)) selected @endif value="{{$value->id}}">{{$value->month}}</option>
                                             @endforeach
                                             @endif
                                         </select>
@@ -108,7 +98,7 @@
                                             <option value="" selected disabled>Select Stream</option>
                                             @if($stream)
                                             @foreach($stream as $key=> $value)
-                                            <option value="{{$value->id}}">{{$value->name}}</option>
+                                            <option @if($value->id == $course->stream) selected @endif value="{{$value->id}}">{{$value->name}}</option>
                                             @endforeach
                                             @endif
                                         </select>
@@ -117,31 +107,31 @@
 
                                     <div class="mb-3">
                                         <label for="duration">Course Duration<span style="color:#ff0000">*</span></label>
-                                        <input id="duration" name="duration" type="text" class="form-control duration" placeholder="Course Duration">
+                                        <input id="duration" name="duration" type="text" class="form-control duration" value="{{$course->duration}}">
                                         <span class="duration-validation error-validation" style="color:red;"></span>
                                     </div>
 
                                     {{-- <div class="mb-3">
                                         <label for="start_date">Batch Start Date<span style="color:#ff0000">*</span></label>
-                                        <input id="start_date" name="start_date" type="date" class="form-control start_date" placeholder="DD/MM/YYY">
+                                        <input id="start_date" name="start_date" type="date" class="form-control start_date" value="{{$course->start_date}}">
                                         <span class="start_date-validation error-validation" style="color:red;"></span>
                                     </div> --}}
 
                                     <div class="mb-3">
                                         <label for="eligibility">Eligibility Criteria<span style="color:#ff0000">*</span></label>
-                                        <textarea class="form-control eligibility" name="eligibility" id="eligibility" rows="5" placeholder="Eligibility Criteria"></textarea>
+                                        <textarea class="form-control eligibility" name="eligibility" id="eligibility" rows="5" placeholder="Eligibility Criteria">{{$course->eligibility_criteria}}</textarea>
                                         <span class="eligibility-validation error-validation" style="color:red;"></span>
                                     </div>
 
                                     <div class="mb-3">
                                         <label for="application_process">Application Process</label>
-                                        <textarea class="form-control application_process" name="application_process" id="application_process" rows="5" placeholder="Application Process"></textarea>
+                                        <textarea class="form-control application_process" name="application_process" id="application_process" rows="5" placeholder="Application Process">{{$course->application_process}}</textarea>
                                         <span class="application_process-validation error-validation" style="color:red;"></span>
                                     </div>
 
                                     <div class="mb-3">
                                         <label for="visa_process">Visa Process</label>
-                                        <textarea class="form-control visa_process" name="visa_process" id="visa_process" rows="5" placeholder="Visa Process"></textarea>
+                                        <textarea class="form-control visa_process" name="visa_process" id="visa_process" rows="5" placeholder="Visa Process">{{$course->visa_process}}</textarea>
                                         <span class="visa_process-validation error-validation" style="color:red;"></span>
                                     </div>
 
@@ -150,14 +140,17 @@
                                 <div class="col-sm-6">
                                     <div class="mb-3">
                                         <label for="course_name">Course Name<span style="color:#ff0000">*</span></label>
-                                        <input id="course_name" name="course_name" type="text" class="form-control course_name" placeholder="Course Name">
+                                        <input id="course_name" name="course_name" type="text" class="form-control course_name" value="{{$course->name}}">
                                         <span class="course_name-validation error-validation" style="color:red;"></span>
                                     </div>
 
                                     <div class="mb-3">
                                         <label for="university">University<span style="color:#ff0000">*</span></label>
                                         <select class="form-select select2 university" name="university" id="university">
-                                            <option value="" selected disabled>Select University</option>
+                                            <option value="" selected disabled>Select University</option>$course->university
+                                            @foreach($course->countryUniversity as $key=> $university)
+                                            <option @if($university->id == $course->university_id) selected @endif value="{{$university->id}}">{{$university->name}}</option>
+                                            @endforeach
                                         </select>
                                         <span class="university-validation error-validation" style="color:red;"></span>
                                     </div>
@@ -165,9 +158,9 @@
                                     <div class="mb-3">
                                         <label for="time">Course Time<span style="color:#ff0000">*</span></label>
                                         <select class="form-select select2 time" name="time" id="time">
-                                            <option value="" selected disabled>Select Time</option>
-                                            <option value="Part Time">Part Time</option>
-                                            <option value="Full Time">Full Time</option>
+                                            <option @if($course->time == "") selected @endif value="" selected disabled>Select Type</option>
+                                            <option @if($course->time == "Part Time") selected @endif value="Part Time">Part Time</option>
+                                            <option @if($course->time == "Full Time") selected @endif value="Full Time">Full Time</option>
                                         </select>
                                         <span class="time-validation error-validation" style="color:red;"></span>
                                     </div>
@@ -178,7 +171,7 @@
                                             <option value="" selected disabled>Select Course Type</option>
                                             @if($course_type)
                                             @foreach($course_type as $key=> $value)
-                                            <option value="{{$value->id}}">{{$value->name}}</option>
+                                            <option @if($course->type == $value->id) selected @endif value="{{$value->id}}">{{$value->name}}</option>
                                             @endforeach
                                             @endif
                                         </select>
@@ -186,48 +179,49 @@
                                     </div>
 
                                     <div class="mb-3">
+
                                         <div style="display: flex; gap:5px;">
                                             <div>
                                                 <label for="currency">Select Currency<span style="color:#ff0000">*</span></label>
                                                 <select class="form-select select2" name="currency" id="currency">
                                                     <option value="" selected disabled>Currency</option>
                                                     @if($country)
-                                                    @foreach($country as $key=> $value)
-                                                    <option value="{{$value->id}}">{{$value->currency}}</option>
-                                                    @endforeach
+                                                        @foreach($country as $key=> $value)
+                                                            <option @if($value->id == $course->currency_id) selected @endif value="{{$value->id}}">{{$value->currency}}</option>
+                                                        @endforeach
                                                     @endif
                                                 </select>
                                                 <span class="currency-validation error-validation" style="color:red;"></span>
                                             </div>
                                             <div style="width: 100%">
                                                 <label for="fees">Total Fees<span style="color:#ff0000">*</span></label>
-                                                <input id="fees" name="fees" type="text" class="form-control fees" placeholder="Total Fees">
+                                                <input id="fees" name="fees" type="text" class="form-control fees" value="{{$course->total_fee}}">
                                                 <span class="fees-validation error-validation" style="color:red;"></span>
                                             </div>
                                         </div>
                                     </div>
 
                                     <div class="mb-3">
-                                        <label for="populer">Is Popular</label>
+                                        <label for="populer">Is Populer</label>
                                         <br>
-                                        <input type="checkbox" id="populer" class="populer" data-toggle="switchbutton" data-onlabel="Yes" data-offlabel="No">
+                                        <input type="checkbox" @if($course->is_popular == 1) checked @endif id="populer" class="populer" data-toggle="switchbutton" data-onlabel="Yes" data-offlabel="No">
                                     </div>
 
                                     <div class="mb-3">
                                         <label for="requierd_docs">Course Description<span style="color:#ff0000">*</span></label>
-                                        <textarea class="form-control description" name="description" id="description" rows="5" placeholder="Course Description"></textarea>
+                                        <textarea class="form-control description" name="description" id="description" rows="5" placeholder="Course Description">{{$course->description}}</textarea>
                                         <span class="description-validation error-validation" style="color:red;"></span>
                                     </div>
 
                                     <div class="mb-3">
                                         <label for="requierd_docs">Required Documents<span style="color:#ff0000">*</span></label>
-                                        <textarea class="form-control requierd_docs" name="requierd_docs" id="requierd_docs" rows="5" placeholder="Requierd Documents"></textarea>
+                                        <textarea class="form-control requierd_docs" name="requierd_docs" id="requierd_docs" rows="5" placeholder="Requierd Documents">{{$course->requierd_documents}}</textarea>
                                         <span class="requierd_docs-validation error-validation" style="color:red;"></span>
                                     </div>
 
                                     <div class="mb-3">
                                         <label for="application_process">Flyoverind Services</label>
-                                        <textarea class="form-control services" name="services" id="services" rows="5" placeholder="Flyoverind Services"></textarea>
+                                        <textarea class="form-control services" name="services" id="services" rows="5" placeholder="Flyoverind Services">{{$course->services}}</textarea>
                                         <span class="services-validation error-validation" style="color:red;"></span>
                                     </div>
 
@@ -235,7 +229,7 @@
                             </div>
 
                             <div class="d-flex flex-wrap left_side gap-2">
-                                <button type="submit" class="btn btn-primary waves-effect waves-light">Add </button>
+                                <button type="submit" class="btn btn-primary waves-effect waves-light">Update </button>
                                 <a href="/course">
                                     <button type="button" class="btn btn-secondary waves-effect waves-light">Cancel</button>
                                 </a>
@@ -302,17 +296,8 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-        var noImage = 'assets/images/flags/emty.png';
         $('#formSubmit').trigger("reset");
-        CKEDITOR.instances['eligibility'].setData('');
-        CKEDITOR.instances['visa_process'].setData('');
-        CKEDITOR.instances['application_process'].setData('');
-        CKEDITOR.instances['description'].setData('');
-        CKEDITOR.instances['requierd_docs'].setData('');
-        CKEDITOR.instances['services'].setData('');
-        $('.image_class').attr('src', '');
         $('.error-validation').html('');
-        $('.image_class').attr('src', base_url + noImage);
         $('#formFile').change(function() {
             let reader = new FileReader();
             reader.onload = (e) => {
@@ -325,7 +310,8 @@
         $('#formSubmit').submit(function(e) {
             e.preventDefault();
             $("#loader").show();
-            $('#formSubmit').data('content', 'course/course-store');
+            var id = $('#course_id').val();
+            $('#formSubmit').data('content', 'course/course-update/' + id);
             var dataContent = $(this).data('content');
             var eligibility = CKEDITOR.instances['eligibility'].getData();
             var visa_process = CKEDITOR.instances['visa_process'].getData();
@@ -348,13 +334,10 @@
             $('.country-validation').html('');
             $('.stream-validation').html('');
             $('.duration-validation').html('');
-            $('.start_date-validation').html('');
             $('.eligibility-validation').html('');
             $('.university-validation').html('');
             $('.type-validation').html('');
             $('.fees-validation').html('');
-            $('.time-validation').html('');
-            $('.intake-validation').html('');
             $('.visa_process-validation').html('');
             $('.application_process-validation').html('');
             $('.description-validation').html('');
@@ -393,71 +376,64 @@
                     var course_name = data.responseJSON.errors.course_name;
                     var stream = data.responseJSON.errors.stream;
                     var duration = data.responseJSON.errors.duration;
-                    var start_date = data.responseJSON.errors.start_date;
                     var eligibility = data.responseJSON.errors.eligibility;
                     var university = data.responseJSON.errors.university;
                     var type = data.responseJSON.errors.type;
-                    var time = data.responseJSON.errors.time;
-                    var intake = data.responseJSON.errors.intake;
                     var fees = data.responseJSON.errors.fees;
                     var visa_process = data.responseJSON.errors.visa_process;
                     var description = data.responseJSON.errors.description;
                     var requierd_docs = data.responseJSON.errors.requierd_docs;
-                    var currency = data.responseJSON.errors.currency;
 
                     $('.image-validation').html(image);
                     $('.course_name-validation').html(course_name);
                     $('.country-validation').html(country);
                     $('.stream-validation').html(stream);
                     $('.duration-validation').html(duration);
-                    $('.start_date-validation').html(start_date);
                     $('.eligibility-validation').html(eligibility);
                     $('.university-validation').html(university);
                     $('.type-validation').html(type);
                     $('.fees-validation').html(fees);
-                    $('.time-validation').html(time);
-                    $('.intake-validation').html(intake);
                     $('.visa_process-validation').html(visa_process);
                     $('.description-validation').html(description);
                     $('.requierd_docs-validation').html(requierd_docs);
-                    $(".currency-validation").html(currency);
                 }
             });
         });
-    });
 
-    $('.country').change(function(e) {
-        const coundry_id = $(this).val();
-        e.preventDefault();
-        $("#loader").show();
-        $.ajax({
-            type: 'GET',
-            url: base_url + 'course/get-university',
-            data: {
-                id: coundry_id
-            },
-            success: function(data) {
-                $("#loader").hide();
-                console.log(data);
-                var universityList = data.university;
-                if (universityList.length == 0) {
-                    var sel = $('.university');
-                    var selectOption = 'University Not Added Here';
-                    sel.html('<option value="" selected disabled>' + selectOption + '</option>');
-                } else {
-                    var sel = $('.university');
-                    var selectOption = 'Select University';
-                    sel.html('<option value="" selected disabled>' + selectOption + '</option>');
-                    $.each(universityList, function(key, value) {
-                        sel.append('<option value=' + value.id + '>' + value.name +
-                            '</option>');
-                    });
+        $('.country').change(function(e) {
+            const coundry_id = $(this).val();
+            e.preventDefault();
+            $("#loader").show();
+            $.ajax({
+                type: 'GET',
+                url: base_url + 'course/get-university',
+                data: {
+                    id: coundry_id
+                },
+                success: function(data) {
+                    $("#loader").hide();
+                    console.log(data);
+                    var universityList = data.university;
+                    if (universityList.length == 0) {
+                        var sel = $('.university');
+                        var selectOption = 'University Not Added Here';
+                        sel.html('<option value="" selected disabled>' + selectOption + '</option>');
+                    } else {
+                        var sel = $('.university');
+                        var selectOption = 'Select University';
+                        sel.html('<option value="" selected disabled>' + selectOption + '</option>');
+                        $.each(universityList, function(key, value) {
+                            sel.append('<option value=' + value.id + '>' + value.name +
+                                '</option>');
+                        });
+                    }
+                },
+                error: function(data) {
+                    $("#loader").hide();
                 }
-            },
-            error: function(data) {
-                $("#loader").hide();
-            }
+            });
         });
+
     });
 </script>
 @endsection
