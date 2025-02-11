@@ -1,0 +1,3 @@
+<div>
+    {!! $barcodeHTML !!}
+</div>
