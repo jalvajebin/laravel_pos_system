@@ -44,6 +44,24 @@
                         <li class="{{ Request::is('product*') ? 'mm-active' : '' }}">
                             <a href="{{ route('admin.product.index') }}" key="t-tui-calendar">Products</a>
                         </li>
+                        <li class="{{ Request::is('print-barcode*') ? 'mm-active' : '' }}">
+                            <a href="{{ route('admin.print.index') }}" key="t-tui-calendar">Print Barcode</a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript: void(0);"
+                        class="has-arrow waves-effect {{ Request::is('category*') ? 'mm-active' : '' }}">
+                        <i class='bx bx-purchase-tag'></i>
+                        <span key="t-wrench">Purchases</span>
+                    </a>
+                    <ul class="sub-menu" aria-expanded="false">
+                        <li>
+                            <a href="{{ route('admin.category.index') }}" key="t-tui-calendar">Purchases</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.category.index') }}" key="t-tui-calendar">Purchases Returns</a>
+                        </li>
                     </ul>
                 </li>
                 <li>
@@ -130,7 +148,7 @@
                     </ul>
                 </li>
                 <li class="menu-title" key="t-pages">Setting</li>
-                @can('settings-read')
+
                 <li class="{{ Request::is('country*') ? 'mm-active' : '' }}">
                     <a href="{{ url('/country') }}" class="waves-effect">
                         <i class="bx bx-flag"></i>
@@ -161,7 +179,7 @@
                         <span key="t-cog">App Settings</span>
                     </a>
                 </li>
-                @endcan
+
                 <li>
                     <a href="/logout" class="waves-effect">
                         <i class="bx bx-log-out"></i>

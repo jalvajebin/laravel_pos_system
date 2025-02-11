@@ -3,6 +3,18 @@
     {{ 'Dashboard | POS' }}
 @endsection
 @section('css')
+<style>
+    .fw-medium{
+        font-size: 15px;
+        font-weight: 800;
+        color: #ffffff !important;
+    }
+    h4{
+        font-size: 25px;
+        font-weight: 800;
+        color: #ffffff;
+    }
+</style>
 @endsection
 @section('content')
     <div class="page-content">

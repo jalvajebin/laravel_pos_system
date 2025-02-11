@@ -38,4 +38,14 @@ class Product extends Model implements HasMedia
         }
         return $file;
     }
+
+    public function unit()
+    {
+        return $this->belongsTo(Unit::class, 'unit_id');
+    }
+
+    public function category()
+    {
+        
+    }
 }

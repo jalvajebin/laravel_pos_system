@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BarcodeController;
 use App\Http\Controllers\Admin\LoginController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
@@ -17,7 +18,6 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\UnitController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\ExpenseCategoryController;
-use App\Http\Controllers\ReferController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TermController;
 use App\Http\Controllers\WarehouseController;
@@ -72,7 +72,10 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::get('supplier-edit/{id}', [SupplierController::class, 'edit']);
         Route::post('supplier-update/{id}', [SupplierController::class, 'update']);
         Route::post('status-change', [SupplierController::class, 'changeStatus']);
-    });
+        Route::post('import', [SupplierController::class, 'handleImport'])->name('import');
+        Route::post('excel-import', [SupplierController::class, 'importWithMapping']);
+
+     });
 
     Route::group(['prefix' => 'customers'], function () {
         Route::get('/', [CustomerController::class, 'index']);
@@ -82,6 +85,8 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::get('customer-edit/{id}', [CustomerController::class, 'edit']);
         Route::post('customer-update/{id}', [CustomerController::class, 'update']);
         Route::post('status-change', [CustomerController::class, 'changeStatus']);
+        Route::post('import-customer', [CustomerController::class, 'handleImport'])->name('customers.import');
+        Route::post('customer-excel-import', [CustomerController::class, 'importWithMapping']);
     });
 
     Route::prefix("user")->group(function () {
@@ -92,6 +97,16 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post('user-update/{id}', [UserController::class, 'update']);
         Route::post('status-change', [UserController::class, 'changeStatus']);
     });
+
+
+    Route::prefix("role-permission")->group(function () {
+        Route::get('/', [RoleController::class, 'index']);
+        Route::post('role-create', [RoleController::class, 'store']);
+        Route::get('role-edit/{id}', [RoleController::class, 'edit']);
+        Route::post('role-update/{id}', [RoleController::class, 'update']);
+        Route::get('role-delete/{id}', [RoleController::class, 'delete']);
+    });
+    
 
     Route::group(['prefix' => 'settings'], function () {
         Route::get("/", [SettingsController::class, 'index'])->name('settings.index');
@@ -186,13 +201,7 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post('status-change', [CountryController::class, 'changeStatus']);
     });
 
-    Route::prefix("role-permission")->group(function () {
-        Route::get('/', [RoleController::class, 'index']);
-        Route::post('role-create', [RoleController::class, 'store']);
-        Route::get('role-edit/{id}', [RoleController::class, 'edit']);
-        Route::post('role-update/{id}', [RoleController::class, 'update']);
-        Route::get('role-delete/{id}', [RoleController::class, 'delete']);
-    });
+
 
     Route::prefix("user")->group(function () {
         Route::get('/', [UserController::class, 'index']);
@@ -235,6 +244,8 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
 
     Route::group(['prefix' => 'products'], function () {
         Route::get('/', [ProductController::class, 'index'])->name('admin.product.index');
+        Route::get('list-product',[ProductController::class,'getAllProduct'])->name('admin.product.list');
+        Route::get('/product-render/{id}',[ProductController::class,'productRender'])->name('admin.product.render');
         Route::get('/getData', [ProductController::class, 'getData'])->name('admin.product.getData');
         Route::post('/', [ProductController::class, 'addProduct'])->name('admin.product.add');
         Route::get('/{id}', [ProductController::class, 'getProductById'])->name('admin.product.getbyid');
@@ -258,5 +269,13 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post("/", [BrandController::class, 'addBrand'])->name('admin.brand.add');
         Route::post('/change-status', [BrandController::class, 'changeStatus'])->name('admin.brand.status');
         Route::delete('/{id}', [BrandController::class, 'deleteBrand'])->name('admin.brand.delete');
+    });
+
+    Route::group(['prefix' => "barcode"], function () {
+        Route::get('/{product_id}', [BarcodeController::class, 'getBarcodeData'])->name("get.barcodedata");
+    });
+
+    Route::group(['prefix' => 'print-barcode'], function () {
+        Route::get('/', [BarcodeController::class, 'index'])->name('admin.print.index');
     });
 });

@@ -80,6 +80,8 @@
                                             </li>
                                         </ul>
                                     </div> --}}
+                                        <a href="#" class="btn btn-primary add-cntry import-suppliers">Import
+                                            Suppliers</a>
 
                                         <a href="#" class="btn btn-success add-cntry create-modal">Create New
                                             Supplier</a>
@@ -255,6 +257,31 @@
                             changes</button>
                     </div>
                 </form>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade bs-example-modal-xl" id="ImportModal" tabindex="-1" role="dialog"
+        aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="myExtraLargeModalLabel">
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ route('import') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <input type="file" name="file"><br>
+                    <span class="file-validation error-validation" style="color:red"></span>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary waves-effect waves-light"
+                            id="btn">Upload</button>
+                    </div>
+                </form>
+
             </div>
         </div>
     </div>
@@ -444,5 +471,58 @@
                 }
             })
         }
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function(e) {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+            $('.import-suppliers').on('click', function() {
+                $('#ImportModal').modal('show');
+                $('.modal-title').text('Import Excel');
+                $('#btn').text('Add New');
+                // $('#formSubmitImport').trigger("reset");
+                // $('#formSubmitImport').data('content', 'suppliers/import-data');
+                $('.error-validation').html('');
+
+            })
+            // $('#formSubmitImport').submit(function(e) {
+            //     e.preventDefault();
+            //     $("#loader").show();
+            //     var dataContent = $(this).data('content');
+            //     var formData = new FormData(this);
+            //     var id = $(this).data('id');
+            //     $('.error-validation').html('');
+            //     $.ajax({
+            //         type: 'POST',
+            //         url: base_url + dataContent,
+            //         data: formData,
+            //         cache: false,
+            //         contentType: false,
+            //         processData: false,
+
+            //         success: function(data) {
+            //             $("#formSubmitImport")[0].reset();
+            //             $("#ImportModal").modal('hide');
+            //             $("#loader").hide();
+            //               var url = data.redirect_location;
+            //               console.log(url);
+            //               window.location.href = url;
+                         
+            //         },
+            //         error: function(data) {
+            //             $("#loader").hide();
+            //             console.log(data.responseJSON.errors);
+            //             var file = data.responseJSON.errors.file;
+            //             $('.file-validation').html(file);
+                         
+            //         }
+            //     });
+            // });
+        });
     </script>
 @endsection

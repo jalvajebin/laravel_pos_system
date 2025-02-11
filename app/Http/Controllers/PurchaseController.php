@@ -56,25 +56,23 @@ class PurchaseController extends Controller
             $noData = "No Data Found";
 
             // Search products by warehouse name
-            $products = Product::where('id', 'LIKE', '%' . $request->id . "%")->get();
+            $products = Product::where('id', $request->id)->first();
 
-            dd($products);
-
-            // Check if the products collection is empty
-            if ($products->isEmpty()) {
-                $output .= '<a href="#">
-                            <li>' . $noData . '</li>
-                        </a>';
-            } else {
-                foreach ($products as $key => $product) {
-                    $output .= '<a href="#">
-                                <li class="productList" id="productList" data-id="'. $product->id .'">' . $product->name . '</li>
-                            </a>';
-                }
-            }
+            // // Check if the products collection is empty
+            // if ($products->isEmpty()) {
+            //     $output .= '<a href="#">
+            //                 <li>' . $noData . '</li>
+            //             </a>';
+            // } else {
+            //     foreach ($products as $key => $product) {
+            //         $output .= '<a href="#">
+            //                     <li class="productList" id="productList" data-id="'. $product->id .'">' . $product->name . '</li>
+            //                 </a>';
+            //     }
+            // }
 
             // Return the output as the response
-            return response($output);
+            return response($products);
         }
     }
 }

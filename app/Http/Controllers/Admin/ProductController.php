@@ -51,6 +51,10 @@ class ProductController extends Controller
 
         DB::beginTransaction();
         try {
+            if (!isset($request->id)) {
+                $code = rand(10000, 20000);
+                $productId =  'PRDT' . $code;
+            }
 
             $product = Product::updateOrCreate([
                 'id' => $request->id
@@ -61,7 +65,8 @@ class ProductController extends Controller
                 'price' => $request->price,
                 'offer_price' => $request->offer_price,
                 'stock' => $request->stock,
-                'description' => $request->description
+                'description' => $request->description,
+                'code' => $productId
             ]);
 
             if ($request->hasFile('product_image')) {
@@ -109,5 +114,29 @@ class ProductController extends Controller
             'success' => true,
             'message' => 'Data deleted successfully!'
         ]);
+    }
+
+    public function getAllProduct()
+    {
+        if (request('search') != '') {
+            $product =  Product::where('status', 1)->when(request('search'), function ($q) {
+                $q->where("name", 'like', "%" . request('search') . "%");
+            })->get();
+        } else {
+            $product  = collect();
+        }
+
+        return response()->json(['success' => true, 'data' => $product]);
+    }
+
+    public function productRender($product_id)
+    {
+        $product = Product::where('id', $product_id)->first();
+
+        $view = view('admin.products.prorender', [
+            'product' => $product
+        ])->render();
+
+        return response()->json(['success' => true, 'view' => $view]);
     }
 }
