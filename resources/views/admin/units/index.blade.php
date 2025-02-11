@@ -36,7 +36,7 @@
                                 <h5 class="card-title">Units</h5>
                                 <div class="top-hd-box-right">
                                     <div class="top-hd-btns">
-                                        <a href="#" onclick="unitAddForm(1)" class="btn btn-primary">Create Unit</a>
+                                        <a href="#" onclick="unitAddForm(1)" class="btn btn-success">Create Unit</a>
 
                                     </div>
 

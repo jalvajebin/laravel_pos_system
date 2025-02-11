@@ -36,16 +36,11 @@
                                 <h5 class="card-title">Brands</h5>
                                 <div class="top-hd-box-right">
                                     <div class="top-hd-btns">
-                                        <a href="#" onclick="brandAddForm(1)" class="btn btn-primary">Add Brand</a>
-
+                                        <a href="#" onclick="brandAddForm(1)" class="btn btn-success">Add Brand</a>
                                     </div>
-
                                 </div>
-
                             </div>
                         </div>
-
-
                     </div>
                 </div>
             </div>

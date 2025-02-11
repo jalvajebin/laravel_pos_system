@@ -80,7 +80,7 @@
                                                     <tr>
                                                         <th width="400px;">Product</th>
                                                         <th width="300px;">Quantity</th>
-                                                        <th width="400px;">Action</th>
+                                                        <th width="400px;" style="text-align: center;">Action</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody id="productRender">
