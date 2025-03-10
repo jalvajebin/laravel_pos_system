@@ -3,6 +3,7 @@
     Veuz-Pos | Print-Barcode
 @endsection
 @section('css')
+<meta name="csrf-token" content="{{ csrf_token() }}">
     <style>
         .product-list {
             display: none;
@@ -71,7 +72,7 @@
 
                                                 </ul>
                                                 <span class="product_validation error-validation"
-                                                    style="color: red;"></span>
+                                                    style="color: rgb(139, 124, 124);"></span>
                                             </div>
                                         </div>
                                         <div class="col-md-12">
@@ -84,7 +85,7 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody id="productRender">
-                                                    <tr>
+                                                    <tr class="noData">
                                                         <td colspan="3" style="text-align: center;">No Data Available
                                                         </td>
                                                         <td></td>
@@ -99,7 +100,7 @@
                                                     <label for="name">Show Product Name</label>
                                                     <div class="form-check form-switch">
                                                         <input class="form-check-input course-status" type="checkbox"
-                                                            role="switch" id="showProduct" checked>
+                                                            role="switch" id="showProduct" name="show_product" checked>
                                                     </div>
                                                 </div>
                                             </div>
@@ -108,7 +109,7 @@
                                                     <label for="name">Show Price</label>
                                                     <div class="form-check form-switch">
                                                         <input class="form-check-input course-status" type="checkbox"
-                                                            role="switch" id="showPrice" checked>
+                                                            role="switch" id="showPrice" name="show_price" checked>
                                                     </div>
                                                 </div>
                                             </div>
@@ -122,7 +123,6 @@
                                     </form>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>

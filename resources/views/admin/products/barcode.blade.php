@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"> 
     <title>Print Barcode</title>
     <style>
         /* Add your custom styles here for printing */
@@ -31,7 +31,6 @@
             p {
                 margin: 5px;
             }
-
         }
 
         .container {
@@ -49,19 +48,20 @@
 
 <body>
     <div class="container">
-        @for ($i = 0; $i < $count; $i++)
-            <div>
-                @if ($show_product)
-                    <p>{{ $product->name ?? '' }}</p>
-                @endif
-                @if ($show_price)
-                    <p><strong>Price:</strong>{{ $product->price ?? '' }}</p>
-                @endif
-                <div style="text-align: center;">{!! $barcodeHTML !!}</div>
-            </div>
-        @endfor
-    </div>
-
+        @foreach ($barcodeData as $data)
+            @for ($i = 0; $i < $data['quantity']; $i++)
+                <div>
+                    @if ($show_product)
+                        <p>{{ $data['product']->name ?? '' }}</p>
+                    @endif
+                    @if ($show_price)
+                        <p><strong>Price:</strong> {{ $data['product']->price ?? '' }}</p>
+                    @endif
+                    <div style="text-align: center;">{!! $data['barcodeHTML'] !!}</div>
+                </div>
+            @endfor
+        @endforeach
+    </div>    
     <script>
         window.onload = function() {
             window.print();

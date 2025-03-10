@@ -9,4 +9,8 @@ class Customer extends Model
 {
     use HasFactory;
     public $fillable = ['customer_name', 'email', 'phone_number','dob','country','city','address'];
+
+    public function sales(){
+        return $this->belongsTo(Sale::class);
+    }
 }

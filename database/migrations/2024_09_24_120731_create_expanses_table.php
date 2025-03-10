@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('expanses', function (Blueprint $table) {
             $table->id();
-            $table->timestamps('date');
+            $table->date('date');
             $table->string('title');
             $table->integer('warehouse');
             $table->integer('expense_category');
