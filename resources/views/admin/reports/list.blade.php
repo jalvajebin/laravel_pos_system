@@ -1,11 +1,11 @@
 <div class="row">
     <div class="col-lg-3">
-        <div class="card mini-stats-wid">
+        <div class="card mini-stats-wid" style="background-color: rgb(192 10 116);">
             <div class="card-body">
                 <div class="d-flex">
                     <div class="flex-grow-1">
-                        <p class="text-muted fw-medium">Total Sales</p>
-                        <h4 class="mb-0">{{ $sales }}</h4>
+                        <p class="text-muted fw-medium" style="color: white !important">Total Sales</p>
+                        <h4 class="mb-0" style="color: white !important">{{ $sales }}</h4>
                     </div>
 
                     {{-- <div class="flex-shrink-0 align-self-center">
@@ -20,12 +20,12 @@
         </div>
     </div><!--end col-->
     <div class="col-lg-3">
-        <div class="card mini-stats-wid">
+        <div class="card mini-stats-wid" style="background-color: rgb(10 192 116);">
             <div class="card-body">
                 <div class="d-flex">
                     <div class="flex-grow-1">
-                        <p class="text-muted fw-medium">Total Sale Returns</p>
-                        <h4 class="mb-0">{{ $saleReturn }}</h4>
+                        <p class="text-muted fw-medium" style="color: white !important">Total Sale Returns</p>
+                        <h4 class="mb-0" style="color: white !important">{{ $saleReturn }}</h4>
                     </div>
 
                     {{-- <div class="flex-shrink-0 align-self-center">
@@ -40,12 +40,12 @@
         </div>
     </div><!--end col-->
     <div class="col-lg-3">
-        <div class="card mini-stats-wid">
+        <div class="card mini-stats-wid"  style="background-color: rgb(192 116 10);">
             <div class="card-body">
                 <div class="d-flex">
                     <div class="flex-grow-1">
-                        <p class="text-muted fw-medium">Total Purchase</p>
-                        <h4 class="mb-0">{{ $purchase }}</h4>
+                        <p class="text-muted fw-medium" style="color: white !important">Total Purchase</p>
+                        <h4 class="mb-0" style="color: white !important">{{ $purchase }}</h4>
                     </div>
 
                     {{-- <div class="flex-shrink-0 align-self-center">
@@ -60,12 +60,12 @@
         </div>
     </div>
     <div class="col-lg-3">
-        <div class="card mini-stats-wid">
+        <div class="card mini-stats-wid" style="background-color: rgb(116 10 192);">
             <div class="card-body">
                 <div class="d-flex">
                     <div class="flex-grow-1">
-                        <p class="text-muted fw-medium">Total Purchase Return</p>
-                        <h4 class="mb-0">{{ $purchaseReturn }}</h4>
+                        <p class="text-muted fw-medium" style="color: white !important">Total Purchase Return</p>
+                        <h4 class="mb-0" style="color: white !important">{{ $purchaseReturn }}</h4>
                     </div>
 
                     {{-- <div class="flex-shrink-0 align-self-center">
