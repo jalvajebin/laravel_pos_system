@@ -133,10 +133,10 @@ class ProductController extends Controller
     {
         $product = Product::where('id', $product_id)->first();
 
-        $view = view('admin.products.prorender', [
-            'product' => $product
-        ])->render();
+        // $view = view('admin.products.prorender', [
+        //     'product' => $product
+        // ])->render();
 
-        return response()->json(['success' => true, 'view' => $view]);
+        return response()->json(['success' => true, 'product' => $product]);
     }
 }

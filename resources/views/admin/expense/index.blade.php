@@ -143,7 +143,7 @@
                                 <div class="input-group">
                                     <input type="text" class="form-control amount" id="amount" name="amount" placeholder="Enter Amount">
                                     <div class="input-group-append">
-                                        <span class="input-group-text" style="font-size: 18px;">{{$application->Currency->currency_symbol}}</span>
+                                        {{-- <span class="input-group-text" style="font-size: 18px;">{{$application->Currency->currency_symbol}}</span> --}}
                                     </div>
                                 </div>
                                 <span class="amount-validation error-validation" style="color:red;"></span>

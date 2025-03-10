@@ -13,21 +13,23 @@
     function generateBarcode(e) {
         e.preventDefault();
         e.stopPropagation();
-        const product_id = $("#barcodeModal #product_id").val();
-        const show_product = document.getElementById('showProduct').checked;
-        const show_price = document.getElementById('showPrice').checked;
-        let route = "{{ route('get.barcodedata', ':id') }}";
-        route = route.replace(':id', product_id);
-        const quantity = $("#barcodeModal #quantity").val();
-
+        if ($("#productRender tr").length === 1) {
+            Swal.fire(
+                'Something Went Wrong!',
+                'No product added to list.',
+                'error'
+            )
+            return;
+        }
+        var formData = new FormData($("#printForm")[0]);
+        formData.append('_token', "{{ csrf_token() }}");
         $.ajax({
-            type: 'GET',
-            url: route,
-            data: {
-                count: quantity,
-                show_price: show_price === true ? 1 : 0,
-                show_product: show_product === true ? 1 : 0,
-            },
+            type: 'post',
+            url: "{{ route('get.barcodedata') }}",
+            data: formData,
+            cache: false,
+            contentType: false,
+            processData: false,
             success: function(data) {
                 let printWindow = window.open('');
                 printWindow.document.write(data);
@@ -75,7 +77,6 @@
                 }
             }
         });
-
     }
 
     function selectProduct(product_id) {
@@ -86,7 +87,36 @@
             type: 'GET',
             url: route,
             success: function(data) {
-                $("#productRender").html(data.view);
+                if (data.success === true) {
+                    if (!isProductAlreadyAdded(data.product.id)) {
+                        var list = `<tr>
+                            <td><span name="product-name[]" style="font-weight: 500;">${data.product.name}</td></span>
+                            <td>
+                                <input type="text" class="form-control quantity" value="10" name="quantity[]">
+                                <input type="hidden" name="id[]" value="${data.product.id}">
+                            </td>
+                            <td style="text-align: center;">
+                                <button type="button" onclick="removeProd(event)" class="btn btn-sm btn-soft-danger">
+                                    <i class="mdi mdi-delete-outline"></i>
+                                </button>
+                            </td>
+                        </tr>`;
+                        $(".noData").hide();
+                        $("#productRender").append(list);
+                    } else {
+                        Swal.fire(
+                            'Warning!',
+                            'Product is already added.',
+                            'warning'
+                        );
+                    }
+                } else {
+                    Swal.fire(
+                        'Error!',
+                        'Something went wrong!',
+                        'error'
+                    );
+                }
             },
             error: function(data) {
                 if (data.responseJSON?.permissionMessage) {
@@ -96,11 +126,30 @@
         });
     }
 
+    function isProductAlreadyAdded(productId) {
+        let exists = false;
+        $('input[name="id[]"]').each(function() {
+            if ($(this).val() === productId.toString()) {
+                exists = true;
+                return false;
+            }
+        });
+        return exists;
+    }
+
     function debounce(fn, delay) {
         let timeoutID;
         return function(...args) {
             clearTimeout(timeoutID);
             timeoutID = setTimeout(() => fn.apply(this, args), delay);
         };
+    }
+
+    function removeProd() {
+        $(event.target).closest("tr").remove();
+        if ($("#productRender tr").length === 1) {
+            $(".noData").show();
+        }
+
     }
 </script>

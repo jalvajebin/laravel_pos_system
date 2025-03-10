@@ -49,6 +49,12 @@
                         </li>
                     </ul>
                 </li>
+                <li class="{{ Request::is('quotation*') ? 'mm-active' : '' }}">
+                    <a href="{{ route('admin.quotations.index') }}" class="waves-effect">
+                        <i class="bx bx-flag"></i>
+                        <span key="t-flag">Quotation</span>
+                    </a>
+                </li>
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('category*') ? 'mm-active' : '' }}">
@@ -57,10 +63,10 @@
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
                         <li>
-                            <a href="{{ route('admin.category.index') }}" key="t-tui-calendar">Purchases</a>
+                            <a href="{{ route('admin.purchases.index') }}" key="t-tui-calendar">Purchases</a>
                         </li>
                         <li>
-                            <a href="{{ route('admin.category.index') }}" key="t-tui-calendar">Purchases Returns</a>
+                            <a href="{{ route('admin.purchase-returns.index') }}" key="t-tui-calendar">Purchases Returns</a>
                         </li>
                     </ul>
                 </li>
@@ -72,10 +78,10 @@
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
                         <li>
-                            <a href="{{ url('/sales') }}" key="t-tui-calendar">Sales</a>
+                            <a href="{{ route('admin.sales.index') }}" key="t-tui-calendar">Sales</a>
                         </li>
                         <li>
-                            <a href="{{ route('admin.category.index') }}" key="t-tui-calendar">Sales Returns</a>
+                            <a href="{{ route('admin.sale-returns.index') }}" key="t-tui-calendar">Sale Returns</a>
                         </li>
                     </ul>
                 </li>
@@ -132,6 +138,33 @@
                         </li>
                     </ul>
                 </li>
+                <li class="{{ Request::is('reports*') ? 'mm-active' : '' }}">
+                    <a href="{{ route('admin.reports.index') }}" class="waves-effect">
+                        <i class="bx bx-flag"></i>
+                        <span key="t-flag">Reports</span>
+                    </a>
+                </li>
+                {{-- <li>
+                    <a href="javascript: void(0);"
+                        class="has-arrow waves-effect {{ Request::is('reports*') ? 'mm-active' : '' }}">
+                        <i class='bx bxs-package'></i>
+                        <span key="t-package">Reports</span>
+                    </a>
+                    <ul class="sub-menu" aria-expanded="false">
+                        <li class="{{ Request::is('sales*') ? 'mm-active' : '' }}">
+                            <a href="{{ route('admin.reports.index') }}" key="t-tui-calendar">Sales</a>
+                        </li>
+                        <li class="{{ Request::is('brand*') ? 'mm-active' : '' }}">
+                            <a href="{{ route('admin.brand.index') }}" key="t-tui-calendar">Sales Returns</a>
+                        </li>
+                        <li class="{{ Request::is('product*') ? 'mm-active' : '' }}">
+                            <a href="{{ route('admin.product.index') }}" key="t-tui-calendar">Purchase</a>
+                        </li>
+                        <li class="{{ Request::is('print-barcode*') ? 'mm-active' : '' }}">
+                            <a href="{{ route('admin.print.index') }}" key="t-tui-calendar">Purchase Returns</a>
+                        </li>
+                    </ul>
+                </li> --}}
                 <li class="menu-title" key="t-pages">Setting</li>
 
                 <li class="{{ Request::is('country*') ? 'mm-active' : '' }}">
