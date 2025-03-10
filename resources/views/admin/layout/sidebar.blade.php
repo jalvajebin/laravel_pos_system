@@ -31,7 +31,7 @@
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('product*') ? 'mm-active' : '' }}">
-                        <i class='bx bxs-package'></i>
+                        <i class='bx bxs-package' ></i>
                         <span key="t-package">Product Management</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">

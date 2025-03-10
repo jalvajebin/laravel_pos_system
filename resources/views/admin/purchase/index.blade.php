@@ -1,28 +1,18 @@
 @extends('admin.layout.app')
 @section('title')
-    Veuz-Pos | Sales-Management
+Purchase | POS
 @endsection
 @section('css')
-<meta name="csrf-token" content="{{ csrf_token() }}">
-<style>
-    .product-list {
-        display: none;
-        list-style: none;
-        padding-left: 3px;
-        border: 1px solid #ced4da;
-    }
-
-    .product-list li {
-        padding: 5px 10px;
-    }
-
-    .product-list li:hover {
-        background-color: #556ee6;
-        color: #fff
-    }
-</style>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link href="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap-switch-button@1.1.0/css/bootstrap-switch-button.min.css"
+        rel="stylesheet">
+    <style>
+        .popular_but {
+            color: #ffffff;
+            background-color: rgb(228 125 193 / 76%);
+        }
+    </style>
 @endsection
-
 @section('content')
     <div class="page-content">
         <div class="container-fluid">

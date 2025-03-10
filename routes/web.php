@@ -26,7 +26,6 @@ use App\Http\Controllers\TermController;
 use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\CustomerController;
-use App\Http\Controllers\Admin\PurchaseController;
 use App\Http\Controllers\Admin\PurchaseReturnController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\Admin\SaleController;
@@ -35,6 +34,9 @@ use App\Http\Controllers\Admin\QuotationController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Models\SaleReturn;
 use Maatwebsite\Excel\Facades\Excel;
+use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\SalesController;
+use App\Models\ExpansesCategory;
 
 /*
 |--------------------------------------------------------------------------
@@ -72,9 +74,6 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
     Route::post('/change-password', [LoginController::class, 'changePassword']);
     Route::get('/privacy-policy', [PrivacyPolicyController::class, 'privacyPolicy']);
     Route::post('/privacy-policy-update/{id}', [PrivacyPolicyController::class, 'privacyPolicyUpdate']);
-    // Route::get('/expense-category', [ExpenseCategoryController::class, 'index'])->name('expenseCategory.index');
-    // Route::get('/expenses', [ExpenseController::class, 'index'])->name('expenses.index');
-
 
     Route::group(['prefix' => 'suppliers'], function () {
         Route::get('/', [SupplierController::class, 'index']);
@@ -99,6 +98,7 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post('import-customer', [CustomerController::class, 'handleImport'])->name('customers.import');
         Route::post('customer-excel-import', [CustomerController::class, 'importWithMapping']);
     });
+
     Route::prefix("user")->group(function () {
         Route::get('/', [UserController::class, 'index']);
         Route::post('user-create', [UserController::class, 'store']);
@@ -162,6 +162,33 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::get('delete/{id}', [ExpenseController::class, 'destroy']);
     });
 
+    Route::prefix("purchase")->group(function () {
+        Route::get('/', [PurchaseController::class, 'index']);
+        // Route::get('/getData', [CourseController::class, 'getData'])->name('courses.getData');
+        Route::get('/search', [PurchaseController::class, 'search']);
+        Route::get('/create', [PurchaseController::class, 'create']);
+        Route::get('/product_fetch', [PurchaseController::class, 'productFetch']);
+        // Route::get('/get-university', [CourseController::class, 'getUniversity']);
+        // Route::post('/course-store', [CourseController::class, 'store']);
+        // Route::post('/course-status-change', [CourseController::class, 'changeStatus']);
+        // Route::get('/course-edit/{id}', [CourseController::class, 'edit']);
+        // Route::post('/course-update/{id}', [CourseController::class, 'update']);
+        // Route::get('/course-delete/{id}', [CourseController::class, 'destroy']);
+    });
+
+    Route::prefix("sales")->group(function () {
+        Route::get('/', [SalesController::class, 'index']);
+        // Route::get('/getData', [CourseController::class, 'getData'])->name('courses.getData');
+        Route::get('/search', [SalesController::class, 'search']);
+        Route::get('/create', [SalesController::class, 'create']);
+        // Route::get('/get-university', [CourseController::class, 'getUniversity']);
+        // Route::post('/course-store', [CourseController::class, 'store']);
+        // Route::post('/course-status-change', [CourseController::class, 'changeStatus']);
+        // Route::get('/course-edit/{id}', [CourseController::class, 'edit']);
+        // Route::post('/course-update/{id}', [CourseController::class, 'update']);
+        // Route::get('/course-delete/{id}', [CourseController::class, 'destroy']);
+    });
+
     Route::prefix("gallery")->group(function () {
         Route::get('/', [GalleryController::class, 'index']);
         Route::post('gallery-create', [GalleryController::class, 'store']);
@@ -195,7 +222,6 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post('status-change', [UserController::class, 'changeStatus']);
     });
 
-
     Route::prefix("enquiry")->group(function () {
         Route::get('/', [EnquiryController::class, 'courseEnquiry']);
         Route::post('status-change', [EnquiryController::class, 'changeCourseEnquiryStatus']);
@@ -216,7 +242,6 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::get('/getData', [CustomerController::class, 'getData'])->name('customer.getData');
         Route::get('/{id}', [CustomerController::class, 'viewDetails'])->name('customer.view');
     });
-
 
     Route::group(['prefix' => 'categories'], function () {
         Route::get('/', [CategoryController::class, 'index'])->name('admin.category.index');

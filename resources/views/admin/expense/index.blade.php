@@ -4,9 +4,6 @@
 @endsection
 @section('css')
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<!-- -------------------------------cs date time picker-------------------------------------->
-<link href="{{ asset('assets/css/bootstrap-datetimepicker.min.css') }}" rel="stylesheet">
-<link href="{{ asset('assets/css/bootstrap-timepicker.min.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -183,10 +180,6 @@
 
 @endsection
 @section('js')
-<!-- ----------------------------js-date time------------------------------------------------- -->
-<script src="{{ asset('/assets/js/moment.js') }}"></script>
-<script src="{{ asset('/assets/js/bootstrap-datetimepicker.min.js') }}"></script>
-<script src="{{ asset('/assets/js/bootstrap-timepicker.js') }}"></script>
 <script>
     $(document).ready(function() {
         $('#myTable-espense').DataTable();
