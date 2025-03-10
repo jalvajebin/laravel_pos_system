@@ -152,6 +152,42 @@
             text-align: center;
             line-height: 32px;
         }
+        ul {
+                list-style: none;
+            }
+
+            .tab-list {
+                margin-left: 10px;
+            }
+
+            .tab-list.active {
+                border-bottom: 2px solid #14b0c4;
+                /* height: 36px; */
+            }
+
+            .tab-list.active a {
+                color: #14b0c4;
+            }
+
+            .tab-list a {
+                font-size: 1rem;
+                font-weight: 700;
+                margin-bottom: 26px !important;
+                color: #8bc75e;
+            }
+
+            .tab-list:hover {
+                border-bottom: 2px solid #14b0c4;
+                /* height: 36px; */
+            }
+
+
+            .tab-list a:hover {
+                font-size: 1rem;
+                font-weight: 700;
+                margin-bottom: 26px !important;
+                color: #14b0c4;
+            }
     </style>
 </head>
 
@@ -230,7 +266,6 @@
     <script src="{{ asset('/assets/js/bootstrap-timepicker.js') }}"></script>
 
     <script src="{{ asset('assets/libs/select2/js/select2.min.js') }}"></script>
-
     <script src="{{ asset('assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/libs/metismenu/metisMenu.min.js') }}"></script>
     <script src="{{ asset('assets/libs/simplebar/simplebar.min.js') }}"></script>
@@ -255,6 +290,23 @@
                 type
             );
         }
+
+        $(document).ready(function() {
+                $('#tabs-nav li:first-child').addClass('active');
+                $('.tab-content').hide();
+                $('.tab-content:first').show();
+
+                $('#tabs-nav li').click(function() {
+                    $('#tabs-nav li').removeClass('active');
+                    $(this).addClass('active');
+                    $('.tab-content').hide();
+
+                    var activeTab = $(this).find('a').attr('href');
+                    $(activeTab).fadeIn();
+                    return false;
+                });
+            });
+
 
         // google.maps.event.addDomListener(window, 'load', () => {
         //     initialize();

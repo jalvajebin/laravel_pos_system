@@ -1,5 +1,8 @@
 <?php
 
+use App\Exports\PurchaseExport;
+use App\Exports\PurchaseReturnExport;
+use App\Exports\SalesExport;
 use App\Http\Controllers\Admin\BarcodeController;
 use App\Http\Controllers\Admin\LoginController;
 use Illuminate\Support\Facades\Route;
@@ -23,7 +26,14 @@ use App\Http\Controllers\TermController;
 use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\PurchaseReturnController;
 use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\Admin\SaleController;
+use App\Http\Controllers\Admin\SaleReturnController;
+use App\Http\Controllers\Admin\QuotationController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Models\SaleReturn;
+use Maatwebsite\Excel\Facades\Excel;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SalesController;
 use App\Models\ExpansesCategory;
@@ -45,6 +55,7 @@ Route::get('admin/layout/app', function () {
 Route::get('/', [LoginController::class, 'index'])->name('login');
 Route::post('login', [LoginController::class, 'login']);
 Route::get('logout', [LoginController::class, 'logout']);
+
 
 //forgot password
 Route::get('forget-password', [ForgotPasswordController::class, 'showForgetPasswordForm'])->name('forget.password.get');
@@ -74,8 +85,7 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post('status-change', [SupplierController::class, 'changeStatus']);
         Route::post('import', [SupplierController::class, 'handleImport'])->name('import');
         Route::post('excel-import', [SupplierController::class, 'importWithMapping']);
-
-     });
+    });
 
     Route::group(['prefix' => 'customers'], function () {
         Route::get('/', [CustomerController::class, 'index']);
@@ -106,7 +116,7 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
         Route::post('role-update/{id}', [RoleController::class, 'update']);
         Route::get('role-delete/{id}', [RoleController::class, 'delete']);
     });
-    
+
 
     Route::group(['prefix' => 'settings'], function () {
         Route::get("/", [SettingsController::class, 'index'])->name('settings.index');
@@ -244,8 +254,8 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
 
     Route::group(['prefix' => 'products'], function () {
         Route::get('/', [ProductController::class, 'index'])->name('admin.product.index');
-        Route::get('list-product',[ProductController::class,'getAllProduct'])->name('admin.product.list');
-        Route::get('/product-render/{id}',[ProductController::class,'productRender'])->name('admin.product.render');
+        Route::get('list-product', [ProductController::class, 'getAllProduct'])->name('admin.product.list');
+        Route::get('/product-render/{id}', [ProductController::class, 'productRender'])->name('admin.product.render');
         Route::get('/getData', [ProductController::class, 'getData'])->name('admin.product.getData');
         Route::post('/', [ProductController::class, 'addProduct'])->name('admin.product.add');
         Route::get('/{id}', [ProductController::class, 'getProductById'])->name('admin.product.getbyid');
@@ -272,9 +282,80 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
     });
 
     Route::group(['prefix' => "barcode"], function () {
-        Route::get('/{product_id}', [BarcodeController::class, 'getBarcodeData'])->name("get.barcodedata");
+        Route::post('/barcode-data', [BarcodeController::class, 'getBarcodeData'])->name("get.barcodedata");
+        // Route::delete('/{id}', [BarcodeController::class, 'removeProduct'])->name('admin.product.remove');
+
     });
 
+    Route::group(['prefix' => "sales"], function () {
+        Route::get('/sales', [SaleController::class, 'index'])->name("admin.sales.index");
+        Route::get('/getData', [SaleController::class, 'getData'])->name('admin.sales.getData');
+        Route::post('/store', [SaleController::class, 'addSale'])->name('admin.sales.add');
+        Route::get('/{id}', [SaleController::class, 'getSalesById'])->name('admin.sales.getbyid');
+        Route::delete('/{id}', [SaleController::class, 'deleteSale'])->name('admin.sales.delete');
+    });
+    Route::group(['prefix' => "sale-returns"], function () {
+        Route::get('/sale-returns', [SaleReturnController::class, 'index'])->name("admin.sale-returns.index");
+        Route::get('/getData', [SaleReturnController::class, 'getData'])->name('admin.sale-returns.getData');
+        Route::post('/store', [SaleReturnController::class, 'addSaleReturn'])->name('admin.sale-returns.add');
+        Route::get('/{id}', [SaleReturnController::class, 'getSaleReturnById'])->name('admin.sale-returns.getbyid');
+        Route::delete('/{id}', [SaleReturnController::class, 'deleteSaleReturn'])->name('admin.sale-returns.delete');
+    });
+    Route::group(['prefix' => "purchases"], function () {
+        Route::get('/purchases', [PurchaseController::class, 'index'])->name("admin.purchases.index");
+        Route::get('/getData', [PurchaseController::class, 'getData'])->name('admin.purchases.getData');
+        Route::post('/store', [PurchaseController::class, 'addPurchase'])->name('admin.purchases.add');
+        Route::get('/{id}', [PurchaseController::class, 'getPurchaseById'])->name('admin.purchases.getbyid');
+        Route::delete('/{id}', [PurchaseController::class, 'deletePurchase'])->name('admin.purchases.delete');
+    });
+    Route::group(['prefix' => "purchase-returns"], function () {
+        Route::get('/purchases', [PurchaseReturnController::class, 'index'])->name("admin.purchase-returns.index");
+        Route::get('/getData', [PurchaseReturnController::class, 'getData'])->name('admin.purchase-returns.getData');
+        Route::post('/store', [PurchaseReturnController::class, 'addPurchaseReturn'])->name('admin.purchase-returns.add');
+        Route::get('/{id}', [PurchaseReturnController::class, 'getPurchaseReturnById'])->name('admin.purchase-returns.getbyid');
+        Route::delete('/{id}', [PurchaseReturnController::class, 'deletePurchaseReturn'])->name('admin.purchase-returns.delete');
+    });
+
+    Route::group(['prefix' => "quotations"], function () {
+        Route::get('/', [QuotationController::class, 'index'])->name("admin.quotations.index");
+        Route::get('/getData', [QuotationController::class, 'getData'])->name('admin.quotations.getData');
+        Route::post('/store', [QuotationController::class, 'addQuotation'])->name('admin.quotations.add');
+        Route::get('/{id}', [QuotationController::class, 'getQuotationById'])->name('admin.quotations.getbyid');
+        Route::post('/sales/store', [QuotationController::class, 'addQuatationSale'])->name('admin.quotation-sales.add');
+        Route::get('/sales/{id}', [QuotationController::class, 'getSalesById'])->name('admin.quotation-sales.getbyid');
+        Route::delete('/{id}', [QuotationController::class, 'deleteQuotation'])->name('admin.quotations.delete');
+    });
+
+
+    Route::group(['prefix' => "reports"], function () {
+        Route::get('/', [ReportController::class, 'index'])->name("admin.reports.index");
+        // Route::get('/sales', [ReportController::class, 'saleIndex'])->name("admin.sales-report.saleIndex");
+        Route::get('/getSales', [ReportController::class, 'getSalesData'])->name('admin.sales-report.getSalesData');
+        Route::get('/getSaleReturn', [ReportController::class, 'getSalesReturnData'])->name('admin.sale-return-report.getSalesReturnData');
+        Route::get('/getPurchase', [ReportController::class, 'getPurchaseData'])->name('admin.purchase-report.getPurchaseData');
+        Route::get('/getPurchaseReturn', [ReportController::class, 'getPurchaseReturnData'])->name('admin.purchase-return-report.getPurchaseReturnData');
+
+    });
+
+    Route::get('/export-sales', [ReportController::class, 'exportSales'])->name('sales.export');
+    Route::get('/export-sales-return', [ReportController::class, 'exportSalesReturn'])->name('sale-return.export');
+    Route::get('/export-purchase', [ReportController::class, 'exportPurchase'])->name('purchase.export');
+    Route::get('/export-purchase-return', [ReportController::class, 'exportPurchaseReturn'])->name('purchase-return.export');
+
+
+
+    // Route::get('/export-sales', function () {
+    //     return Excel::download(new SalesExport, 'sales.xlsx');
+    // });
+    // Route::get('/export-sales-return', function () {
+    //     return Excel::download(new SaleReturn(), 'sales-return.xlsx');
+    // });
+    // Route::get('/export-purchase', function () {
+    //     return Excel::download(new PurchaseExport, 'purchase.xlsx');
+    // });
+    // Route::get('/export-purchase-return', function () {
+    //     return Excel::download(new PurchaseReturnExport, 'purchase-return.xlsx');
+    // });
     Route::group(['prefix' => 'print-barcode'], function () {
         Route::get('/', [BarcodeController::class, 'index'])->name('admin.print.index');
     });
