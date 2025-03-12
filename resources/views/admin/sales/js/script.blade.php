@@ -156,7 +156,6 @@
         $(".error-validation").html('');
         var formData = new FormData($("#saleForm")[0]);
         formData.append('_token', "{{ csrf_token() }}");
-        formData.append('_token', "{{ csrf_token() }}");
         $.ajax({
             type: 'POST',
             url: '{{ route('admin.sales.add') }}',

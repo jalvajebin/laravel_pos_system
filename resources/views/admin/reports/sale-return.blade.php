@@ -3,14 +3,12 @@
         <div class="col-12">
             <div class="page-title-box d-sm-flex align-items-center justify-content-between">
                 <h4>Sale Return </h4>
-
                 <div class="page-title-right">
                     <ol class="breadcrumb m-0">
                         <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">Home</a></li>
                         <li class="breadcrumb-item active">Sale Return </li>
                     </ol>
                 </div>
-
             </div>
         </div>
     </div>
@@ -21,7 +19,7 @@
                     <div class="top-hd-box mb-3">
                         <h5 class="card-title">Sale Return List</h5>
                         <div class="top-hd-box-right">
-                            <a href="#"  onclick="saleReturnAddForm(1)" class="btn btn-success add-cntry">EXCEL
+                            <a href="#"  onclick="saleReturnAddForm(1)" class="btn btn-success add-cntry">EXPORT
                             </a>
                         </div>
                     </div>

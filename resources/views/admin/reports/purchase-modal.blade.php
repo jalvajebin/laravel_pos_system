@@ -38,7 +38,7 @@
                 </div>
                 <div class="modal-footer p-4">
                     <button type="button" class="btn btn-secondary waves-effect" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary waves-effect waves-light" id="exportPurchaseBtn">Save</button>
+                    <button type="submit" class="btn btn-primary waves-effect waves-light" onclick="addPurchase(event)">Export</button>
                 </div>
             </form>
         </div>

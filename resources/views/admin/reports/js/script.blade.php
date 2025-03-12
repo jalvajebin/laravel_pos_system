@@ -5,44 +5,6 @@
         dataTable2();
         dataTable3();
 
-        $('#exportSalesBtn').click(function(e) {
-            e.preventDefault();
-
-            var paymentStatus = $('#paymentStatusFilter').val();
-            var format = $('#export').val();
-          
-            window.location.href = "{{ route('sales.export') }}?payment_status=" + paymentStatus + "&format=" + format;
-        });
-
-        $('#exportSalesReturnBtn').click(function(e) {
-            e.preventDefault();
-
-            var paymentStatus = $('#paymentFilter').val();
-            var format = $('#exportSaleReturn').val();
-
-            window.location.href = "{{ route('sale-return.export') }}?payment_status=" + paymentStatus + "&format=" + format;
-        });
-
-        $('#exportPurchaseBtn').click(function(e) {
-            e.preventDefault();
-
-            var paymentStatus = $('#purchaseFilter').val();
-            var format = $('#exportPurchase').val();
-
-            window.location.href = "{{ route('purchase.export') }}?payment_status=" + paymentStatus + "&format=" + format;
-        });
-
-        $('#exportPurchaseReturnBtn').click(function(e) {
-            e.preventDefault();
-
-            var paymentStatus = $('#purchaseReturnFilter').val();
-            var format = $('#exportPurchaseReturn').val();
-
-
-            window.location.href = "{{ route('purchase-return.export') }}?payment_status=" + paymentStatus + "&format=" + format ;
-        });
-
-
         $('#paymentStatusFilter').change(function() {
             $('#saleTable').DataTable().ajax.reload();
         });
@@ -75,6 +37,26 @@
 
     }
 
+    function addSale(e) {
+        e.preventDefault();
+
+        var paymentStatus = $('#paymentStatusFilter').val();
+        var format = $('#export').val();
+
+        $("#loader").show();
+
+
+        window.location.href = "{{ route('sales.export') }}?payment_status=" + paymentStatus +
+            "&format=" + format;
+
+        setTimeout(function() {
+            $("#saleModal").modal('hide');
+            $("#loader").hide();
+        }, 1000);
+
+    }
+
+
     function saleReturnAddForm(value) {
         $(".error-validation").html('');
         if (value == 1) {
@@ -90,6 +72,25 @@
 
     }
 
+    function addSaleReturn(e) {
+        e.preventDefault();
+
+        var paymentStatus = $('#paymentFilter').val();
+        var format = $('#exportSaleReturn').val();
+
+        $("#loader").show();
+
+        window.location.href = "{{ route('sale-return.export') }}?payment_status=" + paymentStatus +
+            "&format=" + format;
+
+        setTimeout(function() {
+            $("#saleReturnModal").modal('hide');
+            $("#loader").hide();
+        }, 1000);
+
+    }
+
+
     function purchaseForm(value) {
         $(".error-validation").html('');
         if (value == 1) {
@@ -104,6 +105,25 @@
         }
     }
 
+    function addPurchase(e) {
+        e.preventDefault();
+
+        var paymentStatus = $('#purchaseFilter').val();
+        var format = $('#exportPurchase').val();
+
+        $("#loader").show();
+
+        window.location.href = "{{ route('purchase.export') }}?payment_status=" + paymentStatus +
+            "&format=" + format;
+
+        setTimeout(function() {
+            $("#purchaseModal").modal('hide');
+            $("#loader").hide();
+        }, 1000);
+
+    }
+
+
     function purchaseReturnForm(value) {
         $(".error-validation").html('');
         if (value == 1) {
@@ -117,5 +137,22 @@
             $("#purchaseReturnModal").modal('hide');
         }
     }
-    
+
+    function addPurchaseReturn(e) {
+        e.preventDefault();
+
+        var paymentStatus = $('#purchaseReturnFilter').val();
+        var format = $('#exportPurchaseReturn').val();
+
+        $("#loader").show();
+
+        window.location.href = "{{ route('purchase-return.export') }}?payment_status=" +
+            paymentStatus + "&format=" + format;
+
+        setTimeout(function() {
+            $("#purchaseReturnModal").modal('hide');
+            $("#loader").hide();
+        }, 1000);
+
+    }
 </script>
