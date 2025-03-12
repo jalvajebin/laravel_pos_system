@@ -24,13 +24,11 @@
                     <div class="top-hd-box mb-3">
                         <h5 class="card-title">Sale List</h5>
                         <div class="top-hd-box-right">
-                            <a href="{{ url('/export-sales') }}" id ="exportSalesBtn" class="btn btn-success add-cntry">EXCEL
+
+                            <a href="#" onclick="saleAddForm(1)" class="btn btn-success add-cntry">
+                                Export
                             </a>
-                            <select id="paymentStatusFilter" class="form-control w-25 me-2">
-                                <option value="">All</option>
-                                <option value="PAID">Paid</option>
-                                <option value="UNPAID">Unpaid</option>
-                            </select>
+
                         </div>
                     </div>
                     <div class="row">
@@ -43,7 +41,6 @@
                                         <th scope="col" width="50px;">Payment Status</th>
                                         <th scope="col" width="20px;">Payment Type</th>
                                         <th scope="col" width="10px;">Created At</th>
-                                        <th scope="col" width="10px;">Action</th>
                                     </tr>
                                 </thead>
                             </table>
@@ -54,4 +51,3 @@
         </div>
     </div>
 </div>
-

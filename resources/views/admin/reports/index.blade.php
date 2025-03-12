@@ -38,64 +38,12 @@
             @include('admin.reports.purchase-return')
         </div>
     </div>
+    @include('admin.reports.salesModal')
+    @include('admin.reports.sale-return-modal')
+    @include('admin.reports.purchase-modal')
+    @include('admin.reports.purchase-return-modal')
 @endsection
 @section('js')
     @include('admin.reports.js.datatable')
-    <script>
-        $(document).ready(function() {
-            dataTable();
-            dataTable1();
-            dataTable2();
-            dataTable3();
-
-            $('#exportSalesBtn').click(function(e) {
-                e.preventDefault();
-
-                var paymentStatus = $('#paymentStatusFilter').val();
-
-                window.location.href = "{{ route('sales.export') }}?payment_status=" + paymentStatus;
-            });
-
-            $('#exportSalesReturnBtn').click(function(e) {
-                e.preventDefault();
-
-                var paymentStatus = $('#paymentFilter').val();
-
-                window.location.href = "{{ route('sale-return.export') }}?payment_status=" + paymentStatus;
-            });
-
-            $('#exportPurchaseBtn').click(function(e) {
-                e.preventDefault();
-
-                var paymentStatus = $('#paymentStatusPurchaseFilter').val();
-
-                window.location.href = "{{ route('purchase.export') }}?payment_status=" + paymentStatus;
-            });
-
-            $('#exportPurchaseReturnBtn').click(function(e) {
-                e.preventDefault();
-
-                var paymentStatus = $('#purchaseReturnFilter').val();
-
-                window.location.href = "{{ route('purchase-return.export') }}?payment_status=" + paymentStatus;
-            });
-
-
-            $('#paymentStatusFilter').change(function() {
-                $('#saleTable').DataTable().ajax.reload();
-            });
-
-            $('#paymentFilter').change(function() {
-                $('#saleReturnTable').DataTable().ajax.reload();
-            });
-
-            $('#paymentStatusPurchaseFilter').change(function() {
-                $('#purchaseTable').DataTable().ajax.reload();
-            });
-
-            $('#purchaseReturnFilter').change(function() {
-                $('#purchaseReturnTable').DataTable().ajax.reload();
-            });
-        });
-    </script>
+    @include('admin.reports.js.script')
 @endsection

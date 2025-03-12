@@ -21,13 +21,10 @@
                     <div class="top-hd-box mb-3">
                         <h5 class="card-title">Purchase Return List</h5>
                         <div class="top-hd-box-right">
-                            <a href="{{ url('/export-purchase-return') }}" id="exportPurchaseReturnBtn" class="btn btn-success add-cntry">EXCEL
-                            </a>
-                            <select class="form-control" id="purchaseReturnFilter" class="form-control w-25 me-2">
-                                <option value="">All</option>
-                                <option value="PAID">Paid</option>
-                                <option value="UNPAID">Unpaid</option>
-                            </select>
+                            <a href="#" onclick="purchaseReturnForm(1)" class="btn btn-success add-cntry">
+                                Export
+                               </a>
+                            
                         </div>
                     </div>
                     <div class="row">

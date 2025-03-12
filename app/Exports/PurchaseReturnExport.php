@@ -16,19 +16,32 @@ class PurchaseReturnExport implements FromCollection, WithHeadings
         $this->paymentStatus = $paymentStatus;
     }
 
-    
+
     public function collection()
     {
-        $query = PurchaseReturn::query();
+        $query = PurchaseReturn::with('supplier');
 
         if (!empty($this->paymentStatus)) {
             $query->where('payment_status', $this->paymentStatus);
         }
-        return $query->select(['id', 'supplier_id', 'payment_status', 'payment_type', 'shipping', 'refund', 'reason', 'date'])->get();
+        return $query->select(['id', 'supplier_id', 'payment_status', 'payment_type', 'shipping', 'refund', 'reason', 'date'])->get()
+            ->map(function ($purchaseReturn) {
+                $totalAmount = $purchaseReturn->refund + $purchaseReturn->shipping;
+                return [
+                    'id' => $purchaseReturn->id,
+                    'supplier_name' => optional($purchaseReturn->supplier)->supplier_name ?? 'N/A',
+                    'payment_status' => $purchaseReturn->payment_status,
+                    'payment_type' => $purchaseReturn->payment_type,
+                    'shipping' => $purchaseReturn->shipping,
+                    'reason' => $purchaseReturn->reason,
+                    'refund' => $totalAmount,
+                    'date' => $purchaseReturn->date,
+                ];
+            });;
     }
 
     public function headings(): array
     {
-        return ['ID', 'Supplier Name', 'Payment Status', 'Payment Type', 'Shipping', 'Refund', 'Reason', 'Date'];
+        return ['ID', 'Supplier Name', 'Payment Status', 'Payment Type', 'Shipping',  'Reason', 'Total Amount' ,'Date'];
     }
 }

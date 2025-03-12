@@ -12,52 +12,311 @@ use App\Models\Purchase;
 use App\Models\PurchaseReturn;
 use App\Models\Sale;
 use App\Models\SaleReturn;
+use Barryvdh\DomPDF\Facade\Pdf as Pdf;
 use Carbon\Carbon;
 use Maatwebsite\Excel\Facades\Excel;
+
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Response;
+
 
 class ReportController extends Controller
 {
 
     public function exportSales(Request $request)
     {
-        $paymentStatus = $request->payment_status; 
+        $format = $request->get('format', 'excel');
+        $paymentStatus = $request->payment_status;
 
-        return Excel::download(new SalesExport($paymentStatus), 'sales.xlsx');
+        $sales = Sale::with('customer')->orderBy('id', 'desc');
+
+        if (!empty($paymentStatus)) {
+            $sales->where('payment_status', $paymentStatus);
+        }
+
+        $salesData = $sales->get();
+
+
+        switch ($format) {
+            case 'Excel':
+                return Excel::download(new SalesExport($paymentStatus), 'sales.xlsx');
+
+            case 'PDF':
+                $pdf = Pdf::loadView('admin.reports.sale-report', ['salesData' => $salesData]);
+                return $pdf->download('sales_data.pdf');
+
+            case 'CSV':
+                return $this->exportCsv($salesData);
+            default:
+                return response()->json(['error' => 'Unsupported format'], 400);
+        }
+    }
+
+    public function exportCsv($salesData)
+    {
+        $filename = "sales_data.csv";
+
+        ob_start();
+        $handle = fopen('php://output', 'w');
+
+        fputcsv($handle, ['ID', 'Date', 'Customer Name', 'Total Amount', 'Payment Status', 'Payment Type']);
+
+        foreach ($salesData as $sale) {
+            $saleAmount = $sale->subtotal + $sale->shipping;
+
+            fputcsv($handle, [
+                $sale->id,
+                $sale->date,
+                optional($sale->customer)->customer_name ?? 'N/A',
+                $saleAmount,
+                $sale->payment_status,
+                $sale->payment_type
+            ]);
+        }
+
+        fclose($handle);
+
+        $csvData = ob_get_clean();
+
+        return Response::make($csvData, 200, [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+        ]);
     }
 
     public function exportSalesReturn(Request $request)
     {
-        $paymentStatus = $request->payment_status; 
-        
-        return Excel::download(new SaleReturnExport($paymentStatus), 'sale-return.xlsx');
+        $format = $request->get('format', 'excel');
+        $paymentStatus = $request->payment_status;
+
+        $salesReturn = SaleReturn::with('customer')->orderBy('id', 'desc');
+
+
+        if (!empty($paymentStatus)) {
+            $salesReturn->where('payment_status', $paymentStatus);
+        }
+
+        $salesReturnData = $salesReturn->get();
+
+        switch ($format) {
+            case 'Excel':
+                return Excel::download(new SaleReturnExport($paymentStatus), 'sale-return.xlsx');
+
+            case 'PDF':
+                $pdf = Pdf::loadView('admin.reports.sale-return-report', ['salesReturnData' => $salesReturnData]);
+                // dd($salesReturnData);
+                return $pdf->download('sale-return_data.pdf');
+
+            case 'CSV':
+                return $this->exportSaleReturnCsv($salesReturnData);
+            default:
+                return response()->json(['error' => 'Unsupported format'], 400);
+        }
+    }
+
+    public function exportSaleReturnCsv($salesReturnData)
+    {
+        $filename = "sales-return_data.csv";
+
+        ob_start();
+        $handle = fopen('php://output', 'w');
+
+        fputcsv($handle, ['ID', 'Date', 'Customer Name', 'Total Amount', 'Payment Status', 'Payment Type']);
+
+        foreach ($salesReturnData as $saleReturn) {
+            $saleReturnAmount = $saleReturn->refund + $saleReturn->shipping;
+
+            fputcsv($handle, [
+                $saleReturn->id,
+                $saleReturn->date,
+                optional($saleReturn->customer)->customer_name ?? 'N/A',
+                $saleReturnAmount,
+                $saleReturn->payment_status,
+                $saleReturn->payment_type
+            ]);
+        }
+
+        fclose($handle);
+
+        $csvData = ob_get_clean();
+
+        return Response::make($csvData, 200, [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+        ]);
     }
 
     public function exportPurchase(Request $request)
     {
-        $paymentStatus = $request->payment_status; 
-        
-        return Excel::download(new PurchaseExport($paymentStatus), 'purchase.xlsx');
+        $format = $request->get('format', 'excel');
+        $paymentStatus = $request->payment_status;
+
+        $purchases = Purchase::with('supplier')->orderBy('id', 'desc');
+
+        if (!empty($paymentStatus)) {
+            $purchases->where('payment_status', $paymentStatus);
+        }
+        $purchaseData = $purchases->get();
+
+
+        switch ($format) {
+            case 'Excel':
+                return Excel::download(new PurchaseExport($paymentStatus), 'purchase.xlsx');
+
+            case 'PDF':
+                $pdf = Pdf::loadView('admin.reports.purchase-report', ['purchaseData' => $purchaseData]);
+                return $pdf->download('purchase_data.pdf');
+
+            case 'CSV':
+                return $this->exportPurchaseCsv($purchaseData);
+            default:
+                return response()->json(['error' => 'Unsupported format'], 400);
+        };
     }
+
+    public function exportPurchaseCsv($purchaseData)
+    {
+        $filename = "purchase_data.csv";
+
+        ob_start();
+        $handle = fopen('php://output', 'w');
+
+        fputcsv($handle, ['ID', 'Date', 'Customer Name', 'Total Amount', 'Payment Status', 'Payment Type']);
+
+        foreach ($purchaseData as $purchase) {
+            $purchaseAmount = $purchase->subtotal + $purchase->shipping;
+
+            fputcsv($handle, [
+                $purchase->id,
+                $purchase->date,
+                optional($purchase->supplier)->supplier_name ?? 'N/A',
+                $purchaseAmount,
+                $purchase->payment_status,
+                $purchase->payment_type
+            ]);
+        }
+
+        fclose($handle);
+
+        $csvData = ob_get_clean();
+
+        return Response::make($csvData, 200, [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+        ]);
+    }
+
 
     public function exportPurchaseReturn(Request $request)
     {
-        $paymentStatus = $request->payment_status; 
-        
-        return Excel::download(new PurchaseReturnExport($paymentStatus), 'purchase-return.xlsx');
+        $format = $request->get('format', 'excel');
+        $paymentStatus = $request->payment_status;
+
+        $purchaseReturn = PurchaseReturn::with('supplier')->orderBy('id', 'desc');
+
+        if (!empty($paymentStatus)) {
+            $purchaseReturn->where('payment_status', $paymentStatus);
+        }
+
+        $purchaseReturnData = $purchaseReturn->get();
+
+
+        switch ($format) {
+            case 'Excel':
+                return Excel::download(new PurchaseReturnExport($paymentStatus), 'purchase-return.xlsx');
+
+            case 'PDF':
+                $pdf = Pdf::loadView('admin.reports.purchase-return-report', ['purchaseReturnData' => $purchaseReturnData]);
+                return $pdf->download('purchase_data.pdf');
+
+            case 'CSV':
+                return $this->exportPurchaseReturnCsv($purchaseReturnData);
+            default:
+                return response()->json(['error' => 'Unsupported format'], 400);
+        };
     }
+
+    public function exportPurchaseReturnCsv($purchaseReturnData)
+    {
+        $filename = "purchase-return_data.csv";
+
+        ob_start();
+        $handle = fopen('php://output', 'w');
+
+        fputcsv($handle, ['ID', 'Date', 'Supplier Name', 'Total Amount', 'Payment Status', 'Payment Type']);
+
+        foreach ($purchaseReturnData as $purchaseReturn) {
+            $purchaseReturnAmount = $purchaseReturn->refund + $purchaseReturn->shipping;
+
+            fputcsv($handle, [
+                $purchaseReturn->id,
+                $purchaseReturn->date,
+                optional($purchaseReturn->supplier)->supplier_name ?? 'N/A',
+                $purchaseReturnAmount,
+                $purchaseReturn->payment_status,
+                $purchaseReturn->payment_type
+            ]);
+        }
+
+        fclose($handle);
+
+        $csvData = ob_get_clean();
+
+        return Response::make($csvData, 200, [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+        ]);
+    }
+
 
 
     public function index()
     {
 
-        $sales = Sale::count();
-        $saleReturn = SaleReturn::count();
-        $purchase = Purchase::count();
-        $purchaseReturn = PurchaseReturn::count();
+        $totalSales = 0;
+        $totalSaleReturns = 0;
+        $totalPurchases = 0;
+        $totalPurchaseReturns = 0;
 
 
-        return view('admin.reports.index', compact('sales', 'saleReturn', 'purchase', 'purchaseReturn'));
+        $sales = Sale::where('payment_status', "PAID")->get();
+        foreach ($sales as $sale) {
+            $subtotal =  $sale->subtotal;
+            $shipping =  $sale->shipping;
+            $grandTotal = $subtotal + $shipping;
+
+            $totalSales += $grandTotal;
+        }
+
+        $saleReturns = SaleReturn::where('payment_status', "PAID")->get();
+        foreach ($saleReturns as $saleReturn) {
+            $refund =  $saleReturn->refund;
+            $shipping =  $saleReturn->shipping;
+            $grandTotal = $refund + $shipping;
+
+            $totalSaleReturns += $grandTotal;
+        }
+
+        $purchases = Purchase::where('payment_status', "PAID")->get();
+        foreach ($purchases as $purchase) {
+            $subtotal =  $purchase->subtotal;
+            $shipping =  $purchase->shipping;
+            $grandTotal = $subtotal + $shipping;
+
+            $totalPurchases += $grandTotal;
+        }
+
+        $purchaseReturns = PurchaseReturn::where('payment_status', "PAID")->get();
+        foreach ($purchaseReturns as $purchaseReturn) {
+            $refund =  $purchaseReturn->refund;
+            $shipping =  $purchaseReturn->shipping;
+            $grandTotal = $refund + $shipping;
+
+            $totalPurchaseReturns += $grandTotal;
+        }
+
+
+        return view('admin.reports.index', compact('totalSales', 'totalSaleReturns', 'totalPurchases', 'totalPurchaseReturns'));
     }
 
     public function getSalesData(Request $request)

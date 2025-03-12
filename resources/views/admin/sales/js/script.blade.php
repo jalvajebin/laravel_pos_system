@@ -210,11 +210,6 @@
         $("#productRender tr").each(function() {
             let price = parseFloat($(this).find("input[name='product_price[]']").val()) || 0;
             let quantity = parseInt($(this).find("input[name='quantity[]']").val()) || 0;
-
-            console.log("price", price);
-            console.log("quantity", quantity);
-
-
             totalAmount += price * quantity;
         });
 

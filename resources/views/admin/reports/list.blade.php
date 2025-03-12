@@ -5,7 +5,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium" style="color: white !important">Total Sales</p>
-                        <h4 class="mb-0" style="color: white !important">{{ $sales }}</h4>
+                        <h4 class="mb-0" style="color: white !important">{{ $totalSales }}</h4>
                     </div>
 
                     {{-- <div class="flex-shrink-0 align-self-center">
@@ -25,7 +25,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium" style="color: white !important">Total Sale Returns</p>
-                        <h4 class="mb-0" style="color: white !important">{{ $saleReturn }}</h4>
+                        <h4 class="mb-0" style="color: white !important">{{ $totalSaleReturns }}</h4>
                     </div>
 
                     {{-- <div class="flex-shrink-0 align-self-center">
@@ -45,7 +45,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium" style="color: white !important">Total Purchase</p>
-                        <h4 class="mb-0" style="color: white !important">{{ $purchase }}</h4>
+                        <h4 class="mb-0" style="color: white !important">{{ $totalPurchases }}</h4>
                     </div>
 
                     {{-- <div class="flex-shrink-0 align-self-center">
@@ -65,7 +65,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium" style="color: white !important">Total Purchase Return</p>
-                        <h4 class="mb-0" style="color: white !important">{{ $purchaseReturn }}</h4>
+                        <h4 class="mb-0" style="color: white !important">{{ $totalPurchaseReturns }}</h4>
                     </div>
 
                     {{-- <div class="flex-shrink-0 align-self-center">

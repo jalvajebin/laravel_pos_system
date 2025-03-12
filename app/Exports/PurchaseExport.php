@@ -22,16 +22,28 @@ class PurchaseExport implements FromCollection, WithHeadings
     
     public function collection()
     {
-        $query = Purchase::query();
+        $query = Purchase::with('supplier');
 
         if (!empty($this->paymentStatus)) {
             $query->where('payment_status', $this->paymentStatus);
         }
-        return $query->select(['id', 'supplier_id', 'payment_status', 'payment_type', 'shipping', 'date'])->get();
+        return $query->select(['id', 'supplier_id', 'payment_status', 'payment_type', 'shipping', 'subtotal', 'date'])->get()
+        ->map(function ($purchase) {
+            $totalAmount = $purchase->subtotal + $purchase->shipping;
+            return [
+                'id' => $purchase->id,
+                'supplier_name' => optional($purchase->supplier)->supplier_name ?? 'N/A',
+                'payment_status' => $purchase->payment_status,
+                'payment_type' => $purchase->payment_type,
+                'shipping' => $purchase->shipping,
+                'subtotal' => $totalAmount,
+                'date' => $purchase->date,
+            ];
+        });
     }
 
     public function headings(): array
     {
-        return ['ID', 'Supplier Name', 'Payment Status', 'Payment Type', 'Shipping', 'Date'];
+        return ['ID', 'Supplier Name', 'Payment Status', 'Payment Type', 'Shipping', 'Purchase Amount', 'Date'];
     }
 }

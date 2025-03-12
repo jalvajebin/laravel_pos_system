@@ -16,9 +16,11 @@
                             <div class="mb-4">
                                 <label for="date">Date<span style="color:#ff0000">*</span></label>
                                 <div class="input-group">
-                                    <input id="date" name="date" autocomplete="off" type="text" class="form-control date" placeholder="DD-MM-YYYY">
+                                    <input id="date" name="date" autocomplete="off" type="text"
+                                        class="form-control date" placeholder="DD-MM-YYYY">
                                     <div class="input-group-append">
-                                        <span class="input-group-text" style="font-size: 20px;"><i class='bx bxs-calendar'></i></span>
+                                        <span class="input-group-text" style="font-size: 20px;"><i
+                                                class='bx bxs-calendar'></i></span>
                                     </div>
                                 </div>
                                 <span class="date-validation error-validation" style="color:red;"></span>
@@ -29,19 +31,18 @@
                                 <label for="customer">Supplier<span style="color:#ff0000">*</span></label>
                                 <select class="form-select select2 supplier" name="supplier" id="supplier">
                                     <option value="" selected disabled>Select Supplier</option>
-                                    @if($suppliers)
-                                    @foreach($suppliers as $key=> $supplier)
-                                    <option value="{{$supplier->id}}">{{$supplier->supplier_name}}</option>
-                                    @endforeach
+                                    @if ($suppliers)
+                                        @foreach ($suppliers as $key => $supplier)
+                                            <option value="{{ $supplier->id }}">{{ $supplier->supplier_name }}</option>
+                                        @endforeach
                                     @endif
                                 </select>
                                 <span class="supplier-validation-error-validation" style="color:red;"></span>
                             </div>
-                        </div>  
+                        </div>
                         <div class="col-md-12">
                             <div class="mb-3">
-                                <label for="name">Product Name<span
-                                        style="color:#ff0000">*</span></label>
+                                <label for="name">Product Name<span style="color:#ff0000">*</span></label>
                                 <input id="name" name="name" type="text" class="form-control"
                                     placeholder="Enter product name">
                                 <ul class="product-list">
@@ -74,40 +75,45 @@
                         <div class="col-sm-6">
                             <div class="mb-4">
                                 <label for="payment_status">Payment Status<span style="color:#ff0000">*</span></label>
-                                <select class="form-select select2 payment_status" name="payment_status" id="payment_status">
+                                <select class="form-select select2 payment_status" name="payment_status"
+                                    id="payment_status">
                                     <option value="" selected disabled>Select Payment Status</option>
                                     <option value="PAID">paid</option>
                                     <option value="UNPAID">unpaid</option>
                                 </select>
                                 <span class="status-validation error-validation" style="color:red;"></span>
                             </div>
-                        </div> 
+                        </div>
                         <div class="col-sm-6">
                             <div class="mb-4">
                                 <label for="payment_type">Payment Type<span style="color:#ff0000">*</span></label>
-                                <input class="form-control payment_type" id="payment_type" name="payment_type" type="text">
+                                <input class="form-control payment_type" id="payment_type" name="payment_type"
+                                    type="text">
                                 <span class="type-validation error-validation" style="color:red;"></span>
                             </div>
-                        </div> 
+                        </div>
                         <div class="col-sm-6">
                             <div class="mb-4">
                                 <label for="refund">Refund<span style="color:#ff0000">*</span></label>
                                 <input class="form-control refund" id="refund" name="refund" type="text">
                                 <span class="refund-validation error-validation" style="color:red;"></span>
                             </div>
-                        </div>     
+                        </div>
+
                         <div class="col-sm-6">
                             <div class="mb-4">
-                                <label for="grand_total">Grant Total<span style="color:#ff0000">*</span></label>
-                                <input class="form-control grandTotal" id="grandTotal" name="grandTotal" type="text">
-                                <span class="grant-validation error-validation" style="color:red;"></span>
+                                <label for="shipping">Shipping<span style="color:#ff0000">*</span></label>
+                                <input class="form-control shipping" id="shipping" name="shipping" type="number"
+                                    value="30" onchange="calculateTotal()">
+                                <span class="shipping-validation error-validation" style="color:red;"></span>
                             </div>
                         </div>
                         <div class="col-sm-6">
                             <div class="mb-4">
-                                <label for="shipping">Shipping<span style="color:#ff0000">*</span></label>
-                                <input class="form-control shipping" id="shipping" name="shipping" type="number" value="30" onchange="calculateTotal()">
-                                <span class="shipping-validation error-validation" style="color:red;"></span>
+                                <label for="grand_total">Grant Total<span style="color:#ff0000">*</span></label>
+                                <input class="form-control grandTotal" id="grandTotal" name="grandTotal"
+                                    type="text">
+                                <span class="grant-validation error-validation" style="color:red;"></span>
                             </div>
                         </div>
                         <div class="col-sm-6">
@@ -116,12 +122,14 @@
                                 <textarea class="form-control reason" id="reason" name="reason"></textarea>
                                 <span class="reason-validation error-validation" style="color:red;"></span>
                             </div>
-                        </div>                
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer p-4">
-                    <button type="button" class="btn btn-secondary waves-effect" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary waves-effect waves-light" id="espense-btn" onclick="addPurchaseReturn(event)">Save</button>
+                    <button type="button" class="btn btn-secondary waves-effect"
+                        data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary waves-effect waves-light" id="espense-btn"
+                        onclick="addPurchaseReturn(event)">Save</button>
                 </div>
             </form>
         </div>
