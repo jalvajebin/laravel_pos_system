@@ -29,6 +29,7 @@
                                 <thead>
                                     <tr>
                                         <th scope="col" width="10px" style="text-align: left; ">No</th>
+                                        <th scope="col" width="40px;">Reference Number</th>
                                         <th scope="col" width="40px;">Customer</th>
                                         <th scope="col" width="50px;">Payment Status</th>
                                         <th scope="col" width="20px;">Payment Type</th>

@@ -9,10 +9,17 @@ use App\Models\SaleReturn;
 use App\Models\SaleReturnProduct;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Illuminate\Support\Str;
 use Yajra\DataTables\Facades\DataTables;
 
 class SaleReturnController extends Controller
 {
+
+    public function generateReferenceNumber()
+    {
+        return 'SA-' . strtoupper(Str::random(8));
+    }
+
     public function index()
     {
 
@@ -55,6 +62,7 @@ class SaleReturnController extends Controller
             'id' => $request->id
         ], [
             'date' => Carbon::parse($request->date)->format("Y-m-d H:i:s"),
+            'reference_number' => $this->generateReferenceNumber(),
             'customer_id' => $request->customer,
             'payment_status' => $request->payment_status,
             'payment_type' => $request->payment_type,

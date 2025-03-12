@@ -8,11 +8,18 @@ use App\Models\Product;
 use App\Models\Sale;
 use App\Models\SaleProduct;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
 
 class SaleController extends Controller
 {
+
+    public function generateReferenceNumber()
+    {
+        return 'SA-' . strtoupper(Str::random(8));
+    }
+
     public function index()
     {
 
@@ -28,6 +35,8 @@ class SaleController extends Controller
         return DataTables::of($sales)->addIndexColumn()
             ->editColumn('created_at', function ($data) {
                 return Carbon::parse($data->created_at)->format("Y-m-d H:i:s");
+            })->addColumn('reference_number', function ($data) {
+                return optional($data)->reference_number;
             })->addColumn('customer_name', function ($data) {
                 return optional($data->customer)->customer_name;
             })->make(true);
@@ -35,7 +44,6 @@ class SaleController extends Controller
 
     public function addSale(Request $request)
     {
-        // dd($request->all());
         $request->validate([
             'date' => 'required',
             'name' => isset($request->id) ? '' : 'required',
@@ -99,6 +107,7 @@ class SaleController extends Controller
             'id' => $request->id
         ], [
             'date' => Carbon::parse($request->date)->format("Y-m-d H:i:s"),
+            'reference_number' => $this->generateReferenceNumber(),
             'customer_id' => $request->customer,
             'payment_status' => $request->payment_status,
             'payment_type' => $request->payment_type,
@@ -161,7 +170,7 @@ class SaleController extends Controller
     {
         $sales = Sale::with('saleProducts')->findOrfail($id);
         return $sales;
-    }  
+    }
 
     public function deleteSale($id)
     {

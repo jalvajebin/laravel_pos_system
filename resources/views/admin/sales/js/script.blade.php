@@ -10,12 +10,9 @@
             dropdownParent: $("#saleModal")
         });
 
-
         $('#date').datetimepicker({
             format: 'DD-MM-YYYY',
         });
-
-
 
     });
 
@@ -34,7 +31,6 @@
         } else {
             $("#saleModal").modal('hide');
         }
-
     }
 
     $("#saleForm #name").on('change input', debounce(function() {
@@ -195,7 +191,6 @@
                 $(".shipping-validation ").html(data.responseJSON.errors.shipping);
                 $(".grant-validation ").html(data.responseJSON.errors.grandTotal)
 
-
             }
         });
 
@@ -290,7 +285,7 @@
 
     }
 
-   
+
 
 
     function checkStock(input) {
@@ -314,7 +309,7 @@
         updateTotal();
     }
 
-    
+
 
     function checkStockAdd(input) {
         // let maxStock = parseInt(input.max);

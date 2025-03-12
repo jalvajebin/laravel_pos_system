@@ -50,14 +50,15 @@
 
 <body>
 
-    <h1>Sales Report</h1>
+    <h1>Sales Return Report</h1>
 
     <table>
         <thead>
             <tr>
                 <th>ID</th>
+                <th>Reference Number</th>
                 <th>Customer Name</th>
-                <th>Sale Amount</th>
+                <th>Total Amount</th>
                 <th>Payment Status</th>
                 <th>Payment Type</th>
                 <th>Sale Date</th>
@@ -71,8 +72,9 @@
                 @endphp
                 <tr>
                     <td>{{ $saleReturn->id }}</td>
+                    <td>{{ $saleReturn->reference_number }}</td>
                     <td>{{($saleReturn->customer)->customer_name }}</td>
-                    <td>${{ $saleReturnAmount }} </td>
+                    <td>{{ $saleReturnAmount }} </td>
                     <td>{{ ucfirst($saleReturn->payment_status) }}</td>
                     <td>{{ ucfirst($saleReturn->payment_type) }}</td>
                     <td>{{ ucfirst($saleReturn->date) }}</td>

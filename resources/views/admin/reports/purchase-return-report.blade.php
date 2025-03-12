@@ -50,14 +50,15 @@
 
 <body>
 
-    <h1>Sales Report</h1>
+    <h1>Purchase Return Report</h1>
 
     <table>
         <thead>
             <tr>
                 <th>ID</th>
+                <th>Reference Number</th>
                 <th>Supplier Name</th>
-                <th>Sale Amount</th>
+                <th>Total Amount</th>
                 <th>Payment Status</th>
                 <th>Payment Type</th>
                 <th>Sale Date</th>
@@ -71,8 +72,9 @@
                 @endphp
                 <tr>
                     <td>{{ $purchaseReturn->id }}</td>
+                    <td>{{ $purchaseReturn->reference_number }}</td>
                     <td>{{optional($purchaseReturn->supplier)->supplier_name }}</td>
-                    <td>${{ $purchaseReturnAmount }} </td>
+                    <td>{{ $purchaseReturnAmount }} </td>
                     <td>{{ ucfirst($purchaseReturn->payment_status) }}</td>
                     <td>{{ ucfirst($purchaseReturn->payment_type) }}</td>
                     <td>{{ ucfirst($purchaseReturn->date) }}</td>

@@ -65,6 +65,7 @@ Purchase | POS
                                         <thead style="background-color:#d3dae4;">
                                             <tr>
                                                 <th scope="col" width="10px;">No</th>
+                                                <th scope="col" width="40px;">Reference Number</th>
                                                 <th scope="col" width="40px;">Supplier</th>
                                                 <th scope="col" width="50px;">Payment Status</th>
                                                 <th scope="col" width="20px;">Payment Type</th>

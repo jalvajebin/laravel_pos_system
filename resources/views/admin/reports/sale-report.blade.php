@@ -56,6 +56,7 @@
         <thead>
             <tr>
                 <th>ID</th>
+                <th>Reference Number</th>
                 <th>Customer Name</th>
                 <th>Sale Amount</th>
                 <th>Payment Status</th>
@@ -71,8 +72,9 @@
                 @endphp
                 <tr>
                     <td>{{ $sale->id }}</td>
+                    <td>{{ $sale->reference_number }}</td>
                     <td>{{($sale->customer)->customer_name }}</td>
-                    <td>${{ $saleAmount }} </td>
+                    <td>{{ $saleAmount }} </td>
                     <td>{{ ucfirst($sale->payment_status) }}</td>
                     <td>{{ ucfirst($sale->payment_type) }}</td>
                     <td>{{ ucfirst($sale->date) }}</td>

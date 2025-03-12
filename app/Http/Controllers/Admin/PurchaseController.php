@@ -10,10 +10,17 @@ use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use Carbon\Carbon;
+use Illuminate\Support\Str;
+
 
 
 class PurchaseController extends Controller
 {
+
+    public function generateReferenceNumber()
+    {
+        return 'SA-' . strtoupper(Str::random(8));
+    }
     public function index()
     {
 
@@ -59,6 +66,7 @@ class PurchaseController extends Controller
             'id' => $request->id
         ], [
             'date' => Carbon::parse($request->date)->format("Y-m-d H:i:s"),
+            'reference_number' => $this->generateReferenceNumber(),
             'supplier_id' => $request->supplier,
             'payment_status' => $request->payment_status,
             'payment_type' => $request->payment_type,

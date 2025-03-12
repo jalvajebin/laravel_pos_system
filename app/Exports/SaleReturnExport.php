@@ -28,24 +28,26 @@ class SaleReturnExport implements FromCollection, WithHeadings
         if (!empty($this->paymentStatus)) {
             $query->where('payment_status', $this->paymentStatus);
         }
-        return $query->select(['id', 'customer_id', 'payment_status', 'payment_type', 'shipping', 'refund', 'reason', 'date'])->get()
-        ->map(function ($sale) {
-            $totalAmount = $sale->refund + $sale->shipping;
+        return $query->select(['id', 'reference_number', 'customer_id', 'payment_status', 'payment_type', 'shipping', 'refund', 'reason', 'date'])->get()
+        ->map(function ($saleReturn) {
+            $totalAmount = $saleReturn->refund + $saleReturn->shipping;
             return [
-                'id' => $sale->id,
-                'customer_name' => optional($sale->customer)->customer_name ?? 'N/A',
-                'payment_status' => $sale->payment_status,
-                'payment_type' => $sale->payment_type,
-                'shipping' => $sale->shipping,
-                'subtotal' => $totalAmount,
-                'date' => $sale->date,
+                'id' => $saleReturn->id,
+                'reference_number' => $saleReturn->reference_number,
+                'customer_name' => optional($saleReturn->customer)->customer_name ?? 'N/A',
+                'payment_status' => $saleReturn->payment_status,
+                'payment_type' => $saleReturn->payment_type,
+                'shipping' => $saleReturn->shipping,
+                'refund' => $totalAmount,
+                'reason' => $saleReturn->reason,
+                'date' => $saleReturn->date,
             ];
         });
     }
 
     public function headings(): array
     {
-        return ['ID', 'Customer Name', 'Payment Status', 'Payment Type', 'Shipping', 'Total Amount', 'Reason', 'Date'];
+        return ['ID', 'Reference Number' , 'Customer Name', 'Payment Status', 'Payment Type', 'Shipping', 'Total Amount', 'Reason', 'Date'];
     }
 
 }

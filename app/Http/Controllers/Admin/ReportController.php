@@ -59,7 +59,7 @@ class ReportController extends Controller
         ob_start();
         $handle = fopen('php://output', 'w');
 
-        fputcsv($handle, ['ID', 'Date', 'Customer Name', 'Total Amount', 'Payment Status', 'Payment Type']);
+        fputcsv($handle, ['ID', 'Date', 'reference_number', 'Customer Name', 'Total Amount', 'Payment Status', 'Payment Type']);
 
         foreach ($salesData as $sale) {
             $saleAmount = $sale->subtotal + $sale->shipping;
@@ -67,6 +67,7 @@ class ReportController extends Controller
             fputcsv($handle, [
                 $sale->id,
                 $sale->date,
+                $sale->reference_number,
                 optional($sale->customer)->customer_name ?? 'N/A',
                 $saleAmount,
                 $sale->payment_status,
@@ -121,7 +122,7 @@ class ReportController extends Controller
         ob_start();
         $handle = fopen('php://output', 'w');
 
-        fputcsv($handle, ['ID', 'Date', 'Customer Name', 'Total Amount', 'Payment Status', 'Payment Type']);
+        fputcsv($handle, ['ID', 'reference_number', 'Date', 'Customer Name', 'Total Amount', 'Payment Status', 'Payment Type']);
 
         foreach ($salesReturnData as $saleReturn) {
             $saleReturnAmount = $saleReturn->refund + $saleReturn->shipping;
@@ -129,6 +130,7 @@ class ReportController extends Controller
             fputcsv($handle, [
                 $saleReturn->id,
                 $saleReturn->date,
+                $saleReturn->reference_number,
                 optional($saleReturn->customer)->customer_name ?? 'N/A',
                 $saleReturnAmount,
                 $saleReturn->payment_status,
@@ -181,7 +183,7 @@ class ReportController extends Controller
         ob_start();
         $handle = fopen('php://output', 'w');
 
-        fputcsv($handle, ['ID', 'Date', 'Customer Name', 'Total Amount', 'Payment Status', 'Payment Type']);
+        fputcsv($handle, ['ID', 'reference_number', 'Date', 'Customer Name', 'Total Amount', 'Payment Status', 'Payment Type']);
 
         foreach ($purchaseData as $purchase) {
             $purchaseAmount = $purchase->subtotal + $purchase->shipping;
@@ -189,6 +191,7 @@ class ReportController extends Controller
             fputcsv($handle, [
                 $purchase->id,
                 $purchase->date,
+                $purchase->reference_number,
                 optional($purchase->supplier)->supplier_name ?? 'N/A',
                 $purchaseAmount,
                 $purchase->payment_status,
@@ -227,7 +230,7 @@ class ReportController extends Controller
 
             case 'PDF':
                 $pdf = Pdf::loadView('admin.reports.purchase-return-report', ['purchaseReturnData' => $purchaseReturnData]);
-                return $pdf->download('purchase_data.pdf');
+                return $pdf->download('purchase_return_data.pdf');
 
             case 'CSV':
                 return $this->exportPurchaseReturnCsv($purchaseReturnData);
@@ -243,7 +246,7 @@ class ReportController extends Controller
         ob_start();
         $handle = fopen('php://output', 'w');
 
-        fputcsv($handle, ['ID', 'Date', 'Supplier Name', 'Total Amount', 'Payment Status', 'Payment Type']);
+        fputcsv($handle, ['ID', 'reference_number', 'Date', 'Supplier Name', 'Total Amount', 'Payment Status', 'Payment Type']);
 
         foreach ($purchaseReturnData as $purchaseReturn) {
             $purchaseReturnAmount = $purchaseReturn->refund + $purchaseReturn->shipping;
@@ -251,6 +254,7 @@ class ReportController extends Controller
             fputcsv($handle, [
                 $purchaseReturn->id,
                 $purchaseReturn->date,
+                $purchaseReturn->reference_number,
                 optional($purchaseReturn->supplier)->supplier_name ?? 'N/A',
                 $purchaseReturnAmount,
                 $purchaseReturn->payment_status,
@@ -331,9 +335,11 @@ class ReportController extends Controller
         return DataTables::of($sales)->addIndexColumn()
             ->editColumn('created_at', function ($data) {
                 return Carbon::parse($data->created_at)->format("Y-m-d H:i:s");
+            })->addColumn('reference_number', function ($data) {
+                return optional($data)->reference_number;
             })->addColumn('customer_name', function ($data) {
                 return optional($data->customer)->customer_name;
-            })->make(true);
+            })->make(true);   
     }
 
     public function getSalesReturnData(Request $request)
@@ -346,6 +352,8 @@ class ReportController extends Controller
         return DataTables::of($saleReturns)->addIndexColumn()
             ->editColumn('created_at', function ($data) {
                 return Carbon::parse($data->created_at)->format("Y-m-d H:i:s");
+            })->addColumn('reference_number', function ($data) {
+                return optional($data)->reference_number;
             })->addColumn('customer_name', function ($data) {
                 return optional($data->customer)->customer_name;
             })->make(true);
@@ -362,6 +370,8 @@ class ReportController extends Controller
         return DataTables::of($purchase)->addIndexColumn()
             ->editColumn('created_at', function ($data) {
                 return Carbon::parse($data->created_at)->format("Y-m-d H:i:s");
+            })->addColumn('reference_number', function ($data) {
+                return optional($data)->reference_number;
             })->addColumn('supplier_name', function ($data) {
                 return optional($data->supplier)->supplier_name;
             })->make(true);
@@ -376,6 +386,8 @@ class ReportController extends Controller
         return DataTables::of($purchaseReturn)->addIndexColumn()
             ->editColumn('created_at', function ($data) {
                 return Carbon::parse($data->created_at)->format("Y-m-d H:i:s");
+            })->addColumn('reference_number', function ($data) {
+                return optional($data)->reference_number;
             })->addColumn('supplier_name', function ($data) {
                 return optional($data->supplier)->supplier_name;
             })->make(true);

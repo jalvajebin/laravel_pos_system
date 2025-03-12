@@ -24,11 +24,12 @@ class PurchaseReturnExport implements FromCollection, WithHeadings
         if (!empty($this->paymentStatus)) {
             $query->where('payment_status', $this->paymentStatus);
         }
-        return $query->select(['id', 'supplier_id', 'payment_status', 'payment_type', 'shipping', 'refund', 'reason', 'date'])->get()
+        return $query->select(['id', 'reference_number', 'supplier_id', 'payment_status', 'payment_type', 'shipping', 'refund', 'reason', 'date'])->get()
             ->map(function ($purchaseReturn) {
                 $totalAmount = $purchaseReturn->refund + $purchaseReturn->shipping;
                 return [
                     'id' => $purchaseReturn->id,
+                    'reference_number' => $purchaseReturn->reference_number,
                     'supplier_name' => optional($purchaseReturn->supplier)->supplier_name ?? 'N/A',
                     'payment_status' => $purchaseReturn->payment_status,
                     'payment_type' => $purchaseReturn->payment_type,
@@ -42,6 +43,6 @@ class PurchaseReturnExport implements FromCollection, WithHeadings
 
     public function headings(): array
     {
-        return ['ID', 'Supplier Name', 'Payment Status', 'Payment Type', 'Shipping',  'Reason', 'Total Amount' ,'Date'];
+        return ['ID', 'Reference Number', 'Supplier Name', 'Payment Status', 'Payment Type', 'Shipping',  'Reason', 'Total Amount' ,'Date'];
     }
 }

@@ -26,6 +26,10 @@
                     orderable: false
                     },
                     {
+                        data: 'reference_number',
+                        name: "reference_number"
+                    },
+                    {
                         data: 'supplier_name',
                         name: "supplier_name"
                     },
