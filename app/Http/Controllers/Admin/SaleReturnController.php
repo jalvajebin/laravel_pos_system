@@ -17,7 +17,7 @@ class SaleReturnController extends Controller
 
     public function generateReferenceNumber()
     {
-        return 'SA-' . strtoupper(Str::random(8));
+        return 'SR-' . strtoupper(Str::random(8));
     }
 
     public function index()

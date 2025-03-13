@@ -17,7 +17,7 @@ class PurchaseReturnController extends Controller
 
     public function generateReferenceNumber()
     {
-        return 'SA-' . strtoupper(Str::random(8));
+        return 'PR-' . strtoupper(Str::random(8));
     }
     public function index()
     {

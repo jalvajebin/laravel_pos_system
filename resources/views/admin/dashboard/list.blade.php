@@ -1,6 +1,7 @@
 <div class="row">
     <div class="col-lg-3">
-        <div class="card mini-stats-wid" style="--bs-bg-opacity: 1; background-color: rgba(var(--bs-primary-rgb), var(--bs-bg-opacity)) !important;">
+        <div class="card mini-stats-wid"
+            style="--bs-bg-opacity: 1; background-color: rgba(var(--bs-primary-rgb), var(--bs-bg-opacity)) !important;">
             <div class="card-body">
                 <div class="d-flex">
                     <div class="flex-grow-1">
@@ -9,7 +10,9 @@
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
-                        <div data-colors={{ $countryLine }} dir="ltr" id="eathereum_sparkline_charts"></div>
+                        {{-- <div data-colors={{ $countryLine }} dir="ltr" id="eathereum_sparkline_charts"></div> --}}
+                        <i class="fas fa-flag text-success" style="font-size: 24px;"></i>
+
                     </div>
                 </div>
             </div>
@@ -24,12 +27,13 @@
             <div class="card-body">
                 <div class="d-flex">
                     <div class="flex-grow-1">
-                        <p class="text-muted fw-medium">Total University</p>
-                        <h4 class="mb-0">{{ $university }}</h4>
+                        <p class="text-muted fw-medium">Total Sales</p>
+                        <h4 class="mb-0">{{ $totalSales }}</h4>
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
-                        <div data-colors={{ $universityLine }} dir="ltr" id="unicharts"></div>
+                        {{-- <div data-colors={{ $universityLine }} dir="ltr" id="unicharts"></div> --}}
+                        <i class="fas fa-cart-plus" style="font-size: 24px; color:#007BFF;"></i>
                     </div>
                 </div>
             </div>
@@ -44,12 +48,13 @@
             <div class="card-body">
                 <div class="d-flex">
                     <div class="flex-grow-1">
-                        <p class="text-muted fw-medium">Total Course</p>
-                        <h4 class="mb-0">{{ $courses }}</h4>
+                        <p class="text-muted fw-medium">Total Sales Returns</p>
+                        <h4 class="mb-0">{{ $totalSalesReturn }}</h4>
                     </div>
-
                     <div class="flex-shrink-0 align-self-center">
-                        <div data-colors={{ $courseLine }} dir="ltr" id="total_course_charts"></div>
+                        {{-- <div data-colors={{ $courseLine }} dir="ltr" id="total_course_charts"></div> --}}
+                        <i class="fas fa-cart-arrow-down" style="font-size: 24px; color:#ff0000b5;"></i>
+
                     </div>
                 </div>
             </div>
@@ -60,19 +65,21 @@
         </div>
     </div><!--end col-->
 
-
-
     <div class="col-lg-3">
         <div class="card mini-stats-wid" style="background: rgb(255 184 33);">
             <div class="card-body">
                 <div class="d-flex">
                     <div class="flex-grow-1">
-                        <p class="text-muted fw-medium">Total Service Requests</p>
-                        <h4 class="mb-0">{{ $serviceRequest }}</h4>
+                        <p class="text-muted fw-medium">Total Purchase</p>
+                        <h4 class="mb-0">{{ $totalPurchase }}</h4>
                     </div>
 
+                    {{-- <div data-colors={{ $serviceRequestLine }} dir="ltr" id="service_request_charts"></div> --}}
                     <div class="flex-shrink-0 align-self-center">
-                        <div data-colors={{ $serviceRequestLine }} dir="ltr" id="service_request_charts"></div>
+                        <div>
+                            <i class="fas fa-credit-card text-primary" style="font-size: 24px;"></i>
+
+                        </div>
                     </div>
                 </div>
             </div>
@@ -88,12 +95,14 @@
             <div class="card-body">
                 <div class="d-flex">
                     <div class="flex-grow-1">
-                        <p class="text-muted fw-medium">Total Course Applications</p>
-                        <h4 class="mb-0">{{ $courseApplications }}</h4>
+                        <p class="text-muted fw-medium">Total Purchase Returns</p>
+                        <h4 class="mb-0">{{ $totalPurchaseReturn }}</h4>
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
-                        <div data-colors={{ $courseAppplicationLine }} dir="ltr" id="course_applications">
+                        <div>
+                            <i class="fas fa-undo-alt text-dark" style="font-size: 24px;"></i>
+
                         </div>
                     </div>
                 </div>
@@ -110,13 +119,14 @@
             <div class="card-body">
                 <div class="d-flex">
                     <div class="flex-grow-1">
-                        <p class="text-muted fw-medium">App User</p>
-                        <h4 class="mb-0">{{ $appUser }}</h4>
+                        <p class="text-muted fw-medium">Today Total Sales</p>
+                        <h4 class="mb-0">{{ $todayTotalSale }}</h4>
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
-                        <div data-colors={{ $appUserLine }} dir="ltr" id="app_user_charts">
-                        </div>
+                        {{-- <div data-colors={{ $courseLine }} dir="ltr" id="total_course_charts"></div> --}}
+                        <i class="fas fa-plus" style="font-size: 24px; color:#ff9900;"></i>
+
                     </div>
                 </div>
             </div>
@@ -131,14 +141,20 @@
             <div class="card-body">
                 <div class="d-flex">
                     <div class="flex-grow-1">
-                        <p class="text-muted fw-medium">Admin Users</p>
-                        <h4 class="mb-0">{{ $users }}</h4>
+                        <p class="text-muted fw-medium">Today Total Paid Sales</p>
+                        <h4 class="mb-0">{{ $todayTotalRecievedSale }}</h4>
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
+                        {{-- <div data-colors={{ $courseLine }} dir="ltr" id="total_course_charts"></div> --}}
+                        <i class="fas fa-money-bill-wave" style="font-size: 24px; color:#00ff22;"></i>
+
+                    </div>
+                   
+                    {{-- <div class="flex-shrink-0 align-self-center">
                         <div data-colors={{ $usersLine }} dir="ltr" id="users_charts">
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
             <div class="card-body py-3">
@@ -152,13 +168,14 @@
             <div class="card-body">
                 <div class="d-flex">
                     <div class="flex-grow-1">
-                        <p class="text-muted fw-medium">Referrel & Earn</p>
-                        <h4 class="mb-0">{{ $refer }}</h4>
+                        <p class="text-muted fw-medium">Today Total Purchase</p>
+                        <h4 class="mb-0">{{ $todayTotalPurchase }}</h4>
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
-                        <div data-colors={{ $referLine }} dir="ltr"
-                            id="refer_charts"></div>
+                        {{-- <div data-colors={{ $courseLine }} dir="ltr" id="total_course_charts"></div> --}}
+                        <i class="fas fa-chart-bar" style="font-size: 24px; color:#4e484c;"></i>
+
                     </div>
                 </div>
             </div>

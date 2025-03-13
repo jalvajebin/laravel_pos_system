@@ -6,7 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\AdmissionRequest;
 use App\Models\Country;
 use App\Models\Course;
+use App\Models\Purchase;
+use App\Models\PurchaseReturn;
 use App\Models\ReferEarn;
+use App\Models\Sale;
+use App\Models\SaleReturn;
 use App\Models\ServiceRequest;
 use App\Models\University;
 use App\Models\User;
@@ -33,7 +37,12 @@ class DashboardController extends Controller
         $previous_dates = $this->previousMonthDates();
         $country_graph = $this->countryGraphData($previous_dates);
         $country_last_value = end($country_graph); // Get the last element of the array
-        $country_second_last_value = prev($country_graph); // Get the element before the last element
+        $country_second_last_value = prev($country_graph);
+        
+        
+        $sale_graph = $this->saleGraphData($previous_dates);
+        $sale_last_value = end($sale_graph); // Get the last element of the array
+        $sale_second_last_value = prev($sale_graph); // Get the // Get the element before the last element
 
         $university_graph =  $this->totalUniversity($previous_dates);
         $university_last_value = end($university_graph);
@@ -74,9 +83,85 @@ class DashboardController extends Controller
         $course_application_data = $this->courseApplicationData();
         $course_app_graph_data = $this->courseAppGraphData();
         $mostCommon = $this->mostCommon();
+
+        $totalSales = 0;
+        $totalSaleReturns = 0;
+        $totalPurchases = 0;
+        $totalPurchaseReturns = 0;
+        $todayTotalSales = 0;
+        $todayTotalRecievedSale = 0;
+        $todayTotalPurchases = 0;
+
+
+        $sales = Sale::where('payment_status', "PAID")->get();
+        foreach ($sales as $sale) {
+            $subtotal =  $sale->subtotal;
+            $shipping =  $sale->shipping;
+            $grandTotal = $subtotal + $shipping;
+
+            $totalSales += $grandTotal;
+        }
+
+        $saleReturns = SaleReturn::where('payment_status', "PAID")->get();
+        foreach ($saleReturns as $saleReturn) {
+            $refund =  $saleReturn->refund;
+            $shipping =  $saleReturn->shipping;
+            $grandTotal = $refund + $shipping;
+
+            $totalSaleReturns += $grandTotal;
+        }
+
+        $purchases = Purchase::where('payment_status', "PAID")->get();
+        foreach ($purchases as $purchase) {
+            $subtotal =  $purchase->subtotal;
+            $shipping =  $purchase->shipping;
+            $grandTotal = $subtotal + $shipping;
+
+            $totalPurchases += $grandTotal;
+        }
+
+        $purchaseReturns = PurchaseReturn::where('payment_status', "PAID")->get();
+        foreach ($purchaseReturns as $purchaseReturn) {
+            $refund =  $purchaseReturn->refund;
+            $shipping =  $purchaseReturn->shipping;
+            $grandTotal = $refund + $shipping;
+
+            $totalPurchaseReturns += $grandTotal;
+        }
+
+        $todaySales = Sale::whereDate('created_at', Carbon::today()) ->get();
+        foreach ($todaySales as $todaySale) {
+            $subtotal =  $todaySale->subtotal;
+            $shipping =  $todaySale->shipping;
+            $grandTotal = $subtotal + $shipping;
+
+            $todayTotalSales += $grandTotal;
+        }
+
+        $todayRecievedSales = Sale::where('payment_status', "PAID")
+        ->whereDate('created_at', Carbon::today()) ->get();
+
+        foreach ($todayRecievedSales as $todayRecievedSale) {
+            $subtotal =  $todayRecievedSale->subtotal;
+            $shipping =  $todayRecievedSale->shipping;
+            $grandTotal = $subtotal + $shipping;
+            $todayTotalRecievedSale += $grandTotal;
+        }
+
+        $todayPurchases = Purchase::where('payment_status', "PAID")
+        ->whereDate('created_at', Carbon::today()) ->get();
+
+        foreach ($todayPurchases  as $todayPurchase) {
+            $subtotal =  $todayPurchase->subtotal;
+            $shipping =  $todayPurchase->shipping;
+            $grandTotal = $subtotal + $shipping;
+            $todayTotalPurchases += $grandTotal;
+        }
+
         return view('admin.dashboard.index', [
             'countries' => $this->country()->count(),
             'countryGraph' => $country_graph,
+            'saleGraph' => $sale_graph,
             'countryLine' => ($country_last_value < $country_second_last_value) ? '["--bs-white","--bs-transparent"]' : '["--bs-white","--bs-transparent"]',
             'university' => $this->university()->count(),
             'universityGraph' => $university_graph,
@@ -105,7 +190,14 @@ class DashboardController extends Controller
             'month_data_course' => $month_data_course,
             'course_application_data' => $course_application_data,
             'course_app_graph_data' => $course_app_graph_data,
-            'mostCommon' => $mostCommon
+            'mostCommon' => $mostCommon,
+            'totalSales' => $totalSales,
+            'totalSalesReturn' => $totalSaleReturns,
+            'totalPurchase' => $totalPurchases,
+            'totalPurchaseReturn' => $totalPurchaseReturns,
+            'todayTotalSale' => $todayTotalSales,
+            'todayTotalRecievedSale'=> $todayTotalRecievedSale,
+            'todayTotalPurchase' => $todayTotalPurchases
         ]);
     }
 
@@ -164,6 +256,17 @@ class DashboardController extends Controller
             $this->country()->whereBetween('created_at', [$dates[0]['start_date'], $dates[2]['end_date']])->count(),
             $this->country()->whereBetween('created_at', [$dates[0]['start_date'], $dates[3]['end_date']])->count(),
             $this->country()->whereBetween('created_at', [$dates[0]['start_date'], $dates[4]['end_date']])->count(),
+        ]);
+    }
+
+    public function saleGraphData($dates)
+    {
+        return  array_reverse([
+            $this->sales()->whereBetween('created_at', [$dates[0]['start_date'], $dates[0]['end_date']])->count(),
+            $this->sales()->whereBetween('created_at', [$dates[0]['start_date'], $dates[1]['end_date']])->count(),
+            $this->sales()->whereBetween('created_at', [$dates[0]['start_date'], $dates[2]['end_date']])->count(),
+            $this->sales()->whereBetween('created_at', [$dates[0]['start_date'], $dates[3]['end_date']])->count(),
+            $this->sales()->whereBetween('created_at', [$dates[0]['start_date'], $dates[4]['end_date']])->count(),
         ]);
     }
 
@@ -288,6 +391,12 @@ class DashboardController extends Controller
     {
         return Country::where('created_by', auth()->user()->id);
     }
+
+    public function sales()
+    {
+        return Sale::get();
+    }
+
 
     public function university()
     {

@@ -3,7 +3,7 @@
         <div class="card h-100 mb-0">
             <div class="card-body">
                 <div class="d-sm-flex flex-wrap">
-                    <h4 class="card-title mb-4">Total Course Application</h4>
+                    <h4 class="card-title mb-4">This Week Sales & Purchases</h4>
                     <div class="ms-auto">
                         <ul class="nav nav-pills">
                             <li class="nav-item">
@@ -25,7 +25,8 @@
                 </div>
 
                 <div class="d-none" id="barChartMthSection">
-                    <canvas id="barChartMth"></canvas>
+                    <canvas id="barChartMth">
+                    </canvas>
                 </div>
 
                 <div class="d-none" id="barChartYearSection">
