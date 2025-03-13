@@ -33,6 +33,7 @@ use App\Http\Controllers\Admin\SaleController;
 use App\Http\Controllers\Admin\SaleReturnController;
 use App\Http\Controllers\Admin\QuotationController;
 use App\Http\Controllers\Admin\ReportController;
+use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
 /*
 |--------------------------------------------------------------------------
@@ -313,18 +314,7 @@ Route::group(['middleware' => ['auth', 'check_user_status']], function () {
 
 
 
-    // Route::get('/export-sales', function () {
-    //     return Excel::download(new SalesExport, 'sales.xlsx');
-    // });
-    // Route::get('/export-sales-return', function () {
-    //     return Excel::download(new SaleReturn(), 'sales-return.xlsx');
-    // });
-    // Route::get('/export-purchase', function () {
-    //     return Excel::download(new PurchaseExport, 'purchase.xlsx');
-    // });
-    // Route::get('/export-purchase-return', function () {
-    //     return Excel::download(new PurchaseReturnExport, 'purchase-return.xlsx');
-    // });
+
     Route::group(['prefix' => 'print-barcode'], function () {
         Route::get('/', [BarcodeController::class, 'index'])->name('admin.print.index');
     });

@@ -3,24 +3,25 @@
     {{ 'Dashboard | POS' }}
 @endsection
 @section('css')
-<style>
-    .fw-medium{
-        font-size: 15px;
-        font-weight: 800;
-        color: #ffffff !important;
-    }
-    h4{
-        font-size: 25px;
-        font-weight: 800;
-        color: #ffffff;
-    }
-</style>
+    <style>
+        .fw-medium {
+            font-size: 15px;
+            font-weight: 800;
+            color: #ffffff !important;
+        }
+
+        h4 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+    </style>
 @endsection
 @section('content')
     <div class="page-content">
         <div class="container-fluid">
             @include('admin.dashboard.list')
-            @include('admin.dashboard.course_chart')
+            @include('admin.dashboard.purchase-sale-chart')
             @include('admin.dashboard.most_courses')
             {{-- @include('admin.dashboard.purchased_services') --}}
         </div> <!-- container-fluid -->
@@ -33,7 +34,6 @@
         });
 
         const country_graph_data = @json($countryGraph);
-        const sales_graph_data = @json($saleGraph);
 
         // const university_graph_data = @json($universityGraph);
         // const course_graph_data = @json($courseGraph);
@@ -63,10 +63,16 @@
             data: {
                 labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
                 datasets: [{
-                    label: 'Previous week course admission',
-                    data: @json($week_data_course),
-                    backgroundColor: "rgb(110,187,11)"
-                }]
+                    label: 'Purchase',
+                    data: @json($week_data_purchase),
+                    backgroundColor: "rgb(92, 43, 217)"
+
+                },{
+                    label: 'Sales',
+                    data: @json($week_data_sales),
+                    backgroundColor: "rgb(43, 176, 217)"
+
+                }],
             }
         });
 
@@ -76,9 +82,13 @@
             data: {
                 labels: ["Jan", "Feb", "Mar", "Apl", "May", "Jun", "Jul", "aug", "sep", "oct", "nov", "dec"],
                 datasets: [{
-                    label: 'Monthly couse Admission',
-                    data: @json($month_data_course),
-                    backgroundColor: "rgb(114, 85, 234)"
+                    label: 'Monthly Purchase',
+                    data: @json($month_data_purchase),
+                    backgroundColor: "rgb(217, 174, 43)"
+                },{
+                    label: 'Monthly Sales',
+                    data: @json($month_data_sales),
+                    backgroundColor: "rgb(217, 43, 72)"
                 }]
             }
         });
@@ -89,9 +99,13 @@
             data: {
                 labels: @json($year_label),
                 datasets: [{
-                    label: 'Course Admission',
-                    data: @json($course_application_yearly),
-                    backgroundColor: "rgb(30,146,221)"
+                    label: 'Yearly Purchase',
+                    data: @json($purchase_data_yearly),
+                    backgroundColor: "rgb(110,187,11)"
+                },{
+                    label: 'Yearly Sales',
+                    data: @json($sale_data_yearly),
+                    backgroundColor: "rgb(43, 87, 217)"
                 }]
             }
         });

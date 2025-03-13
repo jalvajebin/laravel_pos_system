@@ -88,7 +88,7 @@
                             <input type="hidden" name="product_price[]" value="${data.product.price}">
                             </td>
                             <td>
-                                <input type="number" class="form-control quantity" value="1" name="quantity[]" min="1" max="${data.product.stock}" oninput="calculateTotal()">
+                                <input type="number" class="form-control quantity" value="1" name="quantity[]" min="1" oninput="calculateTotal()">
                                 <input type="hidden" name="product_id[]" value="${data.product.id}">
                             </td>
                             <td style="text-align: center;">
@@ -271,7 +271,7 @@
                             <input type="hidden" name="product_price[]" id="product_price" value="${product.product.price}">
                         </td>
                         <td>
-                            <input type="number" class="form-control quantity" value="${product.quantity}" name="quantity[]" min="1" max="${product.product.stock}"  oninput=updateTotal()">
+                            <input type="number" class="form-control quantity" value="${product.quantity}" name="quantity[]" min="1"   oninput=updateTotal()">
                             <input type="hidden" name="stock[]" value="${product.product.stock}">
                             <input type="hidden" name="product_id[]" value="${product.product_id}">
                         </td>

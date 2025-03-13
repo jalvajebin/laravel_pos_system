@@ -41,7 +41,7 @@
     <div class="col-xl-4 mb-3">
         <div class="card h-100 mb-0">
             <div class="card-body">
-                <h4 class="card-title mb-4">Course Application Analytics</h4>
+                <h4 class="card-title mb-4">Top Selling Products</h4>
 
                 <div class="pt-5">
                     <div id="donut-chart"
