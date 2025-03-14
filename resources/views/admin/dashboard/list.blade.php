@@ -28,7 +28,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Total Sales</p>
-                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $totalSales }}</h4>
+                        <h4 class="mb-0">{{ optional($application_settings->Currency)->currency_symbol }} . {{ $totalSales }}</h4>
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
@@ -49,7 +49,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Total Sales Returns</p>
-                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $totalSalesReturn }}</h4>
+                        <h4 class="mb-0">{{ optional($application_settings->Currency)->currency_symbol }} . {{ $totalSalesReturn }}</h4>
                     </div>
                     <div class="flex-shrink-0 align-self-center">
                         {{-- <div data-colors={{ $courseLine }} dir="ltr" id="total_course_charts"></div> --}}
@@ -71,7 +71,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Total Purchase</p>
-                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $totalPurchase }}</h4>
+                        <h4 class="mb-0">{{ optional($application_settings->Currency)->currency_symbol }} . {{ $totalPurchase }}</h4>
                     </div>
 
                     {{-- <div data-colors={{ $serviceRequestLine }} dir="ltr" id="service_request_charts"></div> --}}
@@ -96,7 +96,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Total Purchase Returns</p>
-                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $totalPurchaseReturn }}</h4>
+                        <h4 class="mb-0">{{ optional($application_settings->Currency)->currency_symbol }} . {{ $totalPurchaseReturn }}</h4>
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
@@ -120,7 +120,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Today Total Sales</p>
-                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $todayTotalSale }}</h4>
+                        <h4 class="mb-0">{{ optional($application_settings->Currency)->currency_symbol }} . {{ $todayTotalSale }}</h4>
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
@@ -142,7 +142,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Today Total Paid Sales</p>
-                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $todayTotalRecievedSale }}</h4>
+                        <h4 class="mb-0">{{ optional($application_settings->Currency)->currency_symbol }} . {{ $todayTotalRecievedSale }}</h4>
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
@@ -169,7 +169,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Today Total Purchase</p>
-                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $todayTotalPurchase }}</h4>
+                        <h4 class="mb-0">{{ optional(($application_settings)->Currency)->currency_symbol }} . {{ $todayTotalPurchase }}</h4>
                     </div>
                     <div class="flex-shrink-0 align-self-center">
                         {{-- <div data-colors={{ $courseLine }} dir="ltr" id="total_course_charts"></div> --}}
