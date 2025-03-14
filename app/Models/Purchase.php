@@ -7,6 +7,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Purchase extends Model
 {
+
+    const status = [
+        1 => 'Application Processed',
+        2 => 'Offer Letter Initiated',
+        3 => 'Interview Conducted',
+        4 => 'University Confirmation',
+        5 => 'Visa Processed',
+        6 => 'Successful Journey'
+    ];
+    
     use HasFactory;
     protected $guarded = [];
 

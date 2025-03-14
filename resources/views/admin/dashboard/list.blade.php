@@ -28,7 +28,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Total Sales</p>
-                        <h4 class="mb-0">{{ $totalSales }}</h4>
+                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $totalSales }}</h4>
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
@@ -49,7 +49,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Total Sales Returns</p>
-                        <h4 class="mb-0">{{ $totalSalesReturn }}</h4>
+                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $totalSalesReturn }}</h4>
                     </div>
                     <div class="flex-shrink-0 align-self-center">
                         {{-- <div data-colors={{ $courseLine }} dir="ltr" id="total_course_charts"></div> --}}
@@ -71,7 +71,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Total Purchase</p>
-                        <h4 class="mb-0">{{ $totalPurchase }}</h4>
+                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $totalPurchase }}</h4>
                     </div>
 
                     {{-- <div data-colors={{ $serviceRequestLine }} dir="ltr" id="service_request_charts"></div> --}}
@@ -96,7 +96,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Total Purchase Returns</p>
-                        <h4 class="mb-0">{{ $totalPurchaseReturn }}</h4>
+                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $totalPurchaseReturn }}</h4>
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
@@ -120,7 +120,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Today Total Sales</p>
-                        <h4 class="mb-0">{{ $todayTotalSale }}</h4>
+                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $todayTotalSale }}</h4>
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
@@ -142,7 +142,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Today Total Paid Sales</p>
-                        <h4 class="mb-0">{{ $todayTotalRecievedSale }}</h4>
+                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $todayTotalRecievedSale }}</h4>
                     </div>
 
                     <div class="flex-shrink-0 align-self-center">
@@ -169,13 +169,11 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium">Today Total Purchase</p>
-                        <h4 class="mb-0">{{ $todayTotalPurchase }}</h4>
+                        <h4 class="mb-0">{{ ($application_settings->Currency)->currency_symbol }} . {{ $todayTotalPurchase }}</h4>
                     </div>
-
                     <div class="flex-shrink-0 align-self-center">
                         {{-- <div data-colors={{ $courseLine }} dir="ltr" id="total_course_charts"></div> --}}
                         <i class="fas fa-chart-bar" style="font-size: 24px; color:#4e484c;"></i>
-
                     </div>
                 </div>
             </div>

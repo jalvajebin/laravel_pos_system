@@ -13,6 +13,7 @@ use App\Models\Sale;
 use App\Models\SaleReturn;
 use App\Models\ServiceRequest;
 use App\Models\University;
+use App\Models\ApplicationSettings;
 use App\Models\User;
 use Carbon\Carbon;
 use DateInterval;
@@ -85,12 +86,26 @@ class DashboardController extends Controller
         $week_data_sales = $this->weekDataSales($weekDays);
         $month_data_purchase = $this->monthDataPurchase($monthly_date);
         $month_data_sales = $this->monthDataSales($monthly_date);
+
+        $week_data_purchase_return = $this->weekDataPurchaseReturn($weekDays);
+        $week_data_sales_return = $this->weekDataSalesReturn($weekDays);
+        $month_data_purchase_return = $this->monthDataPurchaseReturn($monthly_date);
+        $month_data_sales_return = $this->monthDataSalesReturn($monthly_date);
+        $purchase_return_data_yearly = $this->purchaseReturnDataYearly($year_array);
+        $sale_return_data_yearly = $this->saleReturnDataYearly($year_array);
+
         $month_data_course = $this->monthDataCourse($monthly_date);
         $course_application_data = $this->courseApplicationData();
         $course_app_graph_data = $this->courseAppGraphData();
-        $mostCommon = $this->mostCommon();
-        $topSellingProducts = $this->topSellingProduct();
+        $top_selling_products = $this->topSellingProduct();
 
+        $top_customers = $this->topCustomers();
+
+        $application_settings = ApplicationSettings::with('Currency')->first();
+  
+
+
+        $mostCommon = $this->mostCommon();
         $totalSales = 0;
         $totalSaleReturns = 0;
         $totalPurchases = 0;
@@ -197,20 +212,34 @@ class DashboardController extends Controller
             'week_data_course' => $week_data_course,
             'week_data_purchase' => $week_data_purchase,
             'week_data_sales' => $week_data_sales,
-            'month_data_purchase'=> $month_data_purchase,
-            'month_data_sales'=> $month_data_sales,
+            'month_data_purchase' => $month_data_purchase,
+            'month_data_sales' => $month_data_sales,
+
+            'week_data_purchase_return' =>  $week_data_purchase_return,
+            'week_data_sales_return' =>  $week_data_sales_return,
+            'month_data_purchase_return' =>  $month_data_purchase_return,
+            'month_data_sales_return' =>  $month_data_sales_return,
+            'purchase_return_data_yearly' => $purchase_return_data_yearly,
+            'sale_return_data_yearly' =>  $sale_return_data_yearly,
+    
+
             'month_data_course' => $month_data_course,
+
             'course_application_data' => $course_application_data,
             'course_app_graph_data' => $course_app_graph_data,
+            'top_selling_products' => $top_selling_products,
+            'top_customers' => $top_customers,
+
             'mostCommon' => $mostCommon,
-            'topSellingProducts' => $topSellingProducts,
             'totalSales' => $totalSales,
             'totalSalesReturn' => $totalSaleReturns,
             'totalPurchase' => $totalPurchases,
             'totalPurchaseReturn' => $totalPurchaseReturns,
             'todayTotalSale' => $todayTotalSales,
             'todayTotalRecievedSale' => $todayTotalRecievedSale,
-            'todayTotalPurchase' => $todayTotalPurchases
+            'todayTotalPurchase' => $todayTotalPurchases,
+            'application_settings' => $application_settings
+
         ]);
     }
 
@@ -260,19 +289,7 @@ class DashboardController extends Controller
         return $mostCommonCourse->concat($mostAppliedService);
     }
 
-    
-    public function topSellingProduct()
-    {
-        $topProducts = DB::table('sale_products')
-        ->select('products.name', DB::raw('SUM(sale_products.quantity) as total_quantity'))
-        ->join('products', 'sale_products.product_id', '=', 'products.id')
-        ->groupBy('sale_products.product_id', 'products.name')
-        ->orderByDesc('total_quantity')
-        ->limit(5) 
-        ->get();
 
-        return $topProducts;
-    }
 
 
 
@@ -388,6 +405,36 @@ class DashboardController extends Controller
         ];
     }
 
+    public function topCustomers()
+    {
+
+        $topCustomers = DB::table('sales')
+        ->select('customers.customer_name', DB::raw('SUM(sales.shipping + sales.subtotal) as total_spent'))
+        ->join('customers', 'sales.customer_id', '=', 'customers.id')
+        ->groupBy('sales.customer_id', 'customers.customer_name')
+        ->orderByDesc('total_spent')
+        ->limit(5)
+        ->get();
+
+
+        return $topCustomers;
+
+       
+    }
+
+    public function topSellingProduct()
+    {
+        $topProducts = DB::table('sale_products')
+            ->select('products.name', DB::raw('SUM(sale_products.quantity) as total_quantity'))
+            ->join('products', 'sale_products.product_id', '=', 'products.id')
+            ->groupBy('sale_products.product_id', 'products.name')
+            ->orderByDesc('total_quantity')
+            ->limit(6)
+            ->get();
+
+        return $topProducts;
+    }
+
     public function courseAppGraphData()
     {
         return [
@@ -420,12 +467,6 @@ class DashboardController extends Controller
         return Country::where('created_by', auth()->user()->id);
     }
 
-    // public function Sales()
-    // {
-    //     return Sale::get();
-    // }
-
-
     public function university()
     {
         return University::where('created_by', auth()->user()->id);
@@ -445,7 +486,7 @@ class DashboardController extends Controller
     {
         return AdmissionRequest::query();
     }
-    
+
 
     public function Purchase()
     {
@@ -455,6 +496,16 @@ class DashboardController extends Controller
     public function Sales()
     {
         return Sale::query();
+    }
+
+    public function purchaseReturn()
+    {
+        return PurchaseReturn::query();
+    }
+
+    public function SalesReturn()
+    {
+        return SaleReturn::query();
     }
 
     public function refer()
@@ -484,17 +535,7 @@ class DashboardController extends Controller
         return $daysArray;
     }
 
-    public function weekDataPurchase($days)
-    {
-        $daysArray = array();
-        for ($i = 0; $i < count($days); $i++) {
-            $purchase = $this->Purchase()->whereDate('created_at', $days[$i])->count();
-            array_push($daysArray, $purchase);
-        }
-
-        return $daysArray;
-    }
-
+   
     public function saleDataYearly($year)
     {
         $year_data = [];
@@ -514,8 +555,22 @@ class DashboardController extends Controller
             array_push($year_data, $sales);
         }
 
+        
+
         return $year_data;
     }
+
+    public function weekDataPurchase($days)
+    {
+        $daysArray = array();
+        for ($i = 0; $i < count($days); $i++) {
+            $purchase = $this->Purchase()->whereDate('created_at', $days[$i])->count();
+            array_push($daysArray, $purchase);
+        }
+
+        return $daysArray;
+    }
+
 
 
     public function weekDataSales($days)
@@ -525,6 +580,7 @@ class DashboardController extends Controller
             $sales = $this->Sales()->whereDate('created_at', $days[$i])->count();
             array_push($daysArray, $sales);
         }
+
 
         return $daysArray;
     }
@@ -546,6 +602,80 @@ class DashboardController extends Controller
         for ($i = 0; $i < count($dates); $i++) {
             $sales = $this->Sales()->whereBetween('created_at', [$dates[$i]['start_date'], $dates[$i]['end_date']])->count();
             array_push($month_data, $sales);
+        }
+
+        return $month_data;
+    }
+
+
+    public function saleReturnDataYearly($year)
+    {
+        $year_data = [];
+        for ($i = 0; $i < count($year); $i++) {
+            $purchaseReturns = $this->purchaseReturn()->whereYear('created_at', $year[$i])->count();
+            array_push($year_data, $purchaseReturns);
+        }
+
+        
+
+        return $year_data;
+    }
+
+    public function purchaseReturnDataYearly($year)
+    {
+        $year_data = [];
+        for ($i = 0; $i < count($year); $i++) {
+            $salesReturns = $this->SalesReturn()->whereYear('created_at', $year[$i])->count();
+            array_push($year_data, $salesReturns);
+        }
+
+        return $year_data;
+    }
+
+    public function weekDataPurchaseReturn($days)
+    {
+        $daysArray = array();
+        for ($i = 0; $i < count($days); $i++) {
+            $purchaseReturns = $this->PurchaseReturn()->whereDate('created_at', $days[$i])->count();
+            array_push($daysArray, $purchaseReturns);
+        }
+
+        
+
+        return $daysArray;
+    }
+
+
+
+    public function weekDataSalesReturn($days)
+    {
+        $daysArray = array();
+        for ($i = 0; $i < count($days); $i++) {
+            $salesReturns = $this->SalesReturn()->whereDate('created_at', $days[$i])->count();
+            array_push($daysArray, $salesReturns);
+        }
+       
+
+        return $daysArray;
+    }
+
+    public function monthDataPurchaseReturn($dates)
+    {
+        $month_data = array();
+        for ($i = 0; $i < count($dates); $i++) {
+            $purchaseReturns = $this->PurchaseReturn()->whereBetween('created_at', [$dates[$i]['start_date'], $dates[$i]['end_date']])->count();
+            array_push($month_data, $purchaseReturns);
+        }
+
+        return $month_data;
+    }
+
+    public function monthDataSalesReturn($dates)
+    {
+        $month_data = array();
+        for ($i = 0; $i < count($dates); $i++) {
+            $salesReturns = $this->SalesReturn()->whereBetween('created_at', [$dates[$i]['start_date'], $dates[$i]['end_date']])->count();
+            array_push($month_data, $salesReturns);
         }
 
         return $month_data;
@@ -630,6 +760,4 @@ class DashboardController extends Controller
 
         return $array;
     }
-
-   
 }

@@ -49,15 +49,7 @@ chart = new ApexCharts(document.querySelector("#line-chart"), {
   stroke: { curve: "smooth", width: 3 },
 }).render();
 
-// Sales Analytics
-chart = new ApexCharts(document.querySelector("#donut-chart"), {
-  series: course_app_graph_data,
-  chart: { type: "donut", height: 262 },
-  labels: ["Application Processed", "Offer Letter Initiated", " Interview Conducted","University Confirmation","Visa Processed","Successful Journey"],
-  colors: getChartColorsArray("donut-chart"),
-  legend: { show: !1 },
-  plotOptions: { pie: { donut: { size: "70%" } } },
-}).render();
+
 
 radialchart1 = new ApexCharts(document.querySelector("#radialchart-1"), {
   series: [37],

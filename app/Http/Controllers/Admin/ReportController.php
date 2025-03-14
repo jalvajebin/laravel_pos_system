@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use App\Models\Purchase;
 use App\Models\PurchaseReturn;
 use App\Models\Sale;
+use App\Models\ApplicationSettings;
 use App\Models\SaleReturn;
 use Barryvdh\DomPDF\Facade\Pdf as Pdf;
 use Carbon\Carbon;
@@ -319,8 +320,11 @@ class ReportController extends Controller
             $totalPurchaseReturns += $grandTotal;
         }
 
+        $application_settings = ApplicationSettings::with('Currency')->first();
 
-        return view('admin.reports.index', compact('totalSales', 'totalSaleReturns', 'totalPurchases', 'totalPurchaseReturns'));
+
+
+        return view('admin.reports.index', compact('totalSales', 'totalSaleReturns', 'totalPurchases', 'totalPurchaseReturns', 'application_settings'));
     }
 
     public function getSalesData(Request $request)
