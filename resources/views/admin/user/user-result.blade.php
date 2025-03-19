@@ -14,7 +14,7 @@
                                   @endif
 
                               </td>
-                              @can('settings-modify')
+                              @can('user-edit')
                                   <td>
                                       <div class="form-check form-switch">
                                           <input class="form-check-input status" type="checkbox" role="switch"
@@ -42,17 +42,17 @@
 
                               </td>
 
-                              @if (auth()->user()->can('settings-modify') || auth()->user()->can('settings-delete'))
+                              @if (auth()->user()->can('user-edit') || auth()->user()->can('user-delete'))
                                   <td>
                                       <ul class="list-unstyled hstack gap-1 mb-0">
-                                          @can('settings-modify')
+                                          @can('user-edit')
                                               <li data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Edit">
                                                   <a href="#" class="btn btn-sm btn-soft-info editIcon"
                                                       data-id="{{ $user->id }}"><i
                                                           class="mdi mdi-pencil-outline"></i></a>
                                               </li>
                                           @endcan
-                                          @can('settings-delete')
+                                          @can('user-delete')
                                               <li data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Delete">
                                                   <a href="#" data-bs-toggle="modal"
                                                       class="btn btn-sm btn-soft-danger deleteIcon"

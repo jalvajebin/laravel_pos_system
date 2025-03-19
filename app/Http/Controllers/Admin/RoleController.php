@@ -17,10 +17,10 @@ class RoleController extends Controller
 
     function __construct()
     {
-        $this->middleware('permission:settings-read', ['only' => ['index']]);
-        $this->middleware('permission:settings-add', ['only' => ['store']]);
-        $this->middleware('permission:settings-modify', ['only' => ['edit']]);
-        $this->middleware('permission:settings-delete', ['only' => ['delete']]);
+        $this->middleware('permission:role-permission-view', ['only' => ['index']]);
+        $this->middleware('permission:role-permission-create', ['only' => ['store']]);
+        $this->middleware('permission:role-permission-edit', ['only' => ['edit']]);
+        $this->middleware('permission:role-permission-delete', ['only' => ['delete']]);
     }
     public function index(Request $request)
     {
@@ -60,8 +60,6 @@ class RoleController extends Controller
 
         $role = Role::create([
             'name' => $request->get('name'),
-            // 'description' => $request->get('description'),
-            // 'is_driver' => $request->input('is_driver') == TRUE ? '1' : '0',
             'created_by' => $user_id,
             'updated_by' => $user_id
 
@@ -82,7 +80,8 @@ class RoleController extends Controller
         $rolePermissions = DB::table("role_has_permissions")->where("role_has_permissions.role_id", $id)
             ->pluck('role_has_permissions.permission_id', 'role_has_permissions.permission_id')
             ->all();
-        $html = view('admin.roles.edit-role', compact('role', 'permissions', 'permisionCount', 'rolePermissions'))->render();
+        $selectPermisionCount = (int)ceil(count($rolePermissions) / 4);
+        $html = view('admin.roles.edit-role', compact('role', 'permissions', 'permisionCount', 'selectPermisionCount', 'rolePermissions'))->render();
         return response()->json([
             'status' => true,
             'message' => 'edit list',

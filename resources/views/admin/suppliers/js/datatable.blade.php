@@ -8,33 +8,38 @@
             destroy: true,
             searching: true,
             'columnDefs': [
-                 
-                {
-                    targets: [7],
-                    render: function(data, type, row) {
-                        if (data == "1") {
-                            var status = "checked";
-                        } else {
-                            var status = '';
-                        }
-                        return `
+
+                @can('suppliers-edit')
+                    {
+                        targets: [7],
+                        render: function(data, type, row) {
+                            if (data == "1") {
+                                var status = "checked";
+                            } else {
+                                var status = '';
+                            }
+                            return `
                                     <div class="form-check form-switch">
                                         <input class="form-check-input banner-status" type="checkbox" role="switch" id="customSwitch1${row.id}" onchange="statusChange(${row.id},${data})" ${status} >
                                     </div>
                                     `;
-                    }
-                },
-                {
+                        }
+                    },
+                @endcan {
                     targets: [8],
                     render: function(data, type, row) {
                         var deleteForm = '';
                         var editForm = '';
-                        var deleteForm = `<li class="delete_course" data-bs-toggle="tooltip" data-bs-placement="top" data-id="" aria-label="Delete">
+                        @can('suppliers-delete')
+                            var deleteForm = `<li class="delete_course" data-bs-toggle="tooltip" data-bs-placement="top" data-id="" aria-label="Delete">
                                             <button type="button" class="btn btn-sm btn-soft-danger deleteIcon" data-id=${data}><i class="mdi mdi-delete-outline"></i></button>
                                         </li>`;
-                        var editForm = `<li data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Edit">
+                        @endcan
+                        @can('suppliers-edit')
+                            var editForm = `<li data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Edit">
                                             <button type="button" class="btn btn-sm btn-soft-info editIcon" data-id=${data}><i class="mdi mdi-pencil-outline"></i></button>
                                         </li>`
+                        @endcan
 
                         return `<ul class="list-unstyled hstack gap-1 mb-0">
                                         ${editForm}
@@ -85,10 +90,6 @@
                 {
                     data: 'updated_by',
                     name: 'updated_by'
-                },
-                {
-                    data: 'status',
-                    name: "status"
                 },
                 {
                     data: 'id',

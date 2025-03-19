@@ -8,6 +8,13 @@ use Illuminate\Http\Request;
 
 class WarehouseController extends Controller
 {
+    function __construct()
+    {
+        $this->middleware('permission:warehouse-view', ['only' => ['index']]);
+        $this->middleware('permission:warehouse-create', ['only' => ['store']]);
+        $this->middleware('permission:warehouse-edit', ['only' => ['edit']]);
+        $this->middleware('permission:warehouse-delete', ['only' => ['delete']]);
+    }
     public function index(Request $request)
     {
         $country = Country::orderBy('country_name', 'ASC')->where('status', 1)->get();

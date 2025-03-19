@@ -78,7 +78,7 @@
                                             </li>
                                         </ul>
                                     </div> --}}
-                                    @can('country-management-add')
+                                    @can('country-create')
                                     <a href="{{ url('country/country-details') }}" class="btn btn-success add-cntry">Add
                                         New
                                         Country</a>
@@ -127,12 +127,12 @@
                                             <th scope="col">Country</th>
                                             <th scope="col">Country Code</th>
                                             <th scope="col">Currency</th>
-                                            @can('country-management-modify')
+                                            @can('country-edit')
                                             <th scope="col">Status</th>
                                             @endcan
                                             <th scope="col">Created By</th>
                                             <th scope="col">Updated By</th>
-                                            @if (auth()->user()->can('country-management-modify') || auth()->user()->can('country-management-delete'))
+                                            @if (auth()->user()->can('country-edit') || auth()->user()->can('country-delete'))
                                             <th scope="col">Action</th>
                                             @endcan
                                         </tr>

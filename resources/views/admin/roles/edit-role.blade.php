@@ -1,4 +1,5 @@
-<form method="post" data-content="role-permission/role-update/{{$role->id}}" id="role_form" enctype="multipart/form-data">
+<form method="post" data-content="role-permission/role-update/{{ $role->id }}" id="role_form"
+    enctype="multipart/form-data">
 
     @csrf
     <div class="modal-body">
@@ -10,29 +11,11 @@
                     <tr>
                         <td class="bg-clr">Role <span style="color: red;"> *</span></td>
                         <td>
-                            <input type="text" name="name" class="form-control" value="{{$role->name}}">
+                            <input type="text" name="name" class="form-control" value="{{ $role->name }}">
                             <span class="error-validation"></span>
 
                         </td>
                     </tr>
-
-                    {{-- <tr>
-                        <td class="bg-clr">Description </td>
-                        <td>
-                            <input type="text" name="description" class="form-control arabic" value="{{$role->description}}">
-                            <span class="error-validation"></span>
-
-                        </td>
-                    </tr> --}}
-
-                    <!-- <tr>
-                        <td class="bg-clr">Is Driver </td>
-                        <td>
-                            <input type="checkbox" name="is_driver" class="form-control is_driver isdriver_checkbox_edit" @if($role->is_driver == '1') checked @endif >
-
-
-                        </td>
-                    </tr> -->
 
                 </tbody>
             </table>
@@ -43,7 +26,13 @@
                     <table class="table">
                         <thead>
                             <tr>
-                                <th width="20%"></th>
+                                <th>Select All</th>
+                                <th colspan="4">
+                                    <input type="checkbox" class="selectAll" id="selectAll" {{ $permisionCount === $selectPermisionCount ? 'checked' : '' }}>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th width="20%">Permission Name</th>
                                 <th width="7%">Read</th>
 
                                 <th width="7%">Add</th>
@@ -59,38 +48,39 @@
                             <span class="permission-error error-validation" style="color: red;"></span>
 
                             @if ($permissions)
-                            @php
-                            $pids = [];
-                            $pids2 = [];
-                            @endphp
-                            @for ($i = 0; $i <= $permisionCount; $i++) <tr>
-                                @if ($i == 11)
-                                <th colspan="4"></th>
-                                @endif
-                                <th>{{ rolePages()[$i] }}</th>
-
                                 @php
-
-                                $c1 = 0;
+                                    $pids = [];
+                                    $pids2 = [];
                                 @endphp
-                                @foreach ($permissions as $key => $permision)
-                                @if (!in_array($permision->id, $pids))
-                                <td>
-                                    <input {{ in_array($permision->id, $rolePermissions) ? 'checked' : '' }} type="checkbox" name="permission[]" value="{{ $permision->name }}" class="myCheck_edit">
+                                @for ($i = 0; $i < $permisionCount; $i++)
+                                    <tr>
+                                        <th>{{ rolePages()[$i] }}</th>
 
-                                </td>
-                                @php
-                                $c1++;
-                                array_push($pids, $permision->id);
-                                @endphp
-                                @if ($c1 == 4)
-                                @break
-                                @endif
-                                @endif
-                                @endforeach
-                                </tr>
+                                        @php
+
+                                            $c1 = 0;
+                                        @endphp
+                                        @foreach ($permissions as $key => $permision)
+                                            @if (!in_array($permision->id, $pids))
+                                                <td>
+                                                    <input
+                                                        {{ in_array($permision->id, $rolePermissions) ? 'checked' : '' }}
+                                                        type="checkbox" name="permission[]"
+                                                        value="{{ $permision->name }}" class="myCheck_edit">
+
+                                                </td>
+                                                @php
+                                                    $c1++;
+                                                    array_push($pids, $permision->id);
+                                                @endphp
+                                                @if ($c1 == 4)
+                                                    @break
+                                                @endif
+                                            @endif
+                                        @endforeach
+                                    </tr>
                                 @endfor
-                                @endif
+                            @endif
                         </tbody>
 
                     </table>
@@ -100,8 +90,7 @@
 
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-secondary waves-effect"
-            data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-secondary waves-effect" data-bs-dismiss="modal">Close</button>
         <button type="submit" class="btn btn-primary waves-effect waves-light" id="state-btn">Save
             changes</button>
     </div>

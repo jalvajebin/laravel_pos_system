@@ -16,6 +16,14 @@ use Twilio\TwiML\Voice\ApplicationSid;
 
 class SettingsController extends Controller
 {
+    function __construct()
+    {
+        $this->middleware('permission:settings-view', ['only' => ['index']]);
+        $this->middleware('permission:settings-create', ['only' => ['store']]);
+        $this->middleware('permission:settings-edit', ['only' => ['edit']]);
+        $this->middleware('permission:settings-delete', ['only' => ['delete']]);
+    }
+
     public function index(Request $request)
     {
         $application = ApplicationSettings::first();

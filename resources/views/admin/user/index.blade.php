@@ -44,7 +44,7 @@
                     <div class="card-body border-bottom">
                         <div class="d-flex align-items-center">
                             <h5 class="mb-0 card-title flex-grow-1">User Lists</h5>
-                            @can('settings-add')
+                            @can('user-create')
                             <div class="flex-shrink-0">
                                 <a class="btn btn-primary create-modal" id="create-modal">Add User</a>
                             </div>
@@ -63,12 +63,12 @@
                                                 <th width="20px" scope="col">No</th>
                                                 <th scope="col">User</th>
                                                 <th scope="col">Role</th>
-                                                @can('settings-modify')
+                                                @can('user-edit')
                                                 <th width="20px" scope="col">Status</th>
                                                 @endcan
                                                 <th width="30px" scope="col">Created by</th>
                                                 <th width="30px" scope="col">Updated by</th>
-                                                @if(auth()->user()->can('settings-modify') || auth()->user()->can('settings-delete'))
+                                                @if(auth()->user()->can('user-edit') || auth()->user()->can('user-delete'))
                                                 <th width="20px" scope="col">Action</th>
                                                 @endcan
                                             </tr>

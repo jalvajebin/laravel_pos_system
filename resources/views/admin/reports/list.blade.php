@@ -5,7 +5,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium" style="color: white !important">Total Sales</p>
-                        <h4 class="mb-0" style="color: white !important">{{ ($application_settings->Currency)->currency_symbol }} . {{ $totalSales }}</h4>
+                        <h4 class="mb-0" style="color: white !important">{{ ($application_settings->Currency)->currency_symbol }} {{ $totalSales }}</h4>
                     </div>
 
                     {{-- <div class="flex-shrink-0 align-self-center">
@@ -25,7 +25,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium" style="color: white !important">Total Sale Returns</p>
-                        <h4 class="mb-0" style="color: white !important">{{ ($application_settings->Currency)->currency_symbol }} . {{ $totalSaleReturns }}</h4>
+                        <h4 class="mb-0" style="color: white !important">{{ ($application_settings->Currency)->currency_symbol }} {{ $totalSaleReturns }}</h4>
                     </div>
 
                     {{-- <div class="flex-shrink-0 align-self-center">
@@ -45,7 +45,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium" style="color: white !important">Total Purchase</p>
-                        <h4 class="mb-0" style="color: white !important">{{ ($application_settings->Currency)->currency_symbol }} .{{ $totalPurchases }}</h4>
+                        <h4 class="mb-0" style="color: white !important">{{ ($application_settings->Currency)->currency_symbol }} {{ $totalPurchases }}</h4>
                     </div>
 
                     {{-- <div class="flex-shrink-0 align-self-center">
@@ -65,7 +65,7 @@
                 <div class="d-flex">
                     <div class="flex-grow-1">
                         <p class="text-muted fw-medium" style="color: white !important">Total Purchase Return</p>
-                        <h4 class="mb-0" style="color: white !important">{{ ($application_settings->Currency)->currency_symbol }} . {{ $totalPurchaseReturns }}</h4>
+                        <h4 class="mb-0" style="color: white !important">{{ ($application_settings->Currency)->currency_symbol }} {{ $totalPurchaseReturns }}</h4>
                     </div>
 
                     {{-- <div class="flex-shrink-0 align-self-center">

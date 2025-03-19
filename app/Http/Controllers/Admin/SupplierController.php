@@ -2,16 +2,24 @@
 
 namespace App\Http\Controllers\Admin;
 
- use App\Http\Controllers\Controller;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\supplierRequest;
- use App\Models\Supplier;
+use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 use Maatwebsite\Excel\Facades\Excel;
- 
+
 class SupplierController extends Controller
 {
+  function __construct()
+  {
+    $this->middleware('permission:suppliers-view', ['only' => ['index']]);
+    $this->middleware('permission:suppliers-create', ['only' => ['store']]);
+    $this->middleware('permission:suppliers-edit', ['only' => ['edit']]);
+    $this->middleware('permission:suppliers-delete', ['only' => ['delete']]);
+  }
+
   public function index()
   {
     return view('admin.suppliers.index');
@@ -126,48 +134,48 @@ class SupplierController extends Controller
       'headings' => $headings,
       'rows' => $filteredRows,
       'filePath' => $filePath,
-       
+
     ]);
   }
 
   public function importWithMapping(Request $request)
   {
-      // Validate the request
-      $request->validate([
-          'filePath' => 'required|string',
-          'field_mapping' => 'required|array',
-      ]);
-  
-       $filePath = $request->input('filePath');
-       if (!file_exists(storage_path('app/' . $filePath))) {
-          return back()->withErrors(['file' => 'File does not exist.']);
+    // Validate the request
+    $request->validate([
+      'filePath' => 'required|string',
+      'field_mapping' => 'required|array',
+    ]);
+
+    $filePath = $request->input('filePath');
+    if (!file_exists(storage_path('app/' . $filePath))) {
+      return back()->withErrors(['file' => 'File does not exist.']);
+    }
+    $mapping = $request->input('field_mapping');
+    $importedData = Excel::toArray([], storage_path('app/' . $filePath));
+    $rows = $importedData[0];
+    array_shift($rows);
+    foreach ($rows as $row) {
+      $userData = [];
+
+      foreach ($mapping as $index => $dbField) {
+        if ($dbField && isset($row[$index])) {
+          $userData[$dbField] = $row[$index];
+        }
       }
-      $mapping = $request->input('field_mapping');
-      $importedData = Excel::toArray([], storage_path('app/' . $filePath));
-      $rows = $importedData[0];
-      array_shift($rows);
-       foreach ($rows as $row) {
-          $userData = [];
-  
-          foreach ($mapping as $index => $dbField) {
-              if ($dbField && isset($row[$index])) {
-                  $userData[$dbField] = $row[$index];
-              }
-          }
-  
-          // Check if required fields are present and not null
-          if (!empty($userData['supplier_name']) && !empty($userData['email'])) {
-              // Only create a new record if required fields are not null
-              Supplier::create($userData);
-          } else {
-              // Log or skip the row if required fields are missing
-              \Log::warning('Missing required fields for row: ', $row);
-          }
+
+      // Check if required fields are present and not null
+      if (!empty($userData['supplier_name']) && !empty($userData['email'])) {
+        // Only create a new record if required fields are not null
+        Supplier::create($userData);
+      } else {
+        // Log or skip the row if required fields are missing
+        \Log::warning('Missing required fields for row: ', $row);
       }
-  
-      return response()->json([
-          'status' => "successful",
-          'message' => "Data imported successfully",
-      ]);
+    }
+
+    return response()->json([
+      'status' => "successful",
+      'message' => "Data imported successfully",
+    ]);
   }
 }
