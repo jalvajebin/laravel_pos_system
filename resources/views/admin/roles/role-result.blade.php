@@ -24,17 +24,17 @@
 
 
                                   </td>
-                                  @if (auth()->user()->can('settings-modify') || auth()->user()->can('settings-delete'))
+                                  @if (auth()->user()->can('role-permission-edit') || auth()->user()->can('role-permission-delete'))
                                       <td>
                                           <ul class="list-unstyled hstack gap-1 mb-0">
-                                              @can('settings-modify')
+                                              @can('role-permission-edit')
                                                   <li data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Edit">
                                                       <a href=" " class="btn btn-sm btn-soft-info edit_role"
                                                           data-id="{{ $role->id }}"><i
                                                               class="mdi mdi-pencil-outline"></i></a>
                                                   </li>
                                               @endcan
-                                              @can('settings-delete')
+                                              @can('role-permission-delete')
                                                   <li data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Delete">
                                                       <a href="#" data-bs-toggle="modal"
                                                           class="btn btn-sm btn-soft-danger delete_role"

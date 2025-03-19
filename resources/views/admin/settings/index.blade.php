@@ -293,9 +293,11 @@
                                         </div>
                                     </div>
 
+                                    @if (auth()->user()->can('settings-edit') || auth()->user()->can('settings-create'))
                                     <div class="d-flex flex-wrap left_side gap-2">
                                         <button type="submit" class="btn btn-primary waves-effect waves-light">Save </button>
                                     </div>
+                                    @endif
                                 </form>
 
                             </div>
@@ -390,9 +392,11 @@
                                         </div>
                                     </div>
 
+                                    @if (auth()->user()->can('settings-edit') || auth()->user()->can('settings-create'))
                                     <div class="d-flex flex-wrap left_side gap-2">
                                         <button type="submit" class="btn btn-primary waves-effect waves-light">Save </button>
                                     </div>
+                                    @endif
                                 </form>
 
                             </div>
@@ -488,9 +492,11 @@
                                         </div>
                                     </div>
 
+                                    @if (auth()->user()->can('settings-edit') || auth()->user()->can('settings-create'))
                                     <div class="d-flex flex-wrap left_side gap-2">
                                         <button type="submit" class="btn btn-primary waves-effect waves-light">Save </button>
                                     </div>
+                                    @endif
                                 </form>
 
                             </div>

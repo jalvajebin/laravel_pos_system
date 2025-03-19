@@ -14,7 +14,7 @@
             </td>
             <td>{{ $value->country_code }}</td>
             <td>{{ $value->currency }}</td>
-            @can('country-management-modify')
+            @can('country-edit')
                 <td>
                     <div class="form-check form-switch toggleBtn">
                         <input class="form-check-input status" type="checkbox" role="switch" value="{{ $value->id }}"
@@ -33,10 +33,10 @@
                     </span>
                 @endif
             </td>
-            @if (auth()->user()->can('country-management-modify') || auth()->user()->can('country-management-delete'))
+            @if (auth()->user()->can('country-edit') || auth()->user()->can('country-delete'))
                 <td>
                     <ul class="list-unstyled hstack gap-1 mb-0">
-                        @can('country-management-modify')
+                        @can('country-edit')
                             <li data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Edit">
                                 <a href="{{ url('country/edit_country_details/' . $value->id) }}"
                                     class="btn btn-sm btn-soft-info"><i class="mdi mdi-pencil-outline"></i></a>
@@ -44,7 +44,7 @@
                         @endcan
 
 
-                        @can('country-management-delete')
+                        @can('country-delete')
                             <li data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Delete">
                                 <a href="#" class="btn btn-sm btn-soft-danger deleteIcon"
                                     data-id="{{ $value->id }}"><i class="mdi mdi-delete-outline"></i></a>

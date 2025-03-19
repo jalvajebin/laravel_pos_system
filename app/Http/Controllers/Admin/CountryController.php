@@ -14,10 +14,10 @@ class CountryController extends Controller
 {
     function __construct()
     {
-        $this->middleware('permission:country-management-read', ['only' => ['index']]);
-        $this->middleware('permission:country-management-add', ['only' => ['store']]);
-        $this->middleware('permission:country-management-modify', ['only' => ['editCountryIndex']]);
-        $this->middleware('permission:country-management-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:country-view', ['only' => ['index']]);
+        $this->middleware('permission:country-create', ['only' => ['store']]);
+        $this->middleware('permission:country-edit', ['only' => ['editCountryIndex']]);
+        $this->middleware('permission:country-delete', ['only' => ['delete']]);
     }
 
     public function index(Request $request)

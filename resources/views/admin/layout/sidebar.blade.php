@@ -16,6 +16,7 @@
                     </a>
                 </li>
                 <li class="menu-title" key="t-apps">Apps</li>
+                @can('categories-view')
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('category*') ? 'mm-active' : '' }}">
@@ -28,6 +29,8 @@
                         </li>
                     </ul>
                 </li>
+                @endcan
+                @if(auth()->user()->can('products-view') || auth()->user()->can('unit-view') || auth()->user()->can('brand-view'))
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('product*') ? 'mm-active' : '' }}">
@@ -35,26 +38,38 @@
                         <span key="t-package">Product Management</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
+                        @can('unit-view')
                         <li class="{{ Request::is('unit*') ? 'mm-active' : '' }}">
                             <a href="{{ route('admin.units.index') }}" key="t-tui-calendar">Units</a>
                         </li>
+                        @endcan
+                        @can('brand-view')
                         <li class="{{ Request::is('brand*') ? 'mm-active' : '' }}">
                             <a href="{{ route('admin.brand.index') }}" key="t-tui-calendar">Brands</a>
                         </li>
+                        @endcan
+                        @can('products-view')
                         <li class="{{ Request::is('product*') ? 'mm-active' : '' }}">
                             <a href="{{ route('admin.product.index') }}" key="t-tui-calendar">Products</a>
                         </li>
+                        @endcan
+                        @can('print-barcode-view')
                         <li class="{{ Request::is('print-barcode*') ? 'mm-active' : '' }}">
                             <a href="{{ route('admin.print.index') }}" key="t-tui-calendar">Print Barcode</a>
                         </li>
+                        @endcan
                     </ul>
                 </li>
+                @endif
+                @can('quotations-view')
                 <li class="{{ Request::is('quotation*') ? 'mm-active' : '' }}">
                     <a href="{{ route('admin.quotations.index') }}" class="waves-effect">
                         <i class="bx bx-flag"></i>
                         <span key="t-flag">Quotation</span>
                     </a>
                 </li>
+                @endcan
+                @can('purchases-view')
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('category*') ? 'mm-active' : '' }}">
@@ -70,6 +85,8 @@
                         </li>
                     </ul>
                 </li>
+                @endcan
+                @can('sales-view')
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('sale*') ? 'mm-active' : '' }}">
@@ -85,27 +102,8 @@
                         </li>
                     </ul>
                 </li>
-                <!-- <li>
-                    <a href="{{ url('/admission') }}"
-                        class="waves-effect {{ Request::is('admission*') ? 'mm-active' : '' }}">
-                        <i class="bx bx-book-open"></i>
-                        <span key="t-book-open">Course Application</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ url('/service') }}"
-                        class="waves-effect {{ Request::is('service*') ? 'mm-active' : '' }}">
-                        <i class="bx bx-brightness"></i>
-                        <span key="t-file-manager">Service Management</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ url('/application-service') }}"
-                        class="waves-effect {{ Request::is('application-service') ? 'mm-active' : '' }}">
-                        <i class="bx bx-file"></i>
-                        <span key="t-file">Services Application</span>
-                    </a>
-                </li> -->
+                @endcan
+                @can('expenses-view')
                 <li>
                     <a href="javascript: void(0);"
                         class="has-arrow waves-effect {{ Request::is('expense*') ? 'mm-active' : '' }}">
@@ -121,82 +119,81 @@
                         </li>
                     </ul>
                 </li>
+                @endcan
+                @if(auth()->user()->can('suppliers-view') || auth()->user()->can('customers-view') || auth()->user()->can('user-view'))
                 <li>
                     <a href="javascript: void(0);" class="has-arrow waves-effect">
                         <i class='bx bxs-user'></i>
                         <span key="t-wrench">Peoples</span>
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
+                        @can('suppliers-view')
                         <li class="{{ Request::is('suppliers*') ? 'mm-active' : '' }}">
                             <a href="{{ url('/suppliers') }}" key="t-tui-calendar">Suppliers</a>
                         </li>
+                        @endcan
+                        @can('customers-view')
                         <li class="{{ Request::is('customers*') ? 'mm-active' : '' }}">
                             <a href="{{ url('/customers') }}" key="t-full-calendar">Customers</a>
                         </li>
+                        @endcan
+                        @can('user-view')
                         <li class="{{ Request::is('user*') ? 'mm-active' : '' }}">
                             <a href="{{ url('/user') }}" key="t-full-calendar">Users</a>
                         </li>
+                        @endcan
                     </ul>
                 </li>
+                @endif
+                @can('reports-view')
                 <li class="{{ Request::is('reports*') ? 'mm-active' : '' }}">
                     <a href="{{ route('admin.reports.index') }}" class="waves-effect">
                         <i class="bx bx-flag"></i>
                         <span key="t-flag">Reports</span>
                     </a>
                 </li>
-                {{-- <li>
-                    <a href="javascript: void(0);"
-                        class="has-arrow waves-effect {{ Request::is('reports*') ? 'mm-active' : '' }}">
-                        <i class='bx bxs-package'></i>
-                        <span key="t-package">Reports</span>
-                    </a>
-                    <ul class="sub-menu" aria-expanded="false">
-                        <li class="{{ Request::is('sales*') ? 'mm-active' : '' }}">
-                            <a href="{{ route('admin.reports.index') }}" key="t-tui-calendar">Sales</a>
-                        </li>
-                        <li class="{{ Request::is('brand*') ? 'mm-active' : '' }}">
-                            <a href="{{ route('admin.brand.index') }}" key="t-tui-calendar">Sales Returns</a>
-                        </li>
-                        <li class="{{ Request::is('product*') ? 'mm-active' : '' }}">
-                            <a href="{{ route('admin.product.index') }}" key="t-tui-calendar">Purchase</a>
-                        </li>
-                        <li class="{{ Request::is('print-barcode*') ? 'mm-active' : '' }}">
-                            <a href="{{ route('admin.print.index') }}" key="t-tui-calendar">Purchase Returns</a>
-                        </li>
-                    </ul>
-                </li> --}}
+                @endcan
                 <li class="menu-title" key="t-pages">Setting</li>
-
+                @can('country-view')
                 <li class="{{ Request::is('country*') ? 'mm-active' : '' }}">
                     <a href="{{ url('/country') }}" class="waves-effect">
                         <i class="bx bx-flag"></i>
                         <span key="t-flag">Country</span>
                     </a>
                 </li>
+                @endcan
+                @can('warehouse-view')
                 <li class="{{ Request::is('warehouse*') ? 'mm-active' : '' }}">
                     <a href="{{ route('warehouse.index') }}" class="waves-effect">
                         <i class="bx bx-home"></i>
                         <span key="t-home">Warehouse</span>
                     </a>
                 </li>
+                @endcan
+                @can('currency-view')
                 <li class="{{ Request::is('currency*') ? 'mm-active' : '' }}">
                     <a href="{{ route('currency.index') }}" class="waves-effect">
                         <i class="bx bx-dollar"></i>
                         <span key="t-dollar">Currencies</span>
                     </a>
                 </li>
+                @endcan
+                @can('role-permission-view')
                 <li class="{{ Request::is('role-permission*') ? 'mm-active' : '' }}">
                     <a href="{{ url('/role-permission') }}" class="waves-effect">
                         <i class="bx bx-shield-quarter"></i>
                         <span key="t-shield-quarter">Role & Permission</span>
                     </a>
                 </li>
+                @endcan
+                @can('settings-view')
                 <li class="{{ Request::is('settings*') ? 'mm-active' : '' }}">
                     <a href="{{ route('settings.index') }}" class="waves-effect">
                         <i class="bx bx-cog"></i>
                         <span key="t-cog">App Settings</span>
                     </a>
                 </li>
+                @endcan
 
                 <li>
                     <a href="/logout" class="waves-effect">
