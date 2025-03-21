@@ -322,9 +322,148 @@ class ReportController extends Controller
 
         $application_settings = ApplicationSettings::with('Currency')->first();
 
+        $salesGrowth = $this->calculateGrowthPercentage('Sale');
+        $saleReturnsGrowth = $this->calculateGrowthPercentage('SaleReturn');
+        $purchaseGrowth = $this->calculateGrowthPercentage('Purchase');
+        $purchaseReturnGrowth = $this->calculateGrowthPercentage('PurchaseReturn');
+
+        $monthlyData = $this->getMonthlyData();
+
+        $countryLine = json_encode(["#000000"]);
 
 
-        return view('admin.reports.index', compact('totalSales', 'totalSaleReturns', 'totalPurchases', 'totalPurchaseReturns', 'application_settings'));
+
+        return view('admin.reports.index', compact(
+            'totalSales',
+            'totalSaleReturns',
+            'totalPurchases',
+            'totalPurchaseReturns',
+            'application_settings',
+            'salesGrowth',
+            'saleReturnsGrowth',
+            'purchaseGrowth',
+            'purchaseReturnGrowth',
+            'monthlyData',
+            'countryLine'
+        ));
+    }
+
+    private function calculateGrowthPercentage($model)
+    {
+        $currentMonth = Carbon::now()->month;
+        $previousMonth = Carbon::now()->subMonth()->month;
+        $currentYear = Carbon::now()->year;
+        $previousYear = Carbon::now()->subMonth()->year;
+
+
+        
+        $currentTotal = 0;
+        $previousTotal = 0;
+        
+        $modelClass = "App\\Models\\$model";
+        
+        $currentMonthData = $modelClass::where('payment_status', 'PAID')
+            ->whereMonth('created_at', $currentMonth)
+            ->whereYear('created_at', $currentYear)
+            ->get();
+            
+        $previousMonthData = $modelClass::where('payment_status', 'PAID')
+            ->whereMonth('created_at', $previousMonth)
+            ->whereYear('created_at', $previousYear)
+            ->get();
+
+        
+        if ($model == 'Sale' || $model == 'Purchase') {
+            foreach ($currentMonthData as $item) {
+                $currentTotal += $item->subtotal + $item->shipping;
+            }
+            
+            foreach ($previousMonthData as $item) {
+                $previousTotal += $item->subtotal + $item->shipping;
+            }
+        } else { 
+            foreach ($currentMonthData as $item) {
+                $currentTotal += $item->refund + $item->shipping;
+            }
+            
+            foreach ($previousMonthData as $item) {
+                $previousTotal += $item->refund + $item->shipping;
+            }
+        }
+        
+        if ($previousTotal > 0) {
+            $growthPercentage = (($currentTotal - $previousTotal) / $previousTotal) * 100;
+            return round($growthPercentage, 2);
+        }
+        
+        return 0;
+    }
+
+    private function getMonthlyData()
+    {
+        $year = Carbon::now()->year;
+        $months = [];
+        $salesData = [];
+        $saleReturnsData = [];
+        $purchasesData = [];
+        $purchaseReturnsData = [];
+        
+        for ($month = 1; $month <= 12; $month++) {
+            $monthName = Carbon::create($year, $month, 1)->format('M');
+            $months[] = $monthName;
+            
+            $monthlySales = Sale::where('payment_status', 'PAID')
+                ->whereMonth('created_at', $month)
+                ->whereYear('created_at', $year)
+                ->get();
+                
+            $monthlySalesTotal = 0;
+            foreach ($monthlySales as $sale) {
+                $monthlySalesTotal += $sale->subtotal + $sale->shipping;
+            }
+            $salesData[] = $monthlySalesTotal;
+            
+            $monthlySaleReturns = SaleReturn::where('payment_status', 'PAID')
+                ->whereMonth('created_at', $month)
+                ->whereYear('created_at', $year)
+                ->get();
+                
+            $monthlySaleReturnsTotal = 0;
+            foreach ($monthlySaleReturns as $saleReturn) {
+                $monthlySaleReturnsTotal += $saleReturn->refund + $saleReturn->shipping;
+            }
+            $saleReturnsData[] = $monthlySaleReturnsTotal;
+            
+            $monthlyPurchases = Purchase::where('payment_status', 'PAID')
+                ->whereMonth('created_at', $month)
+                ->whereYear('created_at', $year)
+                ->get();
+                
+            $monthlyPurchasesTotal = 0;
+            foreach ($monthlyPurchases as $purchase) {
+                $monthlyPurchasesTotal += $purchase->subtotal + $purchase->shipping;
+            }
+            $purchasesData[] = $monthlyPurchasesTotal;
+            
+            $monthlyPurchaseReturns = PurchaseReturn::where('payment_status', 'PAID')
+                ->whereMonth('created_at', $month)
+                ->whereYear('created_at', $year)
+                ->get();
+                
+            $monthlyPurchaseReturnsTotal = 0;
+            foreach ($monthlyPurchaseReturns as $purchaseReturn) {
+                $monthlyPurchaseReturnsTotal += $purchaseReturn->refund + $purchaseReturn->shipping;
+            }
+            $purchaseReturnsData[] = $monthlyPurchaseReturnsTotal;
+        }
+        
+        return [
+            'labels' => $months,
+            'sales' => $salesData,
+            'saleReturns' => $saleReturnsData,
+            'purchases' => $purchasesData,
+            'purchaseReturns' => $purchaseReturnsData
+        ];
     }
 
     public function getSalesData(Request $request)
@@ -343,7 +482,7 @@ class ReportController extends Controller
                 return optional($data)->reference_number;
             })->addColumn('customer_name', function ($data) {
                 return optional($data->customer)->customer_name;
-            })->make(true);   
+            })->make(true);
     }
 
     public function getSalesReturnData(Request $request)

@@ -104,6 +104,7 @@
             url: route,
             success: function(data) {
                 $("#id").val(data.id);
+                $("#code").val(data.code);
                 $("#name").val(data.name).trigger('change');
                 $("#category").val(data.category_id).trigger('change');
                 $("#unit").val(data.unit_id).trigger('change');
