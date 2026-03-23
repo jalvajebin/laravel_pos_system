@@ -110,6 +110,6 @@ No sensitive or proprietary data is included.
 
 ## 📬 Contact
 
-If you’d like to connect or discuss opportunities, feel free to reach out via LinkedIn.
+If you’d like to connect feel free to reach out via LinkedIn.
 
 LinkedIn url : www.linkedin.com/in/jalva-jebin-mk001-laravel-dev
