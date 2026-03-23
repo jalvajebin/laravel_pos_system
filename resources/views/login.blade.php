@@ -33,7 +33,7 @@
                                 <div class="col-7">
                                     <div class="text-primary white_clor p-4">
                                         <h5 class="">Welcome Back !</h5>
-                                        <p>Sign in to continue to Veuz.</p>
+                                        <p>Sign in to continue to POS.</p>
                                     </div>
                                 </div>
                                 <div class="col-5 align-self-end">
@@ -46,7 +46,7 @@
                                 <a href="#" class="auth-logo-light">
                                     <div class="avatar-md profile-user-wid mb-4">
                                         <span class="avatar-title rounded-circle bg-light">
-                                            <img src="assets/images/fav-new.webp" alt=""
+                                            <img src="assets/images/pos.jpg" alt=""
                                                 class="rounded-circle" height="34">
                                         </span>
                                     </div>
@@ -55,7 +55,7 @@
                                 <a href="#" class="auth-logo-dark">
                                     <div class="avatar-md profile-user-wid mb-4">
                                         <span class="avatar-title rounded-circle bg-light">
-                                            <img src="assets/images/fav-new.webp" alt="" class="rounded-circle"
+                                            <img src="assets/images/pos.jpg" alt="" class="rounded-circle"
                                                 height="34">
                                         </span>
                                     </div>

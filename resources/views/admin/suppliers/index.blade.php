@@ -80,11 +80,13 @@
                                             </li>
                                         </ul>
                                     </div> --}}
-                                        <a href="#" class="btn btn-primary add-cntry import-suppliers">Import
-                                            Suppliers</a>
+                                        @can('suppliers-create')
+                                            <a href="#" class="btn btn-primary add-cntry import-suppliers">Import
+                                                Suppliers</a>
 
-                                        <a href="#" class="btn btn-success add-cntry create-modal">Create New
-                                            Supplier</a>
+                                            <a href="#" class="btn btn-success add-cntry create-modal">Create New
+                                                Supplier</a>
+                                        @endcan
 
                                         <ul class="nav nav-tabs nav-tabs-custom nav-justified grid-tab" role="tablist">
                                             <li class="nav-item" role="presentation" id="list-view">
@@ -134,7 +136,9 @@
                                                 <th scope="col">Country</th>
                                                 <th scope="col">Created By</th>
                                                 <th scope="col">Updated By</th>
+                                                @can('suppliers-edit')
                                                 <th scope="col">Status</th>
+                                                @endcan
                                                 <th scope="col">Action</th>
                                             </tr>
                                         </thead>
@@ -512,14 +516,14 @@
             //               var url = data.redirect_location;
             //               console.log(url);
             //               window.location.href = url;
-                         
+
             //         },
             //         error: function(data) {
             //             $("#loader").hide();
             //             console.log(data.responseJSON.errors);
             //             var file = data.responseJSON.errors.file;
             //             $('.file-validation').html(file);
-                         
+
             //         }
             //     });
             // });

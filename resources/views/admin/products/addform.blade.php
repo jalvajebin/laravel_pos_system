@@ -5,6 +5,7 @@
             <form id="productForm">
                 @csrf
                 <input type="hidden" name="id" id="id">
+                <input type="hidden" name="code" id="code">
                 <div class="row">
                     <div class="col-sm-4">
                         <div class="d-flex align-items-start">

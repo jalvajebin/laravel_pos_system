@@ -14,20 +14,26 @@ if (!function_exists('rolePages')) {
 
     function rolePages()
     {
-        $rolePage =  [
-            0 => 'country-management',
-            1 => 'university-management',
-            2 => 'course-management',
-            3 => 'course-application',
-            4 => 'service-management',
-            5 => 'service-application',
-            6 => 'App-Customer',
-            7 => 'settings',
-            8 => 'App-Banner',
-            9 => 'referral-earn',
-            10 => 'privacy-policy',
-            11 => ""
-        ];
+        $rolePage = [
+            0 => 'Category-Management',
+            1 => 'Product-Management',
+            2 => 'Unit',
+            3 => 'Brand',
+            4 => 'Barcode', 
+            5 => 'Quotation',
+            6 => 'Purchase',
+            7 => 'Sales',
+            8 => 'Expenses',
+            9 => 'Suppliers',
+            10 => 'Customers',
+            11 => 'Users',
+            12 => 'Reports',
+            13 => 'Country',
+            14 => 'Warehouses',
+            15 => 'Currency',
+            16 => 'Role-Permissions',
+            17 => 'App-Settings',
+        ];        
         return $rolePage;
     }
 }

@@ -158,7 +158,7 @@
                                                     <label for="formFile" class="form-label">Change Logo<span style="color:#ff0000">*</span></label>
                                                     <br>
                                                     <div class="logo-wrapper mb-3">
-                                                        <img src="{{ $application->logoimages->preview ?? asset('images/flags/emty.png') }}" alt="Logo" class="logo-image avatar-md rounded-circle img-thumbnail image_class" id="logoPreview" style="object-fit: contain;">
+                                                        <img src="{{ $application->logoimages->url ?? asset('images/flags/emty.png') }}" alt="Logo" class="logo-image avatar-md rounded-circle img-thumbnail image_class" id="logoPreview" style="object-fit: contain;">
                                                         <div class="edit-icon" onclick="triggerLogoFileInput()">
                                                             <img src="https://img.icons8.com/material-outlined/24/000000/edit.png" alt="Edit">
                                                         </div>
@@ -169,7 +169,7 @@
                                                     <label for="formFile" class="form-label">Change Fav Icon<span style="color:#ff0000">*</span></label>
                                                     <br>
                                                     <div class="logo-wrapper mb-3">
-                                                        <img src="{{ $application->faviconimages->preview ?? asset('images/flags/emty.png')}}" alt="Logo" class="logo-image avatar-md rounded-circle img-thumbnail image_class" id="favPreview" style="object-fit: contain;">
+                                                        <img src="{{ $application->faviconimages->url ?? asset('images/flags/emty.png')}}" alt="Logo" class="logo-image avatar-md rounded-circle img-thumbnail image_class" id="favPreview" style="object-fit: contain;">
                                                         <div class="edit-icon" onclick="triggerFavIconFileInput()">
                                                             <img src="https://img.icons8.com/material-outlined/24/000000/edit.png" alt="Edit">
                                                         </div>
@@ -293,9 +293,11 @@
                                         </div>
                                     </div>
 
+                                    @if (auth()->user()->can('settings-edit') || auth()->user()->can('settings-create'))
                                     <div class="d-flex flex-wrap left_side gap-2">
                                         <button type="submit" class="btn btn-primary waves-effect waves-light">Save </button>
                                     </div>
+                                    @endif
                                 </form>
 
                             </div>
@@ -390,9 +392,11 @@
                                         </div>
                                     </div>
 
+                                    @if (auth()->user()->can('settings-edit') || auth()->user()->can('settings-create'))
                                     <div class="d-flex flex-wrap left_side gap-2">
                                         <button type="submit" class="btn btn-primary waves-effect waves-light">Save </button>
                                     </div>
+                                    @endif
                                 </form>
 
                             </div>
@@ -488,9 +492,11 @@
                                         </div>
                                     </div>
 
+                                    @if (auth()->user()->can('settings-edit') || auth()->user()->can('settings-create'))
                                     <div class="d-flex flex-wrap left_side gap-2">
                                         <button type="submit" class="btn btn-primary waves-effect waves-light">Save </button>
                                     </div>
+                                    @endif
                                 </form>
 
                             </div>

@@ -7,6 +7,13 @@ use Illuminate\Http\Request;
 
 class CurrencyController extends Controller
 {
+    function __construct()
+    {
+        $this->middleware('permission:currency-view', ['only' => ['index']]);
+        $this->middleware('permission:currency-create', ['only' => ['store']]);
+        $this->middleware('permission:currency-edit', ['only' => ['edit']]);
+        $this->middleware('permission:currency-delete', ['only' => ['delete']]);
+    }
     public function index(Request $request)
     {
         $currencies = Currency::orderBy('id', 'DESC')->get();

@@ -66,7 +66,7 @@ class ProductController extends Controller
                 'offer_price' => $request->offer_price,
                 'stock' => $request->stock,
                 'description' => $request->description,
-                'code' => $productId
+                'code' => $productId ?? $request->code,
             ]);
 
             if ($request->hasFile('product_image')) {

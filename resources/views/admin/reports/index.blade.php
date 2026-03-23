@@ -3,6 +3,11 @@
     {{ 'Reports | POS' }}
 @endsection
 @section('css')
+<style>
+    .badge{
+        background: #ffffff;
+    }
+</style>
 @endsection
 @section('content')
     <div class="page-content">
@@ -44,6 +49,8 @@
     @include('admin.reports.purchase-return-modal')
 @endsection
 @section('js')
+    <!-- apexcharts -->
+    <script src="{{ asset('assets/libs/apexcharts/apexcharts.min.js') }}"></script>
     @include('admin.reports.js.datatable')
     @include('admin.reports.js.script')
 @endsection

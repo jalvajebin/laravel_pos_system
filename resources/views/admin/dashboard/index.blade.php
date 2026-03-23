@@ -35,14 +35,6 @@
 
         const country_graph_data = @json($countryGraph);
 
-        // const university_graph_data = @json($universityGraph);
-        // const course_graph_data = @json($courseGraph);
-        // const service_request_graph_data = @json($serviceRequestGraph);
-        // const app_user_graph = @json($appUserGraph);
-        // const course_application = @json($courseApplicationGraph);
-        // const users_charts = @json($usersGraph);
-        // const referGraph = @json($referGraph);
-        // const course_app_graph_data = @json($course_app_graph_data);
     </script>
 
 

@@ -10,8 +10,7 @@
                                 <a class="nav-link chartWeek" href="javascript:void(0);" onclick="chartWeek()">Week</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link chartMonth" href="javascript:void(0);"
-                                    onclick="chartMonth()">Month</a>
+                                <a class="nav-link chartMonth" href="javascript:void(0);" onclick="chartMonth()">Month</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link chartYear" href="javascript:void(0);" onclick="chartYear()">Year</a>

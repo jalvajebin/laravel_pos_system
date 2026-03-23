@@ -31,7 +31,7 @@
                         <div class="top-hd-box">
                             <h5 class="card-title">Currencies List</h5>
                             <div class="top-hd-box-right">
-                                @can('country-management-add')
+                                @can('currency-create')
                                 <a href="#" class="btn btn-success add-cntry create-modal">Create Currency</a>
                                 @endcan
                             </div>
@@ -56,10 +56,14 @@
                                         <th scope="col" width="30px" style="background-color:#d3dae4;">Currency Name</th>
                                         <th scope="col" width="10px" style="background-color:#d3dae4;">Currency Code</th>
                                         <th scope="col" width="10px" style="background-color:#d3dae4;">Currency Symbol</th>
+                                        @can('user-edit')
                                         <th scope="col" width="10px" style="background-color:#d3dae4;">Status</th>
+                                        @endcan
                                         <th scope="col" width="20px" style="background-color:#d3dae4;">Created Date</th>
                                         <th scope="col" width="20px" style="background-color:#d3dae4;">Updated Date</th>
+                                        @if (auth()->user()->can('currency-edit') || auth()->user()->can('currency-delete'))
                                         <th scope="col" width="20px" style="background-color:#d3dae4;">Action</th>
+                                        @endif
                                     </tr>
                                 </thead>
                                 <tbody class="currency-result">

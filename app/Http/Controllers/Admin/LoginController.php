@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Models\Role;
 
 class LoginController extends Controller
+
 {
     public function index()
     {
@@ -158,7 +159,6 @@ class LoginController extends Controller
 
     public function changePassword(ChangePasswordRequest $request)
     {
-        //    dd($request->all());
         if (!(Hash::check($request->get('old_password'), Auth::user()->password))) {
 
             // The passwords mismatches
@@ -187,7 +187,6 @@ class LoginController extends Controller
 
     public function privacyPolicyUpdate(Request $request, $id)
     {
-        // dd($request->all());
         $message = "You Have Made No Changes To Save";
         $status = false;
         $request->validate(

@@ -17,10 +17,10 @@ class UserController extends Controller
 {
     function __construct()
     {
-        $this->middleware('permission:settings-read', ['only' => ['index']]);
-        $this->middleware('permission:settings-add', ['only' => ['store']]);
-        $this->middleware('permission:settings-modify', ['only' => ['edit']]);
-        $this->middleware('permission:settings-delete', ['only' => ['delete']]);
+        $this->middleware('permission:user-view', ['only' => ['index']]);
+        $this->middleware('permission:user-create', ['only' => ['store']]);
+        $this->middleware('permission:user-edit', ['only' => ['edit']]);
+        $this->middleware('permission:user-delete', ['only' => ['delete']]);
     }
     public function index(Request $request)
     {

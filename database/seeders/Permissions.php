@@ -14,72 +14,22 @@ class Permissions extends Seeder
      */
     public function run()
     {
-         
-        $permissions = [
-            'country-management-read',
-            'country-management-add',
-            'country-management-modify',
-            'country-management-delete',
-
-            'university-management-read',
-            'university-management-add',
-            'university-management-modify',
-            'university-management-delete',
-
-            'course-management-read',
-            'course-management-add',
-            'course-management-modify',
-            'course-management-delete',
-
-            'course-application-read',
-            'course-application-add',
-            'course-application-modify',
-            'course-application-delete',
-
-            'service-management-read',
-            'service-management-add',
-            'service-management-modify',
-            'service-management-delete',
-
-            'service-application-read',
-            'service-application-add',
-            'service-application-modify',
-            'service-application-delete',
-
-            'App-Customer-read',
-            'App-Customer-add',
-            'App-Customer-modify',
-            'App-Customer-delete',
-
-            'settings-read',
-            'settings-add',
-            'settings-modify',
-            'settings-delete',
-
-            'App-Banner-read',
-            'App-Banner-add',
-            'App-Banner-modify',
-            'App-Banner-delete',
-
-            'referral-earn-read',
-            'referral-earn-add',
-            'referral-earn-modify',
-            'referral-earn-delete',
-
-            'privacy-policy-read',
-            'privacy-policy-add',
-            'privacy-policy-modify',
-            'privacy-policy-delete',
-
-            'announcement-read',
-            'announcement-add',
-            'announcement-delete',
-
-           
+        $rolePages = [
+            'categories', 'products', 'unit', 'brand',
+            'print-barcode', 'quotations', 'purchases', 'sales',
+            'expenses', 'suppliers', 'customers', 'user', 'reports', 
+            'country', 'warehouse', 'currency', 'role-permission', 'settings'
         ];
 
-        foreach ($permissions as $permission) {
-            Permission::create(['name' => $permission]);
+        $permissions = ['view', 'create', 'edit', 'delete'];
+
+        foreach ($rolePages as $page) {
+            foreach ($permissions as $permission) {
+                Permission::updateOrCreate([
+                    'name' => strtolower($page) . '-' . $permission,
+                    'guard_name' => 'web',
+                ]);
+            }
         }
     }
 }
