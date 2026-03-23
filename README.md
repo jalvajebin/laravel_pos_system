@@ -1,4 +1,4 @@
-leaflet
+
 # Laravel POS & Inventory Management System
 
 ## 📌 Overview
