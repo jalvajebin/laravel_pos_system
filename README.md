@@ -1,57 +1,31 @@
-leaflet
-# Laravel POS & Inventory Management System
+POS & Inventory Management System (Laravel)
 
-## 📌 Overview
+A web-based Point of Sale (POS) and Inventory Management System built using Laravel. The system is designed to manage core business operations such as product handling, stock tracking, sales, and purchases through an admin dashboard.
 
-A web-based Point of Sale (POS) and Inventory Management System built using Laravel.
-This project focuses on managing products, sales, purchases, and generating basic reports through a clean admin dashboard.
+🚀 Features Implemented
+Product management (add, update, delete products)
+Inventory tracking with stock updates
+Purchase and sales workflow implementation
+Barcode generation and integration
+Basic reporting for sales and purchases
+Admin dashboard for managing operations
+🛠️ Tech Stack
+Laravel (PHP Framework)
+MySQL
+Bootstrap / Blade Templates
+JavaScript / jQuery
+📌 My Contribution
 
-> ⚠️ This is a work-in-progress project and is being actively developed.
+This project was developed as a practical learning and implementation exercise. I personally worked on and implemented key modules including:
 
----
+Sales and purchase flow logic
+Inventory stock updates
+Barcode generation feature
+Admin-side UI integration
+Deployment setup and server-side issue fixes
+⚙️ Project Status
 
-## 🚀 Features
-
-### 🔐 Authentication
-
-* Admin login system
-* Session-based authentication
-* Form validation and error handling
-
-### 📊 Dashboard
-
-* Overview of total sales, purchases, and returns
-* Daily sales and purchase tracking
-* Visual summary of weekly performance
-
-### 📦 Product & Category Management
-
-* Add, edit, delete products
-* Category organization
-
-### 💰 Sales & Purchases
-
-* Record sales transactions
-* Manage purchase entries
-* Track returns
-
-### 📁 Other Modules
-
-* Expense management
-* Reports (basic)
-* Role & permission (in progress)
-
----
-
-## 🛠️ Tech Stack
-
-* **Backend:** Laravel (PHP)
-* **Frontend:** Blade, Bootstrap
-* **Database:** MySQL
-* **Other:** jQuery, AJAX
-
----
-
+This is an ongoing/learning-based implementation. Some advanced features like multi-warehouse support, advanced analytics, and role-based access control can be further extended.
 ## 🖼️ Screenshots
 
 ### 🔑 Login Page
@@ -91,16 +65,6 @@ php artisan serve
 Email: admin@example.com
 Password: password
 ```
-
----
-
-## 📌 Project Status
-
-🚧 This project is currently under development.
-New features and improvements are being added continuously.
-
----
-
 ## ⚠️ Disclaimer
 
 This project is inspired by real-world development experience and has been modified for demonstration purposes.
