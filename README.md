@@ -9,11 +9,14 @@ Purchase and sales workflow implementation
 Barcode generation and integration
 Basic reporting for sales and purchases
 Admin dashboard for managing operations
+
 🛠️ Tech Stack
 Laravel (PHP Framework)
 MySQL
 Bootstrap / Blade Templates
 JavaScript / jQuery
+
+
 📌 My Contribution
 
 This project was developed as a practical learning and implementation exercise. I personally worked on and implemented key modules including:
@@ -23,6 +26,8 @@ Inventory stock updates
 Barcode generation feature
 Admin-side UI integration
 Deployment setup and server-side issue fixes
+
+
 ⚙️ Project Status
 
 This is an ongoing/learning-based implementation. Some advanced features like multi-warehouse support, advanced analytics, and role-based access control can be further extended.
